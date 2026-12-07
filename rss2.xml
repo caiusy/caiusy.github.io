@@ -8,9 +8,22 @@
     </description>
     <language>zh-CN</language>
     <copyright>All rights reserved 2026, Caius Lu</copyright>
-    <lastBuildDate>Sun, 01 Nov 2026 12:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 07 Dec 2026 15:04:10 GMT</lastBuildDate>
     <generator>Hexo</generator>
     <atom:link href="https://caiusy.github.io/rss2.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>YOLO 加上混合专家以后，精度究竟从哪里来？</title>
+      <link>https://caiusy.github.io/2026/12/07/yolo-moe-ablation-study/</link>
+      <description>从骨干 ES-MoE、P4 分类头和车辆 14 点定位，到三类交通检测，逐项拆解动态路由、输入分辨率和训练样本覆盖带来的变化。</description>
+      <author>Caius Lu</author>
+      <category domain="https://caiusy.github.io/categories/%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%A7%86%E8%A7%89/">计算机视觉</category>
+      <category domain="https://caiusy.github.io/tags/%E7%9B%AE%E6%A0%87%E6%A3%80%E6%B5%8B/">目标检测</category>
+      <category domain="https://caiusy.github.io/tags/MoE/">MoE</category>
+      <category domain="https://caiusy.github.io/tags/YOLO/">YOLO</category>
+      <category domain="https://caiusy.github.io/tags/%E5%85%B3%E9%94%AE%E7%82%B9%E6%A3%80%E6%B5%8B/">关键点检测</category>
+      <category domain="https://caiusy.github.io/tags/%E6%B6%88%E8%9E%8D%E5%AE%9E%E9%AA%8C/">消融实验</category>
+      <pubDate>Mon, 07 Dec 2026 12:00:00 GMT</pubDate>
+    </item>
     <item>
       <title>【雷视融合专题 05】雷达不准怎么用：从数据体检到分维度融合</title>
       <link>https://caiusy.github.io/2026/11/01/radar-camera-05-reliability/</link>
@@ -473,20 +486,6 @@
       <category domain="https://caiusy.github.io/tags/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/">深度学习</category>
       <category domain="https://caiusy.github.io/tags/Python/">Python</category>
       <pubDate>Sat, 07 Feb 2026 16:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>InstructGPT 与 RLHF 深度解析：费曼视角下的原理与实现</title>
-      <link>https://caiusy.github.io/2026/02/07/InstructGPT-RLHF-Complete-Guide/</link>
-      <description>一篇面向面试的深度长文。使用费曼技巧通俗解释 RLHF，结合详细的数学推导（SFT Loss, Bradley-Terry Model, PPO Clip, GAE），并深入分析每一阶段的输入输出流。</description>
-      <author>Caius Lu</author>
-      <category domain="https://caiusy.github.io/categories/AI%E4%B8%8E%E5%A4%A7%E6%A8%A1%E5%9E%8B/">AI与大模型</category>
-      <category domain="https://caiusy.github.io/categories/AI%E4%B8%8E%E5%A4%A7%E6%A8%A1%E5%9E%8B/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/">深度学习</category>
-      <category domain="https://caiusy.github.io/tags/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/">深度学习</category>
-      <category domain="https://caiusy.github.io/tags/Python/">Python</category>
-      <category domain="https://caiusy.github.io/tags/%E5%A4%A7%E6%A8%A1%E5%9E%8B/">大模型</category>
-      <category domain="https://caiusy.github.io/tags/%E5%A4%9A%E6%A8%A1%E6%80%81/">多模态</category>
-      <category domain="https://caiusy.github.io/tags/Fine-tuning/">Fine-tuning</category>
-      <pubDate>Fri, 06 Feb 2026 19:00:00 GMT</pubDate>
     </item>
   </channel>
 </rss>

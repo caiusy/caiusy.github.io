@@ -29,7 +29,7 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://caiusy.github.io/images/avatar.jpg">
 <meta property="article:published_time" content="2026-12-07T12:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-07T15:04:10.990Z">
+<meta property="article:modified_time" content="2026-12-07T15:15:00.000Z">
 <meta property="article:author" content="Caius Lu">
 <meta property="article:tag" content="目标检测">
 <meta property="article:tag" content="MoE">
@@ -65,7 +65,7 @@
 
   
 
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Caius Lu","sameAs":[],"image":"https://caiusy.github.io/images/avatar.jpg"},"dateCreated":"2026-12-07T20:00:00+08:00","dateModified":"2026-12-07T23:04:10+08:00","datePublished":"2026-12-07T20:00:00+08:00","description":"同一个 YOLO 检测器，改用动态专家、提高输入分辨率、换一批训练图，哪一步最能改善行人、自行车和汽车的检测？在这组单卡实验里，骨干 MoE 训练 100 轮后只领先直通组 0.49 个 AP 点，临时改成硬 Top-2 反而又慢又掉点。到了三类检测，仅把同一模型的推理尺寸从 416 提到 640，测试 mAP 就从 13.02% 升至 15.26%。继续训练时，替换半数训练图的收益则在多个留出集上出现。","headline":"YOLO 加上混合专家以后，精度究竟从哪里来？","mainEntityOfPage":{"@type":"WebPage","@id":"https://caiusy.github.io/2026/12/07/yolo-moe-ablation-study/"},"publisher":{"@type":"Organization","name":"Caius Lu","sameAs":[],"image":"https://caiusy.github.io/images/avatar.jpg","logo":{"@type":"ImageObject","url":"https://caiusy.github.io/images/avatar.jpg"}},"url":"https://caiusy.github.io/2026/12/07/yolo-moe-ablation-study/","keywords":"目标检测, MoE, YOLO, 关键点检测, 消融实验","thumbnailUrl":"/images/yolo-moe-ablation-study/network-full.png","image":1}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Caius Lu","sameAs":[],"image":"https://caiusy.github.io/images/avatar.jpg"},"dateCreated":"2026-12-07T20:00:00+08:00","dateModified":"2026-12-07T23:15:00+08:00","datePublished":"2026-12-07T20:00:00+08:00","description":"同一个 YOLO 检测器，改用动态专家、提高输入分辨率、换一批训练图，哪一步最能改善行人、自行车和汽车的检测？在这组单卡实验里，骨干 MoE 训练 100 轮后只领先直通组 0.49 个 AP 点，临时改成硬 Top-2 反而又慢又掉点。到了三类检测，仅把同一模型的推理尺寸从 416 提到 640，测试 mAP 就从 13.02% 升至 15.26%。继续训练时，替换半数训练图的收益则在多个留出集上出现。","headline":"YOLO 加上混合专家以后，精度究竟从哪里来？","mainEntityOfPage":{"@type":"WebPage","@id":"https://caiusy.github.io/2026/12/07/yolo-moe-ablation-study/"},"publisher":{"@type":"Organization","name":"Caius Lu","sameAs":[],"image":"https://caiusy.github.io/images/avatar.jpg","logo":{"@type":"ImageObject","url":"https://caiusy.github.io/images/avatar.jpg"}},"url":"https://caiusy.github.io/2026/12/07/yolo-moe-ablation-study/","keywords":"目标检测, MoE, YOLO, 关键点检测, 消融实验","thumbnailUrl":"/images/yolo-moe-ablation-study/network-full.png","image":1}</script>
   <link rel="stylesheet" href="/css/custom.css?v=20261027stats1">
 
 <style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
@@ -99,7 +99,7 @@
   <div class="content">
     <div class="top bread-nav footnote"><div class="left"><div class="flex-row" id="breadcrumb"><a class="cap breadcrumb" href="/">主页</a>
 <span class="sep"></span><a class="cap breadcrumb" href="/">文章</a><span class="sep"></span><a class="cap breadcrumb-link" href="/categories/%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%A7%86%E8%A7%89/">计算机视觉</a></div>
-<div class="flex-row" id="post-meta"><span class="text created">发布于：<time datetime="2026-12-07T12:00:00.000Z">2026-12-07</time></span><span class="sep updated"></span><span class="text updated">更新于：<time datetime="2026-12-07T15:04:10.990Z">2026-12-07</time></span></div></div></div>
+<div class="flex-row" id="post-meta"><span class="text created">发布于：<time datetime="2026-12-07T12:00:00.000Z">2026-12-07</time></span><span class="sep updated"></span><span class="text updated">更新于：<time datetime="2026-12-07T15:15:00.000Z">2026-12-07</time></span></div></div></div>
     
     <div class="bottom only-title">
       
@@ -335,8 +335,43 @@
 </tbody></table>
 <p>原清单组按预先设定的验证 mAP 规则胜出。再换图的模型在三个复核集上平均分都更高，在新 1,500 张上比原清单续训高 1.79 个点，自行车 AP 从 13.11% 升至 17.80%。原 4,000 张留出集上的自行车 AP 却从 v1.3 的 3.91% 降至 3.23%。平均收益和少数类表现需要同时读。另做权重插值时，保留原清单续训组 50%、75%、100% 的参数更新，验证 mAP 分别为 21.26%、21.65%、21.97%，因此 v1.4 保留完整更新量。 <a href="/images/yolo-moe-ablation-study/traffic-repeat-ablation.json">第二轮消融</a> · <a href="/images/yolo-moe-ablation-study/traffic-repeat1500.json">1,500 张复核</a> · <a href="/images/yolo-moe-ablation-study/traffic-repeat-blend.json">权重插值</a></p>
 <p><img src="/images/yolo-moe-ablation-study/repeat-learning.png" alt="第二轮续训的训练损失与训练器验证曲线，曲线使用 416，正文最终评估使用 704"></p>
-<h2 id="回看四轮实验"><a href="#回看四轮实验" class="headerlink" title="回看四轮实验"></a>回看四轮实验</h2><p>骨干对照测到了整个 ES-MoE 模块的成本与收益。分类头和关键点实验进一步固定专家形式，才有条件检验输入相关门控。结果随任务、尺寸和划分变化。三类实验里，输入分辨率的收益可用同一权重复测，训练样本覆盖的收益可用等预算续训对照检验，这两条证据比单次验证集上的路由排名更一致。v1.4 的选型也保留了这一差异：验证最优的是原清单模型，三套复核集平均 AP 最高的是再换图模型。</p>
-<p>文中结果来自 COCO 2017 与 CarFusion 子集，使用单种子和同一块 GPU。随文数据表保留各评测划分与模型版本，适合核对百分数、逐类 AP 以及同轮测速。 <a href="/images/yolo-moe-ablation-study/traffic-versions.csv">三类别版本指标 CSV</a></p>
+<h2 id="MoE-到底有没有用？这四组实验给出的用法"><a href="#MoE-到底有没有用？这四组实验给出的用法" class="headerlink" title="MoE 到底有没有用？这四组实验给出的用法"></a>MoE 到底有没有用？这四组实验给出的用法</h2><p><strong>对当前模型，我会保留 P4 局部上下文，把动态门控作为三类检测的候选配置，车辆关键点沿用固定门控。</strong> 理由在于，增加专家分支、按输入调整混合比例、跳过部分专家计算，分别追求表达能力、适应性和速度。三者需要不同的对照才能判断收益。</p>
+<table>
+<thead>
+<tr>
+<th>当前任务</th>
+<th>我会怎么配</th>
+<th>决定取舍的实测结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>单类汽车检测，优先单图延迟</td>
+<td>以直通骨干为基线</td>
+<td>同一单图入口，直通组和全专家组 AP 为 25.19%、25.22%，p50 为 11.51、14.79 ms。部署时临时切 Top-2，AP 降到 3.32%，延迟升到 18.31 ms。</td>
+</tr>
+<tr>
+<td>行人和汽车两类检测</td>
+<td>优先用 P4 简化上下文头。需要逐类学习混合比例时，比较固定门控</td>
+<td>简化头相对标准头，行人和汽车 AP 分别增加 0.12、0.80 个点。保持两个专家和训练预算相同，固定门控在两类上都超过动态 V1。</td>
+</tr>
+<tr>
+<td>车辆 14 点定位</td>
+<td>按验证集选固定门控，将动态组保留作跨场景复验</td>
+<td>动态组的测试 Pose AP 高 0.69 个点，但验证 Pose AP 低 0.49 个点，p95 从 12.55 增至 13.98 ms。关键点偏好不同的专家，只能说明门控学到了不同权重。</td>
+</tr>
+<tr>
+<td>行人、自行车、汽车三类检测</td>
+<td>保留当前 704 推理配置，优先扩大训练图覆盖。用同尺寸固定门控复核动态头的贡献</td>
+<td>在 640 的同一测试集上，动态训练组比固定训练组高约 0.77 个 mAP 点，这是保留动态头继续验证的理由。704 下后续各版沿用了既有头，v1.3 和 v1.4 的换图收益应归到数据干预。</td>
+</tr>
+</tbody></table>
+<h3 id="怎样判断路由是否值得上线"><a href="#怎样判断路由是否值得上线" class="headerlink" title="怎样判断路由是否值得上线"></a>怎样判断路由是否值得上线</h3><p>以自行车为例。先定清楚业务目标，例如在相同的每图误报数下提高自行车召回，并满足目标设备的 p95 延迟预算。现有 4,000 张留出图只有 79 个自行车实例，另一个专项集又主动提高了自行车占比。两个集合分别适合观察自然样本中的误报和集中检查漏检，最终选型还要有来自目标场景的独立留出图。</p>
+<ol>
+<li><strong>先确认专家提供了有用的特征。</strong> 在同一训练清单、416 训练和 704 推理条件下，比较标准头与只增加 P4 局部上下文的简化头。若提升集中在小自行车，记录对应尺度的实例数、召回和误报，避免被行人占主导的总体结果掩盖。</li>
+<li><strong>再检验每张图是否需要不同的混合比例。</strong> 从同一个固定门控检查点出发，一组继续训练每类固定权重，另一组启用按位置预测的门控，保持初始输出、专家结构、训练轮数相同。在多个种子上成对比较，报告逐类变化，并按目标大小、遮挡程度查看收益集中在哪里。路由热图用来定位差异，检测指标用来判定差异是否改善了任务。</li>
+<li><strong>最后按部署目标取舍。</strong> 如果动态组在新场景和多个种子上稳定改善目标类别，且同机交替测速的 p95 满足预算，就保留动态头。若两组差值随划分反复换向，就采用已验证的固定或简化头。如果目标是节省计算，再单独做训练时就启用 Top-K 的稀疏实验，并在目标后端实测分发、专家执行和合并的总耗时。</li>
+</ol>
+<p>现有证据对两件事最清楚。两类检测值得保留廉价的邻域特征，三类检测值得优先改善分辨率和训练样本覆盖。动态路由在 640 三类检测上出现了可追踪的增益；它在最终 704 配置下还能贡献多少，需要上述匹配对照来量化。 <a href="/images/yolo-moe-ablation-study/traffic-versions.csv">三类别版本指标 CSV</a></p>
 </article>
 <div class="article-footer">
 
@@ -385,7 +420,7 @@
 
 
 
-<widget class="widget-wrapper toc" id="data-toc" collapse="false"><div class="widget-header dis-select"><span class="name">本文目录</span><a class="cap-action" onclick="sidebar.toggleTOC()" ><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6h11m-11 6h11m-11 6h11M4 6h1v4m-1 0h2m0 8H4c0-1 2-2 2-3s-1-1.5-2-1"/></svg></a></div><div class="widget-body"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#1-%E9%AA%A8%E5%B9%B2-ES-MoE%EF%BC%9A%E5%A4%9A%E7%AE%97%E4%BA%86%E4%BB%80%E4%B9%88%EF%BC%8C%E6%8D%A2%E6%9D%A5%E5%A4%9A%E5%B0%91-AP%EF%BC%9F"><span class="toc-text">1. 骨干 ES-MoE：多算了什么，换来多少 AP？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-%E6%8A%8A%E4%B8%93%E5%AE%B6%E7%A7%BB%E5%88%B0%E5%88%86%E7%B1%BB%E5%A4%B4%EF%BC%9A%E5%88%86%E5%B7%A5%E5%8F%91%E7%94%9F%E5%9C%A8%E7%B1%BB%E5%88%AB%EF%BC%8C%E8%BF%98%E6%98%AF%E5%B0%BA%E5%BA%A6%EF%BC%9F"><span class="toc-text">2. 把专家移到分类头：分工发生在类别，还是尺度？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#3-%E8%BD%A6%E8%BE%86-14-%E4%B8%AA%E5%85%B3%E9%94%AE%E7%82%B9%E5%8F%AF%E4%BB%A5%E5%90%84%E8%87%AA%E9%80%89%E6%8B%A9%E4%B8%93%E5%AE%B6%E5%90%97%EF%BC%9F"><span class="toc-text">3. 车辆 14 个关键点可以各自选择专家吗？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#4-%E4%B8%89%E7%B1%BB%E6%A3%80%E6%B5%8B%EF%BC%9A%E5%88%86%E5%88%AB%E6%94%B9%E5%8F%98%E8%B7%AF%E7%94%B1%E3%80%81%E5%B0%BA%E5%AF%B8%E5%92%8C%E8%AE%AD%E7%BB%83%E5%9B%BE"><span class="toc-text">4. 三类检测：分别改变路由、尺寸和训练图</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BF%9D%E6%8C%81%E8%AE%AD%E7%BB%83%E5%B0%BA%E5%AF%B8%EF%BC%8C%E5%8D%95%E7%8B%AC%E6%94%B9%E5%8F%98%E6%8E%A8%E7%90%86%E8%AE%BE%E7%BD%AE"><span class="toc-text">保持训练尺寸，单独改变推理设置</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%9B%BA%E5%AE%9A-416-%E8%AE%AD%E7%BB%83%E3%80%81704-%E6%8E%A8%E7%90%86%EF%BC%8C%E6%94%B9%E5%8F%98%E8%AE%AD%E7%BB%83%E6%95%B0%E6%8D%AE"><span class="toc-text">固定 416 训练、704 推理，改变训练数据</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9E%E7%9C%8B%E5%9B%9B%E8%BD%AE%E5%AE%9E%E9%AA%8C"><span class="toc-text">回看四轮实验</span></a></li></ol></div><div class="widget-footer"><a class="top" onclick="util.scrollTop()"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Icon from Solar by 480 Design - https://creativecommons.org/licenses/by/4.0/ --><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path stroke-linejoin="round" d="m9 15.5l3-3l3 3m-6-4l3-3l3 3"/><path d="M7 3.338A9.95 9.95 0 0 1 12 2c5.523 0 10 4.477 10 10s-4.477 10-10 10S2 17.523 2 12c0-1.821.487-3.53 1.338-5"/></g></svg><span>回到顶部</span></a><a class="buttom" onclick="util.scrollComment()"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Icon from Solar by 480 Design - https://creativecommons.org/licenses/by/4.0/ --><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" d="M8 10.5h8M8 14h5.5M17 3.338A9.95 9.95 0 0 0 12 2C6.477 2 2 6.477 2 12c0 1.6.376 3.112 1.043 4.453c.178.356.237.763.134 1.148l-.595 2.226a1.3 1.3 0 0 0 1.591 1.592l2.226-.596a1.63 1.63 0 0 1 1.149.133A9.96 9.96 0 0 0 12 22c5.523 0 10-4.477 10-10c0-1.821-.487-3.53-1.338-5"/></svg><span>参与讨论</span></a></div></widget>
+<widget class="widget-wrapper toc" id="data-toc" collapse="false"><div class="widget-header dis-select"><span class="name">本文目录</span><a class="cap-action" onclick="sidebar.toggleTOC()" ><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6h11m-11 6h11m-11 6h11M4 6h1v4m-1 0h2m0 8H4c0-1 2-2 2-3s-1-1.5-2-1"/></svg></a></div><div class="widget-body"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#1-%E9%AA%A8%E5%B9%B2-ES-MoE%EF%BC%9A%E5%A4%9A%E7%AE%97%E4%BA%86%E4%BB%80%E4%B9%88%EF%BC%8C%E6%8D%A2%E6%9D%A5%E5%A4%9A%E5%B0%91-AP%EF%BC%9F"><span class="toc-text">1. 骨干 ES-MoE：多算了什么，换来多少 AP？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-%E6%8A%8A%E4%B8%93%E5%AE%B6%E7%A7%BB%E5%88%B0%E5%88%86%E7%B1%BB%E5%A4%B4%EF%BC%9A%E5%88%86%E5%B7%A5%E5%8F%91%E7%94%9F%E5%9C%A8%E7%B1%BB%E5%88%AB%EF%BC%8C%E8%BF%98%E6%98%AF%E5%B0%BA%E5%BA%A6%EF%BC%9F"><span class="toc-text">2. 把专家移到分类头：分工发生在类别，还是尺度？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#3-%E8%BD%A6%E8%BE%86-14-%E4%B8%AA%E5%85%B3%E9%94%AE%E7%82%B9%E5%8F%AF%E4%BB%A5%E5%90%84%E8%87%AA%E9%80%89%E6%8B%A9%E4%B8%93%E5%AE%B6%E5%90%97%EF%BC%9F"><span class="toc-text">3. 车辆 14 个关键点可以各自选择专家吗？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#4-%E4%B8%89%E7%B1%BB%E6%A3%80%E6%B5%8B%EF%BC%9A%E5%88%86%E5%88%AB%E6%94%B9%E5%8F%98%E8%B7%AF%E7%94%B1%E3%80%81%E5%B0%BA%E5%AF%B8%E5%92%8C%E8%AE%AD%E7%BB%83%E5%9B%BE"><span class="toc-text">4. 三类检测：分别改变路由、尺寸和训练图</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BF%9D%E6%8C%81%E8%AE%AD%E7%BB%83%E5%B0%BA%E5%AF%B8%EF%BC%8C%E5%8D%95%E7%8B%AC%E6%94%B9%E5%8F%98%E6%8E%A8%E7%90%86%E8%AE%BE%E7%BD%AE"><span class="toc-text">保持训练尺寸，单独改变推理设置</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%9B%BA%E5%AE%9A-416-%E8%AE%AD%E7%BB%83%E3%80%81704-%E6%8E%A8%E7%90%86%EF%BC%8C%E6%94%B9%E5%8F%98%E8%AE%AD%E7%BB%83%E6%95%B0%E6%8D%AE"><span class="toc-text">固定 416 训练、704 推理，改变训练数据</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#MoE-%E5%88%B0%E5%BA%95%E6%9C%89%E6%B2%A1%E6%9C%89%E7%94%A8%EF%BC%9F%E8%BF%99%E5%9B%9B%E7%BB%84%E5%AE%9E%E9%AA%8C%E7%BB%99%E5%87%BA%E7%9A%84%E7%94%A8%E6%B3%95"><span class="toc-text">MoE 到底有没有用？这四组实验给出的用法</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%80%8E%E6%A0%B7%E5%88%A4%E6%96%AD%E8%B7%AF%E7%94%B1%E6%98%AF%E5%90%A6%E5%80%BC%E5%BE%97%E4%B8%8A%E7%BA%BF"><span class="toc-text">怎样判断路由是否值得上线</span></a></li></ol></li></ol></div><div class="widget-footer"><a class="top" onclick="util.scrollTop()"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Icon from Solar by 480 Design - https://creativecommons.org/licenses/by/4.0/ --><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path stroke-linejoin="round" d="m9 15.5l3-3l3 3m-6-4l3-3l3 3"/><path d="M7 3.338A9.95 9.95 0 0 1 12 2c5.523 0 10 4.477 10 10s-4.477 10-10 10S2 17.523 2 12c0-1.821.487-3.53 1.338-5"/></g></svg><span>回到顶部</span></a><a class="buttom" onclick="util.scrollComment()"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Icon from Solar by 480 Design - https://creativecommons.org/licenses/by/4.0/ --><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" d="M8 10.5h8M8 14h5.5M17 3.338A9.95 9.95 0 0 0 12 2C6.477 2 2 6.477 2 12c0 1.6.376 3.112 1.043 4.453c.178.356.237.763.134 1.148l-.595 2.226a1.3 1.3 0 0 0 1.591 1.592l2.226-.596a1.63 1.63 0 0 1 1.149.133A9.96 9.96 0 0 0 12 22c5.523 0 10-4.477 10-10c0-1.821-.487-3.53-1.338-5"/></svg><span>参与讨论</span></a></div></widget>
 </div></aside><div class='float-panel'>
   <button type='button' style='display:none' aria-label='打开文章目录' class='laptop-only rightbar-toggle mobile' onclick='sidebar.rightbar()'>
     <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6h11m-11 6h11m-11 6h11M4 6h1v4m-1 0h2m0 8H4c0-1 2-2 2-3s-1-1.5-2-1"/></svg>

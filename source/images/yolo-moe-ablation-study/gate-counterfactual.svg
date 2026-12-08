@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 650" role="img" aria-labelledby="title desc">
+<title id="title">一套训练好的比例，是否必须按图改变？</title>
+<desc id="desc">138张外部行人图。当前图路由84.930 AP，校准均值84.981，全等权0.085。将某一层单独改为1/3，第3层为0.000，第6层85.611，第9层85.002，第12层84.999。保留其余层及专家。</desc>
+<style>text{font-family:system-ui,'PingFang SC','Noto Sans CJK SC',sans-serif;fill:#102d3a}.k{font-size:16px;letter-spacing:2px;fill:#34756c}.head{font-size:30px;font-weight:750}.label{font-size:21px}.num{font-size:21px;font-weight:700;font-variant-numeric:tabular-nums}.small{font-size:16px;fill:#486572}.fine{stroke:#c4d5d1;stroke-width:1}</style>
+<rect width="640" height="650" rx="16" fill="#f4f8f6"/>
+<text x="28" y="38" class="k">01  /  同一检查点 · 同一组图</text>
+<text x="28" y="81" class="head">混合比例正确，比每图重算更重要</text>
+<text x="28" y="112" class="small">Penn-Fudan 行人外部复验 · AP50–95（满分 100）</text>
+<g>
+<text x="28" y="156" class="label">原始逐图路由</text><rect x="226" y="139" width="298" height="18" rx="4" fill="#dae7e1"/><rect x="226" y="139" width="253.1" height="18" rx="4" fill="#176d68"/><text x="608" y="156" text-anchor="end" class="num">84.930</text>
+<text x="28" y="198" class="label">逐层校准均值</text><rect x="226" y="181" width="298" height="18" rx="4" fill="#dae7e1"/><rect x="226" y="181" width="253.2" height="18" rx="4" fill="#498c73"/><text x="608" y="198" text-anchor="end" class="num">84.981</text>
+<text x="28" y="240" class="label">全部强制等权</text><rect x="226" y="223" width="298" height="18" rx="4" fill="#dae7e1"/><path d="M226 223v18" stroke="#ad552e" stroke-width="2"/><text x="608" y="240" text-anchor="end" class="num">0.085</text>
+</g>
+<line x1="28" y1="267" x2="612" y2="267" class="fine"/>
+<text x="28" y="303" class="k">02  /  逐层干预</text>
+<text x="28" y="344" class="head">哪一层不能随便等权？</text>
+<text x="28" y="376" class="small">只改一层，其余层保持原始路由。柱高为 AP，纵轴 0–100。</text>
+<g fill="#dae7e1"><rect x="64" y="415" width="80" height="118"/><rect x="202" y="415" width="80" height="118"/><rect x="340" y="415" width="80" height="118"/><rect x="478" y="415" width="80" height="118"/></g>
+<g fill="#498c73"><rect x="202" y="432" width="80" height="101"/><rect x="340" y="432.7" width="80" height="100.3"/><rect x="478" y="432.7" width="80" height="100.3"/></g>
+<path d="M64 533h80" stroke="#ad552e" stroke-width="3"/>
+<g class="num" text-anchor="middle"><text x="104" y="409">0.000</text><text x="242" y="409">85.611</text><text x="380" y="409">85.002</text><text x="518" y="409">84.999</text></g>
+<g class="label" text-anchor="middle"><text x="104" y="564">第 3 层</text><text x="242" y="564">第 6 层</text><text x="380" y="564">第 9 层</text><text x="518" y="564">第 12 层</text></g>
+<text x="28" y="609" class="small">第 3 层校准均值：0.706 / 0.133 / 0.160，不是 1/3。</text>
+<text x="28" y="635" class="small">所有专家仍计算；本图不衡量训练收益或推理加速。</text>
+</svg>

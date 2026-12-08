@@ -1,0 +1,61 @@
+{
+  "input_sha256": {
+    "traffic-routing-resolution.json": "54913d5d2b6cc3719357510b728f021a4804d0e27c142fcd0fb5d655b49f1ffb",
+    "traffic-matched-640.json": "ff2a0885ee99f3399a8bec2c56e1eb5277b89b101add5e78301edde204767932",
+    "traffic-versions.csv": "5f329ed349aa14816ecd6d5f23765f24ad54237ed0be63c854d23f14eee84937",
+    "head-summary.csv": "dfd4454351777947c8f764d5721977d3eabee83e55e41408f23e2e58f06058be",
+    "backbone-sparse.json": "18583f13636a6155317e34e977ce894496e60628cf3e45c09f7bc628b445e063"
+  },
+  "contrasts": {
+    "416_training_recipe_dynamic_minus_static_val": {
+      "person": 0.27800000000000225,
+      "bicycle": 0.4109999999999996,
+      "car": -0.08900000000000041,
+      "mean": 0.20000000000000048
+    },
+    "640_training_recipe_dynamic_minus_static_val": {
+      "person": 1.0867348654527709,
+      "bicycle": 0.9859880390200165,
+      "car": 0.5816056299761313,
+      "mean": 0.8847761781496396
+    },
+    "416_training_recipe_dynamic_minus_static_test": {
+      "person": -0.14199999999999946,
+      "bicycle": -2.827,
+      "car": 0.3699999999999992,
+      "mean": -0.8663333333333334
+    },
+    "640_training_recipe_dynamic_minus_static_test": {
+      "person": 0.9223823693549543,
+      "bicycle": 0.702510736553015,
+      "car": 0.6739450734575853,
+      "mean": 0.7662793931218516
+    },
+    "416_same_checkpoint_real_minus_mask000_val": {
+      "person": -0.052868769704195184,
+      "bicycle": 0.18902244124882894,
+      "car": -0.018527656582409402,
+      "mean": 0.03920867165407479
+    },
+    "640_same_checkpoint_real_minus_mask000_val": {
+      "person": -0.10061865490958721,
+      "bicycle": 0.1186829262330491,
+      "car": 0.009263952568938638,
+      "mean": 0.009109407964133509
+    },
+    "res_x_recipe_interaction_test_points": 1.6326127264551848,
+    "two_class_dynamic_minus_static": {
+      "person": -0.3237061315736227,
+      "car": -0.6230604393063217,
+      "mean": -0.4733832854399722
+    },
+    "dense_minus_identity_single_image": {
+      "AP": 0.029863436123089837,
+      "p50_ms": 3.282672499608452
+    },
+    "top2_minus_dense_single_image": {
+      "AP": -21.902328175617587,
+      "p50_ms": 3.5211455001444847
+    }
+  }
+}

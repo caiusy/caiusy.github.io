@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 420" role="img" aria-labelledby="title desc">
+<title id="title">YOLO × MoE｜三种改动，三组对照</title><desc id="desc">路由看同配置动态与固定；尺寸看同权重不同输入；训练数据看等预算换图。各组不能跨评测集比较。</desc>
+<rect width="840" height="420" rx="20" fill="#102b3e"/>
+<g font-family="system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+<g fill="#b8ddd9" font-size="20" font-weight="600" letter-spacing="2"><text x="42" y="52">FIELD NOTES  /  ABLATION STUDY</text></g>
+<text x="40" y="120" fill="#fff" font-size="53" font-weight="700">YOLO × MoE</text>
+<text x="43" y="173" fill="#e8f4f0" font-size="34">三种改动，三组对照</text>
+<path d="M42 202H798" stroke="#658393"/>
+<g font-size="29" font-weight="700" fill="#fff"><text x="44" y="268">01　路由</text><text x="306" y="268">02　尺寸</text><text x="567" y="268">03　样本</text></g>
+<g fill="#d2e5ed" font-size="22"><text x="44" y="317">动态 vs 固定</text><text x="306" y="317">同权重改尺寸</text><text x="567" y="317">等预算换训练图</text></g>
+<g fill="#5dd0b6"><rect x="44" y="348" width="56" height="5"/><rect x="306" y="348" width="56" height="5"/><rect x="567" y="348" width="56" height="5"/></g></g></svg>

@@ -1,0 +1,117 @@
+/* Desktop articles only. The same measure aligns every section, even in focus
+   mode or between sidebar breakpoints. Phones and print retain their own rules. */
+@media screen and (min-width: 768px) {
+  .l_body[layout="post"] {
+    --reading-measure: 48rem;
+    --reading-gutter: clamp(1.25rem, 2.6vw, 2.25rem);
+    --reading-inset: max(var(--reading-gutter), calc((100% - var(--reading-measure)) / 2));
+  }
+  html:not(.reader-focus) .l_body[layout="post"] { max-width: 88rem; }
+  .l_body[layout="post"] > .l_main { min-width: 0; }
+  .l_body[layout="post"] > .l_main::before { content: none; }
+  .l_body[layout="post"] .l_main > :is(.article.banner, article.md-text.content, .reader-tools, .article-footer) {
+    box-sizing: border-box;
+    max-width: none;
+    margin-inline: 0;
+    padding-inline: var(--reading-inset);
+    border-inline: 1px solid var(--rule);
+    background: var(--surface);
+  }
+  .l_body[layout="post"] .l_main > .article.banner {
+    padding-block: clamp(1.25rem, 2.2vw, 2rem) .9rem;
+    border-top: 2px solid var(--accent);
+    border-bottom: 0;
+    border-radius: 12px 12px 0 0;
+    box-shadow: none;
+  }
+  .l_body[layout="post"] .article.banner::before {
+    margin-bottom: .7rem;
+    font-size: .65rem;
+    letter-spacing: .12em;
+  }
+  .l_body[layout="post"] .article.banner .content .top { margin: 0 0 .65rem; }
+  .l_body[layout="post"] .article.banner .breadcrumb { padding: 0; border: 0; background: none; }
+  .l_body[layout="post"] .article.banner .bottom.only-title .text-area { min-width: 0; }
+  .l_body[layout="post"] .article.banner .content .bottom.only-title h1.text.title {
+    display: block;
+    margin: 0;
+    padding: 0;
+    font-size: clamp(1.65rem, 2.1vw, 1.78rem);
+    line-height: 1.36;
+    font-weight: 730;
+    letter-spacing: -.025em;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+    color: var(--ink);
+  }
+  .l_body[layout="post"] .l_main > .article.banner + .reader-tools {
+    margin-inline: 0;
+    padding: .5rem var(--reading-inset);
+    border-block: 1px solid var(--rule);
+    background: var(--surface);
+  }
+  .l_body[layout="post"] .l_main > article.md-text.content {
+    padding-block: clamp(1.4rem, 2.3vw, 2rem) .6rem;
+    line-height: 1.85;
+    overflow-wrap: break-word;
+  }
+  .l_body[layout="post"] .l_main > article.md-text.content > * {
+    box-sizing: border-box;
+    max-width: 100%;
+  }
+  .l_body[layout="post"] .l_main > article.md-text.content p { line-height: 1.85; }
+  .l_body[layout="post"] .l_main > article.md-text.content > p { margin-block: 1.05em; }
+  /* A first paragraph is not necessarily an abstract: sometimes it is a figure.
+     Use the author's actual blockquotes for asides, not paragraph position. */
+  .l_body[layout="post"] .l_main > article.md-text.content > p:first-child {
+    margin-top: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    line-height: inherit;
+  }
+  .l_body[layout="post"] .l_main > article.md-text.content > h2 {
+    margin: 2.2em 0 .7em;
+    padding: .75em 0 0;
+    line-height: 1.45;
+  }
+  .l_body[layout="post"] .l_main > article.md-text.content > h2::after { content: none; }
+  .l_body[layout="post"] .l_main > article.md-text.content > h3 { margin: 1.6em 0 .55em; }
+  .l_body[layout="post"] .l_main > article.md-text.content > :is(h2,h3):first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+  .l_body[layout="post"] .l_main > article.md-text.content :is(.image-zoom img, p > img, figure > img, a > img):not(.emoji) {
+    /* Do not stretch small images, crop diagrams, or change the original file.
+       The native zoom dialog lives outside the article and keeps full resolution. */
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: clamp(18rem, 48vh, 27rem);
+    object-fit: contain;
+  }
+  .l_body[layout="post"] .l_main > article .image-zoom { margin: 1.15em auto; }
+  .l_body[layout="post"] .l_main > article p:has(> .image-zoom:only-child) { margin-block: 1.5em; }
+  .l_body[layout="post"] .l_main > article p > .image-zoom:only-child { margin-block: 0; }
+  .l_body[layout="post"] .l_main > article p:first-child > .image-zoom:first-child { margin-top: 0; }
+  .l_body[layout="post"] .l_main > article :is(.table-scroll, .highlight, pre) {
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+  }
+  .l_body[layout="post"] .l_main > article .table-scroll th,
+  .l_body[layout="post"] .l_main > article .table-scroll td { vertical-align: top; }
+  .l_body[layout="post"] .l_main > .article-footer { padding-block: 0 1rem; }
+  .l_body[layout="post"] .l_main > .article-footer > section { margin-block: 0; }
+  .l_body[layout="post"] .l_main > .article-footer .copy-area { box-sizing: border-box; min-width: 0; }
+  .l_body[layout="post"] .l_main > :is(#read-next, #comments, .page-footer) {
+    box-sizing: border-box;
+    width: auto;
+    max-width: none;
+    margin-inline: calc(var(--reading-inset) + 1px);
+    min-width: 0;
+  }
+  .l_body[layout="post"] .l_main > #read-next { margin-top: 1.25rem; }
+}

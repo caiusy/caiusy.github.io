@@ -22,7 +22,7 @@
     if(!$('#home-labs')){
       const lab=document.createElement('section');lab.id='home-labs';lab.className='home-labs';lab.setAttribute('aria-labelledby','home-labs-title');
       lab.innerHTML='<div class="home-labs-main"><p class="home-labs-kicker">INTERACTIVE / 08 LABS</p><h2 id="home-labs-title">把公式变成<br>可以亲手操作的实验。</h2><p>从 Attention、MoE 到 LoRA 与 RLHF，改变变量、观察计算，再回到论文和代码。</p><a class="home-labs-all" href="/labs/">探索全部实验 <span aria-hidden="true">↗</span></a></div><div class="home-labs-list" aria-label="精选实验"><a href="/labs/attention/"><span>01 / 模型机制</span><strong>Transformer Attention</strong><b aria-hidden="true">↗</b></a><a href="/labs/lora/"><span>06 / 高效微调</span><strong>LoRA 矩阵训练</strong><b aria-hidden="true">↗</b></a><a href="/labs/moe/"><span>04 / 稀疏计算</span><strong>MoE 专家路由</strong><b aria-hidden="true">↗</b></a><a href="/labs/rlhf/"><span>03 / 对齐训练</span><strong>RLHF / PPO</strong><b aria-hidden="true">↗</b></a></div>';
-      homeHero.querySelector('.topic-tracks')?.after(lab);
+      $('.fieldnotes-resources .topic-tracks')?.after(lab);
     }
   }
   const mainMenu=$('.l_left .menu');
@@ -93,7 +93,16 @@
   // Load the index only when the reader asks to search. Share the pending request.
   const navButton=$('[data-site-nav]');
   navButton?.addEventListener('click',()=>{const open=$('.l_body').toggleAttribute('leftbar');navButton.setAttribute('aria-expanded',String(open));});
-  $('[data-site-search]')?.addEventListener('click',()=>{$('.l_body')?.setAttribute('leftbar','');navButton?.setAttribute('aria-expanded','true');$('#search-input')?.focus();});
+  const searchButton=$('[data-site-search]');
+  let drawerOpener=null;
+  function openSearch(trigger) {
+    if(matchMedia('(max-width: 667px)').matches){
+      drawerOpener=trigger && !trigger.closest('.l_left') && trigger!==document.body ? trigger : searchButton;
+      $('.l_body')?.setAttribute('leftbar','');navButton?.setAttribute('aria-expanded','true');
+    }
+    $('#search-input')?.focus();
+  }
+  searchButton?.addEventListener('click',()=>openSearch(searchButton));
   const input=$('#search-input'),results=$('#search-result'),wrapper=$('#search-wrapper');
   if(!input||!results||!wrapper)return;
   const hint=document.createElement('div');hint.className='search-shortcut';hint.textContent='⌘ / Ctrl K 搜索 · Esc 清空';wrapper.after(hint);
@@ -131,7 +140,14 @@
     }catch{if(current===version){status.textContent='搜索索引加载失败。';const retry=document.createElement('button');retry.type='button';retry.textContent='重试';retry.addEventListener('click',search);status.append(' ',retry);}}
   }
   input.addEventListener('input',()=>{version++;clearTimeout(timer);timer=setTimeout(search,160);});
-  input.addEventListener('keydown',e=>{if(e.key==='Escape'){input.value='';search();input.blur();}if(e.key==='ArrowDown'){e.preventDefault();results.querySelector('a')?.focus();}});
-  results.addEventListener('keydown',e=>{const links=[...results.querySelectorAll('a')],i=links.indexOf(document.activeElement);if(e.key==='ArrowDown'){e.preventDefault();links[Math.min(i+1,links.length-1)]?.focus();}if(e.key==='ArrowUp'){e.preventDefault();i<=0?input.focus():links[i-1].focus();}if(e.key==='Escape'){input.value='';search();input.focus();}});
-  addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();const body=$('.l_body');if(innerWidth<=667)body?.setAttribute('leftbar','');input.focus();}});
+  function leaveSearch(){
+    input.value='';clearTimeout(timer);search();
+    if(matchMedia('(max-width: 667px)').matches && $('.l_body')?.hasAttribute('leftbar')){
+      $('.l_body').removeAttribute('leftbar');navButton?.setAttribute('aria-expanded','false');
+      (drawerOpener || searchButton || navButton)?.focus();drawerOpener=null;
+    }else input.focus();
+  }
+  input.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();leaveSearch();}if(e.key==='ArrowDown'){e.preventDefault();results.querySelector('a')?.focus();}});
+  results.addEventListener('keydown',e=>{const links=[...results.querySelectorAll('a')],i=links.indexOf(document.activeElement);if(e.key==='ArrowDown'){e.preventDefault();links[Math.min(i+1,links.length-1)]?.focus();}if(e.key==='ArrowUp'){e.preventDefault();i<=0?input.focus():links[i-1].focus();}if(e.key==='Escape'){e.preventDefault();leaveSearch();}});
+  addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openSearch(document.activeElement);}});
 })();

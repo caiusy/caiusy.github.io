@@ -1,0 +1,87 @@
+/* The linked paper is the destination; its cover is a small visual index,
+   not a full-bleed banner. This file is requested only on real post lists. */
+.l_main { --listing-width: 60rem; --listing-inset: clamp(.875rem, 2.4vw, 2rem); }
+.l_main > :is(.post-list.post, .fieldnotes-hero, .latest-heading, .fieldnotes-resources, .paginator-wrap) {
+  box-sizing: border-box; width: min(calc(100% - var(--listing-inset) * 2), var(--listing-width)); margin-inline: auto;
+}
+.l_main .post-list.post { display: grid; gap: .67rem; margin-block: .65rem 1.5rem; }
+.l_main .post-list.post .post-card-wrap { min-width: 0; }
+.l_main .post-list.post a.post-card.post {
+  margin: 0; background: var(--surface); border: 1px solid var(--rule);
+  border-radius: 11px; box-shadow: none; transform: none;
+  transition: border-color .16s ease, background-color .16s ease;
+}
+.l_main .post-list.post a.post-card.post:is(:hover, :focus-visible) {
+  border-color: var(--accent); box-shadow: none; transform: none;
+}
+.l_main .post-list.post a.post-card.post:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.post-list.post .post-card.post > article.md-text {
+  box-sizing: border-box; display: grid; grid-template-columns: minmax(0,1fr);
+  gap: .38rem 1.15rem; padding: 1rem clamp(1rem,2vw,1.45rem);
+  align-content: center; min-width: 0;
+}
+.post-list.post .post-card.post > article:has(> .post-cover) { grid-template-columns: minmax(0,1fr) clamp(6rem,11vw,9rem); }
+.l_main .post-list.post .post-card.post .post-title {
+  grid-column: 1; grid-row: 1; margin: 0; padding: 0; min-width: 0;
+  color: var(--ink); font-size: clamp(1.08rem,1.45vw,1.29rem)!important;
+  font-weight: 680; line-height: 1.45!important; letter-spacing: -.02em; overflow-wrap: anywhere;
+}
+.l_main .post-list.post .post-card.post:is(:hover,:focus-visible) .post-title { color: var(--accent); }
+.post-list.post .post-card.post .excerpt { grid-column: 1; grid-row: 2; min-width: 0; margin: 0; }
+.post-list.post .post-card.post .excerpt > p {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+  margin: 0; font-size: .885rem; color: var(--muted); line-height: 1.6;
+}
+.post-list.post .post-card.post .meta.cap {
+  grid-column: 1; grid-row: 3; display: flex; flex-wrap: wrap; align-items: center;
+  gap: .2rem .8rem; margin: .1rem 0 0; padding: 0; border: 0;
+  color: var(--muted); font-size: .76rem; line-height: 1.55; font-variant-numeric: tabular-nums;
+}
+.post-list.post .post-card.post .meta.cap > span + span { margin: 0; }
+.post-list.post .post-card.post .meta.cap svg { height: .85rem; width: .85rem; margin-right: .3rem; transform: none; }
+.post-list.post .post-card.post .post-cover {
+  grid-column: 2; grid-row: 1 / 4; align-self: center;
+  box-sizing: border-box; width: 100%; height: 5.5rem; margin: 0; padding: .25rem;
+  display: grid; place-items: center; border: 1px solid var(--rule); border-radius: 6px;
+  background: var(--paper); overflow: hidden; transform: none;
+}
+.post-list.post .post-card.post .post-cover img {
+  display: block; box-sizing: border-box; width: 100%; height: 100%; min-height: 0;
+  object-fit: contain; aspect-ratio: auto; filter: none; border: 0; border-radius: 0;
+}
+.l_main .fieldnotes-hero { margin-block: 1.25rem 1.65rem; padding: 1.3rem 0 0; }
+.fieldnotes-hero .eyebrow { margin-bottom: .55rem; }
+.fieldnotes-hero h1 { font-size: clamp(1.9rem,3.6vw,3.05rem); line-height: 1.22; margin: 0 0 .65rem; }
+.fieldnotes-hero h1 br { display: none; }
+.fieldnotes-hero .hero-description { max-width: 50rem; font-size: .94rem; line-height: 1.7; margin: 0; }
+.fieldnotes-hero .hero-actions { gap: .5rem; margin: 1rem 0 0; }
+.fieldnotes-hero .hero-actions a { padding: .55rem .8rem; font-size: .85rem; }
+.fieldnotes-hero .hero-actions a span { margin-inline-start: .35rem; }
+.l_main .latest-heading { margin-block: 0 .65rem; align-items: baseline; scroll-margin-block-start: 1rem; }
+.l_main .latest-heading h2,.fieldnotes-resources > h2 { margin: 0; font-size: 1.1rem; color: var(--ink); }
+.fieldnotes-resources { margin-block: 2rem; }
+.fieldnotes-resources > h2 { margin-bottom: .75rem; }
+.l_main .paginator-wrap a { min-width: 2rem; min-height: 2rem; }
+@media (max-width: 600px) {
+  .l_main { --listing-inset: .9rem; }
+  .l_main .fieldnotes-hero { margin-block: .8rem 1.15rem; padding-block-start: .85rem; }
+  .fieldnotes-hero .hero-actions { margin-top: .65rem; gap: .35rem; }
+  .fieldnotes-hero .hero-actions a { padding: .5rem .6rem; }
+  .l_main .post-list.post { gap: .6rem; }
+  .post-list.post .post-card.post > article.md-text { padding: .85rem .9rem; gap: .33rem .6rem; }
+  .post-list.post .post-card.post > article:has(> .post-cover) { grid-template-columns: minmax(0,1fr) 4.15rem; }
+  .l_main .post-list.post .post-card.post .post-title { grid-column: 1 / -1; }
+  .post-list.post .post-card.post .post-cover { grid-row: 2 / 4; height: 3.1rem; padding: .15rem; }
+  .post-list.post .post-card.post .meta.cap { font-size: .72rem; }
+}
+@media print {
+  .fieldnotes-hero .hero-actions, .fieldnotes-resources, .paginator-wrap { display: none; }
+  .post-list.post a.post-card.post { break-inside: avoid; }
+}
+
+/* The custom mobile header already identifies the site. Keep the tab bar and
+   put the small optional companion opposite the lower-right navigation. */
+@media (max-width: 667px) {
+  .l_main > header.header.mobile-only { display: none!important; }
+  .study-pikachu.article-companion:not(.is-small) { left: 8px; right: auto; }
+}

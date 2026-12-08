@@ -1,12 +1,12 @@
 /* Draggable companion; artwork: PokéAPI sprites/official-artwork/25.png. */
 (() => {
   'use strict';
-  const articlePage=!!document.querySelector('.l_body[layout="post"]');
-  const compactArticle=()=>articlePage && matchMedia('(max-width:767px)').matches;
+  const readingSurface=!!document.querySelector('.l_body[layout="post"], .post-list.post .post-card.post');
+  const compactReader=()=>readingSurface && matchMedia('(max-width:767px)').matches;
   let bubbleTimer;
   const host = document.createElement('aside');
   host.className = 'study-cat study-pikachu';
-  if(articlePage)host.classList.add('article-companion');
+  if(readingSurface)host.classList.add('article-companion');
   host.setAttribute('aria-label', '学习伙伴皮卡丘');
   host.innerHTML = `<div class="cat-note" role="status">皮卡丘陪你学习，拖动我可以换位置。⚡</div>
     <button class="cat-toggle" type="button" aria-label="收起学习伙伴" title="收起学习伙伴">−</button>
@@ -67,7 +67,7 @@
     moodIndex = (index + moods.length) % moods.length;
     host.classList.remove(...moods.map(item => item[0]));
     host.classList.add(moods[moodIndex][0]);
-    if (announce && !compactArticle()) note.textContent = moods[moodIndex][1];
+    if (announce && !compactReader()) note.textContent = moods[moodIndex][1];
     clearTimeout(moodTimer);
     moodTimer = setTimeout(() => setMood(moodIndex + 1), 7500);
   }
@@ -98,7 +98,7 @@
   character.addEventListener('click', e => {
     if (suppressClick) { e.preventDefault(); suppressClick = false; return; }
     setMood(moodIndex + 1);
-    if(compactArticle()){
+    if(compactReader()){
       host.classList.add('show-tip');
       clearTimeout(bubbleTimer);
       bubbleTimer=setTimeout(()=>host.classList.remove('show-tip'),4400);

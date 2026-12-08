@@ -152,9 +152,9 @@
     <id>https://caiusy.github.io/2026/10/04/llm-history-eighty-years/</id>
     <link href="https://caiusy.github.io/2026/10/04/llm-history-eighty-years/"/>
     <published>2026-10-04T10:00:00.000Z</published>
-    <summary>从1943年人造神经元到2026年GPT-5.6、推理模型与Agent，以七幕故事、原创图和一张密集时间线，通俗讲清大模型八十余年的技术演进。</summary>
-    <title>大模型发展史：从“会算”到“会聊、会看、会做事”的八十年</title>
-    <updated>2026-10-04T12:00:00.000Z</updated>
+    <summary>从香农的词频实验和 Bengio 的神经语言模型讲起，梳理 Transformer、规模化预训练、ChatGPT、推理模型与智能体。用手算例题、三张新图和原始文献，分清模型学了什么、运行时又多了什么。</summary>
+    <title>大模型发展史：从词频统计到推理与智能体（1943—2026）</title>
+    <updated>2026-12-08T16:31:00.000Z</updated>
   </entry>
   <entry>
     <author>

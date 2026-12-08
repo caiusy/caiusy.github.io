@@ -52,14 +52,42 @@
   // Native image dialog: no image CDN or third-party lightbox is needed.
   if(article && typeof HTMLDialogElement!=='undefined'){
     const dialog=document.createElement('dialog');dialog.className='zoom-dialog';dialog.setAttribute('aria-label','放大查看图示');
-    const close=document.createElement('button');close.type='button';close.textContent='关闭 ×';close.addEventListener('click',()=>dialog.close());
-    const image=document.createElement('img'),caption=document.createElement('p');dialog.append(close,image,caption);document.body.append(dialog);
+    const controls=document.createElement('div');controls.className='zoom-tools';
+    const close=document.createElement('button');close.type='button';close.textContent='关闭';close.autofocus=true;
+    close.addEventListener('click',()=>dialog.close());
+    const full=document.createElement('button');full.type='button';full.textContent='原尺寸';
+    const open=document.createElement('a');open.textContent='打开原图';open.target='_blank';open.rel='noopener';
+    controls.append(close,full,open);
+    const viewport=document.createElement('div');viewport.className='zoom-viewport';viewport.tabIndex=0;
+    viewport.setAttribute('role','region');viewport.setAttribute('aria-label','图像，可用方向键平移原尺寸图片');
+    const image=document.createElement('img'),caption=document.createElement('p');
+    viewport.append(image);dialog.append(controls,viewport,caption);document.body.append(dialog);
+    const fit=natural=>{dialog.classList.toggle('natural-size',natural);full.setAttribute('aria-pressed',String(natural));full.textContent=natural?'适合窗口':'原尺寸';viewport.scrollTo(0,0);};
+    full.addEventListener('click',()=>{fit(!dialog.classList.contains('natural-size'));if(dialog.classList.contains('natural-size'))viewport.focus();});
     dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});
     article.querySelectorAll('img').forEach(img=>{
       if(img.closest('a,button')||img.classList.contains('emoji')||img.hasAttribute('no-lazy'))return;
       const button=document.createElement('button');button.type='button';button.className='image-zoom';button.setAttribute('aria-label','放大图示：'+(img.alt||'文章配图'));
       img.before(button);button.append(img);img.decoding='async';
-      button.addEventListener('click',()=>{image.src=img.currentSrc||img.src;image.alt=img.alt;caption.textContent=img.alt;dialog.showModal();});
+      button.addEventListener('click',()=>{
+        const src=img.dataset.original||img.src;
+        image.src=src;image.alt=img.alt;open.href=src;caption.textContent=img.alt;
+        dialog.showModal();fit(false);
+      });
+    });
+  }
+  // Preserve table semantics, and make horizontal scrolling reachable by keyboard on narrow screens.
+  if(article){
+    article.querySelectorAll('table').forEach(table=>{
+      if(table.closest('figure.highlight,pre,.table-scroll')||!table.querySelector('th'))return;
+      const wrapper=document.createElement('div');wrapper.className='table-scroll';
+      const hint=document.createElement('span');hint.className='table-scroll-hint';hint.textContent='表格可左右滑动';hint.hidden=true;
+      const label=(table.querySelector('caption')?.textContent||table.querySelector('th')?.textContent||'数据表').trim();
+      wrapper.setAttribute('aria-label',label+'，可左右滚动');wrapper.setAttribute('role','region');
+      table.before(hint,wrapper);wrapper.append(table);
+      const measure=()=>{const wide=wrapper.scrollWidth>wrapper.clientWidth+2;hint.hidden=!wide;wrapper.tabIndex=wide?0:-1;};
+      if(window.ResizeObserver){const observer=new ResizeObserver(measure);observer.observe(wrapper);observer.observe(table);}else{addEventListener('resize',measure);}
+      measure();
     });
   }
   // Load the index only when the reader asks to search. Share the pending request.

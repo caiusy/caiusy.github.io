@@ -20,16 +20,16 @@
   <title>GPT 系列深度解析：从 GPT-1 到 GPT-3 - Caius Lu</title>
 
   
-    <meta name="description" content="摘要：本文深度解析 OpenAI 的 GPT 系列模型演进之路。从 GPT-1 的预训练+微调范式，到 GPT-2 的零样本尝试，再到 GPT-3 的上下文学习（In-context Learning）与规模法则（Scaling Laws）。文章详细拆解了模型架构、Tensor 维度变化、训练数据流，并配有 13 张可视化图表与通俗易懂的费曼式讲解。">
+    <meta name="description" content="对照 GPT-1、GPT-2 和 GPT-3，区分预训练、任务微调与在提示中给模型示例三种用法。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="GPT 系列深度解析：从 GPT-1 到 GPT-3">
 <meta property="og:url" content="https://caiusy.github.io/2026/02/05/2026-02-05-gpt-series-deep-dive/">
 <meta property="og:site_name" content="Caius Lu">
-<meta property="og:description" content="摘要：本文深度解析 OpenAI 的 GPT 系列模型演进之路。从 GPT-1 的预训练+微调范式，到 GPT-2 的零样本尝试，再到 GPT-3 的上下文学习（In-context Learning）与规模法则（Scaling Laws）。文章详细拆解了模型架构、Tensor 维度变化、训练数据流，并配有 13 张可视化图表与通俗易懂的费曼式讲解。">
+<meta property="og:description" content="对照 GPT-1、GPT-2 和 GPT-3，区分预训练、任务微调与在提示中给模型示例三种用法。">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://caiusy.github.io/images/avatar.jpg">
 <meta property="article:published_time" content="2026-02-05T08:30:00.000Z">
-<meta property="article:modified_time" content="2026-10-23T17:22:59.999Z">
+<meta property="article:modified_time" content="2026-12-08T16:15:42.814Z">
 <meta property="article:author" content="Caius Lu">
 <meta property="article:tag" content="深度学习">
 <meta property="article:tag" content="大模型">
@@ -65,7 +65,7 @@
 
   
 
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Caius Lu","sameAs":[],"image":"https://caiusy.github.io/images/avatar.jpg"},"dateCreated":"2026-02-05T16:30:00+08:00","dateModified":"2026-10-24T01:22:59+08:00","datePublished":"2026-02-05T16:30:00+08:00","description":"摘要：本文深度解析 OpenAI 的 GPT 系列模型演进之路。从 GPT-1 的预训练+微调范式，到 GPT-2 的零样本尝试，再到 GPT-3 的上下文学习（In-context Learning）与规模法则（Scaling Laws）。文章详细拆解了模型架构、Tensor 维度变化、训练数据流，并配有 13 张可视化图表与通俗易懂的费曼式讲解。","headline":"GPT 系列深度解析：从 GPT-1 到 GPT-3","mainEntityOfPage":{"@type":"WebPage","@id":"https://caiusy.github.io/2026/02/05/2026-02-05-gpt-series-deep-dive/"},"publisher":{"@type":"Organization","name":"Caius Lu","sameAs":[],"image":"https://caiusy.github.io/images/avatar.jpg","logo":{"@type":"ImageObject","url":"https://caiusy.github.io/images/avatar.jpg"}},"url":"https://caiusy.github.io/2026/02/05/2026-02-05-gpt-series-deep-dive/","keywords":"深度学习, 大模型, 多模态, Deep Learning, Fine-tuning","image":[]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Caius Lu","sameAs":[],"image":"https://caiusy.github.io/images/avatar.jpg"},"dateCreated":"2026-02-05T16:30:00+08:00","dateModified":"2026-12-09T00:15:42+08:00","datePublished":"2026-02-05T16:30:00+08:00","description":"摘要：本文深度解析 OpenAI 的 GPT 系列模型演进之路。从 GPT-1 的预训练+微调范式，到 GPT-2 的零样本尝试，再到 GPT-3 的上下文学习（In-context Learning）与规模法则（Scaling Laws）。文章详细拆解了模型架构、Tensor 维度变化、训练数据流，并配有 13 张可视化图表与通俗易懂的费曼式讲解。","headline":"GPT 系列深度解析：从 GPT-1 到 GPT-3","mainEntityOfPage":{"@type":"WebPage","@id":"https://caiusy.github.io/2026/02/05/2026-02-05-gpt-series-deep-dive/"},"publisher":{"@type":"Organization","name":"Caius Lu","sameAs":[],"image":"https://caiusy.github.io/images/avatar.jpg","logo":{"@type":"ImageObject","url":"https://caiusy.github.io/images/avatar.jpg"}},"url":"https://caiusy.github.io/2026/02/05/2026-02-05-gpt-series-deep-dive/","keywords":"深度学习, 大模型, 多模态, Deep Learning, Fine-tuning","image":[]}</script>
   <link rel="stylesheet" href="/css/custom.css?v=20261027stats1">
 
 <style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
@@ -86,7 +86,7 @@
 
 
 
-<widget class="widget-wrapper recent post-list"><div class="widget-header dis-select"><span class="name">最近更新</span></div><div class="widget-body fs14"><a class="item title" href="/2026/12/07/yolo-moe-ablation-study/"><span class="title">YOLO 加上混合专家以后，精度究竟从哪里来？</span></a><a class="item title" href="/2026/11/01/radar-camera-05-reliability/"><span class="title">【雷视融合专题 05】雷达不准怎么用：从数据体检到分维度融合</span></a><a class="item title" href="/2026/10/30/radar-camera-04-tracklet-stitching/"><span class="title">【雷视融合专题 04】纯视觉 ID 碎片怎么压到 5%：从轨迹拼接调研到几何约束实验</span></a><a class="item title" href="/2026/10/30/radar-camera-03-pure-vision-recovery/"><span class="title">【雷视融合专题 03】从 ES-MEOT 的 MTPMB 到纯视觉 3D 跟踪：目标丢帧后如何找回原 ID</span></a><a class="item title" href="/2026/10/27/radar-camera-02-point-vs-eot/"><span class="title">【雷视融合专题 02】一辆车为什么会有多个雷达点？从点目标跟踪到 EOT</span></a><a class="item title" href="/2026/10/27/radar-camera-01-datasets/"><span class="title">【雷视融合专题 01】路侧雷视公开数据集：从 RAD、点云到稳定 Radar Track</span></a><a class="item title" href="/2026/10/23/deepseek-dsa-lightning-indexer/"><span class="title">从一个 Token 理解 DeepSeek DSA：Lightning Indexer、Top-K 与 MLA 压缩缓存</span></a><a class="item title" href="/2026/02/22/linkedlist-pointer-complete-guide/"><span class="title">链表与指针完全图解：从内存本质到 LeetCode 实战</span></a><a class="item title" href="/2026/08/30/%E7%BB%93%E5%90%88-MiniMind-%E6%BA%90%E7%A0%81%E5%BD%BB%E5%BA%95%E6%90%9E%E6%87%82-LoRA-%E4%B8%8E-MoE/"><span class="title">结合 MiniMind 源码彻底搞懂 LoRA 与 MoE</span></a><a class="item title" href="/2026/02/23/graph-theory-and-search/"><span class="title">图论与搜索：邻接表、BFS/DFS 与最短路的题型模板</span></a></div></widget>
+<widget class="widget-wrapper recent post-list"><div class="widget-header dis-select"><span class="name">最近更新</span></div><div class="widget-body fs14"><a class="item title" href="/2019/09/14/%E6%A0%91%E7%9A%84%E5%AD%90%E7%BB%93%E6%9E%84/"><span class="title">树的子结构</span></a><a class="item title" href="/2023/01/22/%E6%B5%99%E6%B1%9F%E5%A4%A7%E5%AD%A6%E8%A7%86%E8%A7%89SLAM%E5%85%AC%E5%BC%80%E8%AF%BE-%E4%BB%8E%E8%A7%86%E9%A2%91%E6%A0%87%E5%AE%9A%E5%88%B0SLAM/"><span class="title">从视频标定到SLAM</span></a><a class="item title" href="/2019/09/02/%E7%94%A8%E4%B8%A4%E4%B8%AA%E6%A0%88%E5%AE%9E%E7%8E%B0%E9%98%9F%E5%88%97/"><span class="title">用两个栈实现队列</span></a><a class="item title" href="/2023/01/22/%E7%9B%AE%E6%A0%87%E6%A3%80%E6%B5%8B%E4%B8%AD%E7%9A%84%E5%8C%B9%E9%85%8D%E6%9C%BA%E5%88%B6/"><span class="title">目标检测中的匹配机制</span></a><a class="item title" href="/2019/09/07/%E7%9F%A9%E5%BD%A2%E8%A6%86%E7%9B%96/"><span class="title">矩形覆盖</span></a><a class="item title" href="/2026/08/30/%E7%BB%93%E5%90%88-MiniMind-%E6%BA%90%E7%A0%81%E5%BD%BB%E5%BA%95%E6%90%9E%E6%87%82-LoRA-%E4%B8%8E-MoE/"><span class="title">结合 MiniMind 源码彻底搞懂 LoRA 与 MoE</span></a><a class="item title" href="/2019/09/05/%E8%B7%B3%E5%8F%B0%E9%98%B6/"><span class="title">跳台阶</span></a><a class="item title" href="/2019/09/03/%E9%81%8D%E5%8E%86%E6%96%87%E4%BB%B6%E5%A4%B9%E5%9B%BE%E7%89%87/"><span class="title">遍历文件夹图片</span></a><a class="item title" href="/2019/09/04/%E9%87%87%E5%9D%91%E8%AE%B0%E5%BD%95/"><span class="title">采坑记录</span></a><a class="item title" href="/2019/08/29/%E9%80%8F%E8%A7%86%E5%8F%98%E6%8D%A2/"><span class="title">透视变换</span></a></div></widget>
 </div>
 <footer class="footer dis-select"><div class="social-wrap"><a class="social" href="https://github.com/caiusy" target="_blank" rel="external nofollow noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-2.1c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.68 1.25 3.33.96.1-.74.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.15 1.17A10.9 10.9 0 0 1 12 6.14c.97 0 1.95.13 2.86.38 2.18-1.48 3.14-1.17 3.14-1.17.62 1.58.23 2.74.11 3.03.74.8 1.18 1.82 1.18 3.07 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.07.78 2.16v3.2c0 .3.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg></a></div></footer>
 </div></aside><div class="l_main" id="main" tabindex="-1">
@@ -99,7 +99,7 @@
   <div class="content">
     <div class="top bread-nav footnote"><div class="left"><div class="flex-row" id="breadcrumb"><a class="cap breadcrumb" href="/">主页</a>
 <span class="sep"></span><a class="cap breadcrumb" href="/">文章</a><span class="sep"></span><a class="cap breadcrumb-link" href="/categories/AI%E4%B8%8E%E5%A4%A7%E6%A8%A1%E5%9E%8B/">AI与大模型</a> <span class="sep"></span> <a class="cap breadcrumb-link" href="/categories/AI%E4%B8%8E%E5%A4%A7%E6%A8%A1%E5%9E%8B/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/">深度学习</a></div>
-<div class="flex-row" id="post-meta"><span class="text created">发布于：<time datetime="2026-02-05T08:30:00.000Z">2026-02-05</time></span><span class="sep updated"></span><span class="text updated">更新于：<time datetime="2026-10-23T17:22:59.999Z">2026-10-24</time></span></div></div></div>
+<div class="flex-row" id="post-meta"><span class="text created">发布于：<time datetime="2026-02-05T08:30:00.000Z">2026-02-05</time></span><span class="sep updated"></span><span class="text updated">更新于：<time datetime="2026-12-08T16:15:42.814Z">2026-12-09</time></span></div></div></div>
     
     <div class="bottom only-title">
       
@@ -130,7 +130,7 @@
 <p><strong>GPT 就是一个”续写机器”：给它一段话的开头，它预测接下来应该写什么。</strong></p>
 </blockquote>
 <h3 id="生活类比：作家-vs-考生"><a href="#生活类比：作家-vs-考生" class="headerlink" title="生活类比：作家 vs 考生"></a>生活类比：作家 vs 考生</h3><p>为了直观理解 GPT 的工作方式，我们来看下面这张对比图：</p>
-<p><img src="/images/gpt_series/intuitive_analogy.png" alt="GPT vs BERT 阅读方式对比"></p>
+<p><img src="/images/gpt_series/intuitive_analogy.png" alt="GPT vs BERT 阅读方式对比" width="2085" height="1182" decoding="async"></p>
 <p><strong>图表深度解读</strong>：<br>上图展示了两种截然不同的语言处理模式。</p>
 <ul>
 <li><strong>GPT (上部分)<strong>：被描绘成一个正在打字的</strong>作家</strong>。它的视野是”单向”的（绿色箭头只向右），意味着它只能看到已经写出来的内容。就像写小说一样，作者根据前文 <code>Once upon a time</code> 来构思下一个词 <code>there</code>。这种<strong>自回归（Autoregressive）</strong>的特性使它天生适合<strong>文本生成</strong>任务。</li>
@@ -142,7 +142,7 @@
 <hr>
 <p><a id="timeline"></a></p>
 <h2 id="📅-NLP-预训练时代全景"><a href="#📅-NLP-预训练时代全景" class="headerlink" title="📅 NLP 预训练时代全景"></a>📅 NLP 预训练时代全景</h2><h3 id="里程碑时间线"><a href="#里程碑时间线" class="headerlink" title="里程碑时间线"></a>里程碑时间线</h3><p>下图梳理了 NLP 预训练模型发展的黄金三年（2017-2020）：</p>
-<p><img src="/images/gpt_series/nlp_timeline.png" alt="NLP 预训练模型发展时间线"></p>
+<p><img src="/images/gpt_series/nlp_timeline.png" alt="NLP 预训练模型发展时间线" width="2385" height="883" loading="lazy" decoding="async"></p>
 <p><strong>图表深度解读</strong>：</p>
 <ul>
 <li><strong>起点 (2017.06)<strong>：</strong>Transformer</strong> 的诞生是原点。Google 发布的 <em>Attention Is All You Need</em> 论文提出 Self-Attention 机制，彻底取代了 RNN/LSTM，允许模型并行训练，为大规模模型奠定了基础。</li>
@@ -151,7 +151,7 @@
 <li>**分支三 (Encoder-Decoder)**：中间是 <strong>T5/BART</strong> 等尝试统一两者的架构，试图在理解和生成之间找到平衡。</li>
 </ul>
 <h3 id="模型规模演进"><a href="#模型规模演进" class="headerlink" title="模型规模演进"></a>模型规模演进</h3><p>这短短几年间，模型大小发生了什么变化？</p>
-<p><img src="/images/gpt_series/model_scale_evolution.png" alt="模型参数量演进趋势"></p>
+<p><img src="/images/gpt_series/model_scale_evolution.png" alt="模型参数量演进趋势" width="1200" height="700" loading="lazy" decoding="async"></p>
 <p><strong>图表深度解读</strong>：</p>
 <ul>
 <li>这是一张对数坐标图。纵轴代表参数量（Log scale）。</li>
@@ -163,7 +163,7 @@
 <hr>
 <p><a id="comparison"></a></p>
 <h2 id="⚔️-GPT-vs-BERT-vs-T5：核心差异"><a href="#⚔️-GPT-vs-BERT-vs-T5：核心差异" class="headerlink" title="⚔️ GPT vs BERT vs T5：核心差异"></a>⚔️ GPT vs BERT vs T5：核心差异</h2><h3 id="架构对比"><a href="#架构对比" class="headerlink" title="架构对比"></a>架构对比</h3><p>三者在神经网络架构上究竟有何不同？</p>
-<p><img src="/images/gpt_series/gpt_vs_bert_architecture.png" alt="GPT, BERT, T5 架构对比"></p>
+<p><img src="/images/gpt_series/gpt_vs_bert_architecture.png" alt="GPT, BERT, T5 架构对比" width="2085" height="1481" loading="lazy" decoding="async"></p>
 <p><strong>图表深度解读</strong>：</p>
 <ul>
 <li><strong>GPT (左)<strong>：</strong>Decoder-only</strong> 架构。注意其中的连接线是<strong>单向</strong>的（只从左向右）。这意味着处理第 $i$ 个词时，模型只能看到 $0$ 到 $i-1$ 个词。Masked Self-Attention 强制了这种因果关系。</li>
@@ -171,7 +171,7 @@
 <li><strong>T5 (右)<strong>：</strong>Encoder-Decoder</strong> 架构。左边是一个双向的 Encoder（读入输入），右边是一个单向的 Decoder（生成输出）。这就像机器翻译：先读懂原文（Encode），再写出译文（Decode）。</li>
 </ul>
 <h3 id="训练目标对比"><a href="#训练目标对比" class="headerlink" title="训练目标对比"></a>训练目标对比</h3><p>它们在预训练时分别在做什么题？</p>
-<p><img src="/images/gpt_series/training_objectives_comparison.png" alt="训练目标对比"></p>
+<p><img src="/images/gpt_series/training_objectives_comparison.png" alt="训练目标对比" width="2085" height="1182" loading="lazy" decoding="async"></p>
 <p><strong>图表深度解读</strong>：</p>
 <ul>
 <li><strong>GPT (Autoregressive LM)<strong>：任务是</strong>预测下一个词</strong>。图中显示模型看到 <code>The cat sat</code>，目标是预测 <code>on</code>。这是最自然的语言生成任务。</li>
@@ -182,7 +182,7 @@
 <p><a id="gpt-1"></a></p>
 <h2 id="🔷-第一部分：GPT-1-深度解析"><a href="#🔷-第一部分：GPT-1-深度解析" class="headerlink" title="🔷 第一部分：GPT-1 深度解析"></a>🔷 第一部分：GPT-1 深度解析</h2><h3 id="1-1-核心思想"><a href="#1-1-核心思想" class="headerlink" title="1.1 核心思想"></a>1.1 核心思想</h3><p><strong>GPT-1 (Generative Pre-Training)</strong> 的核心贡献是确立了 <strong>Pre-training + Fine-tuning</strong> 的范式。<br>在此之前，NLP 任务主要靠从头训练（scratch）或使用静态词向量（Word2Vec）。GPT-1 证明：先在一个海量无标注文本上训练一个语言模型，然后针对特定任务（分类、蕴含等）进行微调，效果远超专门设计的模型。</p>
 <h3 id="1-2-🔬-Tensor-维度变化（完整数据流）"><a href="#1-2-🔬-Tensor-维度变化（完整数据流）" class="headerlink" title="1.2 🔬 Tensor 维度变化（完整数据流）"></a>1.2 🔬 Tensor 维度变化（完整数据流）</h3><p>让我们深入模型内部，看看数据是如何流动的。</p>
-<p><img src="/images/gpt_series/gpt_dimension_flow.png" alt="GPT Tensor 维度流向图"></p>
+<p><img src="/images/gpt_series/gpt_dimension_flow.png" alt="GPT Tensor 维度流向图" width="2385" height="1490" loading="lazy" decoding="async"></p>
 <p><strong>图表深度解读</strong>：<br>这张详细的数据流图展示了一个 batch 的数据在 GPT-1 中的完整旅程：</p>
 <ol>
 <li><strong>Input</strong>：输入 Token 序列 <code>[2, 5]</code>（假设 batch=2, seq=5）。</li>
@@ -197,7 +197,7 @@
 <li><strong>FFN</strong>：经过两层全连接层（中间升维到 3072），引入非线性。</li>
 <li><strong>Logits</strong>：最后经过线性层映射回词表大小 <code>[2, 5, 40000]</code>，表示每个位置预测下一个词的概率分布。</li>
 </ol>
-<h3 id="1-3-训练闭环"><a href="#1-3-训练闭环" class="headerlink" title="1.3 训练闭环"></a>1.3 训练闭环</h3><p><img src="/images/gpt_series/gpt_training_loop.png" alt="GPT 训练循环流程"></p>
+<h3 id="1-3-训练闭环"><a href="#1-3-训练闭环" class="headerlink" title="1.3 训练闭环"></a>1.3 训练闭环</h3><p><img src="/images/gpt_series/gpt_training_loop.png" alt="GPT 训练循环流程" width="2085" height="1185" loading="lazy" decoding="async"></p>
 <p><strong>图表深度解读</strong>：</p>
 <ul>
 <li>图展示了标准的 <strong>自监督学习（Self-Supervised Learning）</strong> 循环。</li>
@@ -207,7 +207,7 @@
 <hr>
 <p><a id="gpt-2"></a></p>
 <h2 id="🔷-第二部分：GPT-2-深度解析"><a href="#🔷-第二部分：GPT-2-深度解析" class="headerlink" title="🔷 第二部分：GPT-2 深度解析"></a>🔷 第二部分：GPT-2 深度解析</h2><h3 id="2-1-核心思想：Zero-shot-Learning"><a href="#2-1-核心思想：Zero-shot-Learning" class="headerlink" title="2.1 核心思想：Zero-shot Learning"></a>2.1 核心思想：Zero-shot Learning</h3><p>GPT-2 的标题是 *”Language Models are Unsupervised Multitask Learners”*。<br>OpenAI 发现，当模型足够大、数据足够多时，<strong>不需要 Fine-tuning</strong>，模型就能直接执行任务。<br>比如你给它输入 “Translate to French: cheese =&gt;”，它会自动补全 “fromage”。</p>
-<h3 id="2-2-数据升级：WebText"><a href="#2-2-数据升级：WebText" class="headerlink" title="2.2 数据升级：WebText"></a>2.2 数据升级：WebText</h3><p><img src="/images/gpt_series/gpt_data_comparison.png" alt="GPT 数据集对比"></p>
+<h3 id="2-2-数据升级：WebText"><a href="#2-2-数据升级：WebText" class="headerlink" title="2.2 数据升级：WebText"></a>2.2 数据升级：WebText</h3><p><img src="/images/gpt_series/gpt_data_comparison.png" alt="GPT 数据集对比" width="1485" height="885" loading="lazy" decoding="async"></p>
 <p><strong>图表深度解读</strong>：</p>
 <ul>
 <li>**GPT-1 (左)**：使用的是 <strong>BooksCorpus</strong>，主要是小说书籍。文本风格单一，虽然连贯但覆盖面窄。</li>
@@ -218,7 +218,7 @@
 <hr>
 <p><a id="gpt-3"></a></p>
 <h2 id="🔷-第三部分：GPT-3-深度解析"><a href="#🔷-第三部分：GPT-3-深度解析" class="headerlink" title="🔷 第三部分：GPT-3 深度解析"></a>🔷 第三部分：GPT-3 深度解析</h2><h3 id="3-1-核心思想：In-context-Learning-ICL"><a href="#3-1-核心思想：In-context-Learning-ICL" class="headerlink" title="3.1 核心思想：In-context Learning (ICL)"></a>3.1 核心思想：In-context Learning (ICL)</h3><p>GPT-3 并没有修改模型架构，而是将参数量推到了恐怖的 <strong>1750亿</strong>。在这个尺度下，模型涌现出了神奇的 <strong>上下文学习（In-context Learning）</strong> 能力。</p>
-<p><img src="/images/gpt_series/gpt_in_context_learning.png" alt="In-context Learning 示意图"></p>
+<p><img src="/images/gpt_series/gpt_in_context_learning.png" alt="In-context Learning 示意图" width="2085" height="1185" loading="lazy" decoding="async"></p>
 <p><strong>图表深度解读</strong>：<br>这张图解释了 GPT-3 独特的使用方式——不需要更新模型权重（梯度下降），只需要在 Prompt 中给它”演示”一下：</p>
 <ul>
 <li>**Zero-shot (上)**：不给例子，直接问。例如：”Translate English to French: cheese =&gt;”。这对模型要求最高。</li>
@@ -226,7 +226,7 @@
 <li>**Few-shot (下)**：给 10-100 个例子。这能极大地提升模型性能。<br><strong>本质</strong>：GPT-3 将”学习”过程从”更新权重”变成了”读取上下文”。</li>
 </ul>
 <h3 id="3-2-Scaling-Laws-规模法则"><a href="#3-2-Scaling-Laws-规模法则" class="headerlink" title="3.2 Scaling Laws (规模法则)"></a>3.2 Scaling Laws (规模法则)</h3><p>OpenAI 在训练 GPT-3 时发现了一个惊人的规律。</p>
-<p><img src="/images/gpt_series/gpt_scaling_law.png" alt="Scaling Laws 曲线"></p>
+<p><img src="/images/gpt_series/gpt_scaling_law.png" alt="Scaling Laws 曲线" width="1477" height="887" loading="lazy" decoding="async"></p>
 <p><strong>图表深度解读</strong>：</p>
 <ul>
 <li>这三张图展示了 Loss（测试误差）与三个变量的关系：**计算量(C)、数据集大小(D)、参数量(N)**。</li>
@@ -234,7 +234,7 @@
 <li>**幂律分布 (Power Law)**：这意味着性能的提升与投入资源呈幂律关系（$L \propto N^{-\alpha}$）。</li>
 <li><strong>启示</strong>：只要你增加参数、增加数据、增加算力，模型的效果就会<strong>可预测地</strong>变好。这给了 OpenAI 巨大的信心去烧钱训练 GPT-4。</li>
 </ul>
-<h3 id="3-3-参数量对比"><a href="#3-3-参数量对比" class="headerlink" title="3.3 参数量对比"></a>3.3 参数量对比</h3><p><img src="/images/gpt_series/gpt_params_comparison.png" alt="GPT 参数量对比柱状图"></p>
+<h3 id="3-3-参数量对比"><a href="#3-3-参数量对比" class="headerlink" title="3.3 参数量对比"></a>3.3 参数量对比</h3><p><img src="/images/gpt_series/gpt_params_comparison.png" alt="GPT 参数量对比柱状图" width="1786" height="1034" loading="lazy" decoding="async"></p>
 <p><strong>图表深度解读</strong>：</p>
 <ul>
 <li>这是一张极具视觉冲击力的对比图。</li>
@@ -246,14 +246,14 @@
 <hr>
 <p><a id="evolution"></a></p>
 <h2 id="🔷-三代演进对比总结"><a href="#🔷-三代演进对比总结" class="headerlink" title="🔷 三代演进对比总结"></a>🔷 三代演进对比总结</h2><h3 id="任务适配方法演进"><a href="#任务适配方法演进" class="headerlink" title="任务适配方法演进"></a>任务适配方法演进</h3><p>我们如何让模型为我们工作？三代模型给出了不同的答案。</p>
-<p><img src="/images/gpt_series/adaptation_comparison.png" alt="任务适配方法演进"></p>
+<p><img src="/images/gpt_series/adaptation_comparison.png" alt="任务适配方法演进" width="1200" height="600" loading="lazy" decoding="async"></p>
 <p><strong>图表深度解读</strong>：</p>
 <ul>
 <li><strong>GPT-1 (左)<strong>：</strong>Fine-tuning</strong>。模型是通用的，但使用时需要改变模型结构（加分类头）并重新训练权重。缺点是每个任务都需要存一份模型副本。</li>
 <li><strong>GPT-2 (中)<strong>：</strong>Zero-shot</strong>。完全不改变模型，通过构造 Prompt 诱导模型输出。但效果往往不如微调。</li>
 <li><strong>GPT-3 (右)<strong>：</strong>Few-shot ICL</strong>。不改变权重，但在输入中加入少量示例（Context）。这结合了前两者的优点：既不需要训练，又能通过示例让模型快速适应特定任务。</li>
 </ul>
-<h3 id="全面对比表"><a href="#全面对比表" class="headerlink" title="全面对比表"></a>全面对比表</h3><p><img src="/images/gpt_series/gpt_comparison_table.png" alt="GPT 三代参数对比表"></p>
+<h3 id="全面对比表"><a href="#全面对比表" class="headerlink" title="全面对比表"></a>全面对比表</h3><p><img src="/images/gpt_series/gpt_comparison_table.png" alt="GPT 三代参数对比表" width="1400" height="800" loading="lazy" decoding="async"></p>
 <p>这张表格总结了三代模型的关键参数。注意 <strong>Context Window (上下文窗口)</strong> 的变化：从 512 到 1024 再到 2048。这意味着模型能”记住”更长的对话历史。</p>
 <hr>
 <p><a id="code"></a></p>

@@ -65,7 +65,7 @@
 
   
 
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Caius Lu","sameAs":[],"image":"https://caiusy.github.io/images/avatar.jpg"},"dateCreated":"2026-12-07T20:00:00+08:00","dateModified":"2026-12-07T23:15:00+08:00","datePublished":"2026-12-07T20:00:00+08:00","description":"同一个 YOLO 检测器，改用动态专家、提高输入分辨率、换一批训练图，哪一步最能改善行人、自行车和汽车的检测？在这组单卡实验里，骨干 MoE 训练 100 轮后只领先直通组 0.49 个 AP 点，临时改成硬 Top-2 反而又慢又掉点。到了三类检测，仅把同一模型的推理尺寸从 416 提到 640，测试 mAP 就从 13.02% 升至 15.26%。继续训练时，替换半数训练图的收益则在多个留出集上出现。","headline":"YOLO 加上混合专家以后，精度究竟从哪里来？","mainEntityOfPage":{"@type":"WebPage","@id":"https://caiusy.github.io/2026/12/07/yolo-moe-ablation-study/"},"publisher":{"@type":"Organization","name":"Caius Lu","sameAs":[],"image":"https://caiusy.github.io/images/avatar.jpg","logo":{"@type":"ImageObject","url":"https://caiusy.github.io/images/avatar.jpg"}},"url":"https://caiusy.github.io/2026/12/07/yolo-moe-ablation-study/","keywords":"目标检测, MoE, YOLO, 关键点检测, 消融实验","thumbnailUrl":"/images/yolo-moe-ablation-study/network-full.png","image":1}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Caius Lu","sameAs":[],"image":"https://caiusy.github.io/images/avatar.jpg"},"dateCreated":"2026-12-07T20:00:00+08:00","dateModified":"2026-12-07T23:15:00+08:00","datePublished":"2026-12-07T20:00:00+08:00","description":"同一个 YOLO 检测器，改用动态专家、提高输入分辨率、换一批训练图，哪一步最能改善行人、自行车和汽车的检测？在这组单卡实验里，骨干 MoE 训练 100 轮后只领先直通组 0.49 个 AP 点，临时改成硬 Top-2 反而又慢又掉点。到了三类检测，仅把同一模型的推理尺寸从 416 提到 640，测试 mAP 就从 13.02% 升至 15.26%。继续训练时，替换半数训练图的收益则在多个留出集上出现。","headline":"YOLO 加上混合专家以后，精度究竟从哪里来？","mainEntityOfPage":{"@type":"WebPage","@id":"https://caiusy.github.io/2026/12/07/yolo-moe-ablation-study/"},"publisher":{"@type":"Organization","name":"Caius Lu","sameAs":[],"image":"https://caiusy.github.io/images/avatar.jpg","logo":{"@type":"ImageObject","url":"https://caiusy.github.io/images/avatar.jpg"}},"url":"https://caiusy.github.io/2026/12/07/yolo-moe-ablation-study/","keywords":"目标检测, MoE, YOLO, 关键点检测, 消融实验","thumbnailUrl":"/images/yolo-moe-ablation-study/reading-map.svg","image":1}</script>
   <link rel="stylesheet" href="/css/custom.css?v=20261027stats1">
 
 <style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
@@ -86,7 +86,7 @@
 
 
 
-<widget class="widget-wrapper recent post-list"><div class="widget-header dis-select"><span class="name">最近更新</span></div><div class="widget-body fs14"><a class="item title" href="/2026/12/07/yolo-moe-ablation-study/"><span class="title">YOLO 加上混合专家以后，精度究竟从哪里来？</span></a><a class="item title" href="/2026/11/01/radar-camera-05-reliability/"><span class="title">【雷视融合专题 05】雷达不准怎么用：从数据体检到分维度融合</span></a><a class="item title" href="/2026/10/30/radar-camera-04-tracklet-stitching/"><span class="title">【雷视融合专题 04】纯视觉 ID 碎片怎么压到 5%：从轨迹拼接调研到几何约束实验</span></a><a class="item title" href="/2026/10/30/radar-camera-03-pure-vision-recovery/"><span class="title">【雷视融合专题 03】从 ES-MEOT 的 MTPMB 到纯视觉 3D 跟踪：目标丢帧后如何找回原 ID</span></a><a class="item title" href="/2026/10/27/radar-camera-02-point-vs-eot/"><span class="title">【雷视融合专题 02】一辆车为什么会有多个雷达点？从点目标跟踪到 EOT</span></a><a class="item title" href="/2026/10/27/radar-camera-01-datasets/"><span class="title">【雷视融合专题 01】路侧雷视公开数据集：从 RAD、点云到稳定 Radar Track</span></a><a class="item title" href="/2026/10/23/deepseek-dsa-lightning-indexer/"><span class="title">从一个 Token 理解 DeepSeek DSA：Lightning Indexer、Top-K 与 MLA 压缩缓存</span></a><a class="item title" href="/2026/02/22/linkedlist-pointer-complete-guide/"><span class="title">链表与指针完全图解：从内存本质到 LeetCode 实战</span></a><a class="item title" href="/2026/08/30/%E7%BB%93%E5%90%88-MiniMind-%E6%BA%90%E7%A0%81%E5%BD%BB%E5%BA%95%E6%90%9E%E6%87%82-LoRA-%E4%B8%8E-MoE/"><span class="title">结合 MiniMind 源码彻底搞懂 LoRA 与 MoE</span></a><a class="item title" href="/2026/02/23/graph-theory-and-search/"><span class="title">图论与搜索：邻接表、BFS/DFS 与最短路的题型模板</span></a></div></widget>
+<widget class="widget-wrapper recent post-list"><div class="widget-header dis-select"><span class="name">最近更新</span></div><div class="widget-body fs14"><a class="item title" href="/2019/09/14/%E6%A0%91%E7%9A%84%E5%AD%90%E7%BB%93%E6%9E%84/"><span class="title">树的子结构</span></a><a class="item title" href="/2023/01/22/%E6%B5%99%E6%B1%9F%E5%A4%A7%E5%AD%A6%E8%A7%86%E8%A7%89SLAM%E5%85%AC%E5%BC%80%E8%AF%BE-%E4%BB%8E%E8%A7%86%E9%A2%91%E6%A0%87%E5%AE%9A%E5%88%B0SLAM/"><span class="title">从视频标定到SLAM</span></a><a class="item title" href="/2019/09/02/%E7%94%A8%E4%B8%A4%E4%B8%AA%E6%A0%88%E5%AE%9E%E7%8E%B0%E9%98%9F%E5%88%97/"><span class="title">用两个栈实现队列</span></a><a class="item title" href="/2023/01/22/%E7%9B%AE%E6%A0%87%E6%A3%80%E6%B5%8B%E4%B8%AD%E7%9A%84%E5%8C%B9%E9%85%8D%E6%9C%BA%E5%88%B6/"><span class="title">目标检测中的匹配机制</span></a><a class="item title" href="/2019/09/07/%E7%9F%A9%E5%BD%A2%E8%A6%86%E7%9B%96/"><span class="title">矩形覆盖</span></a><a class="item title" href="/2026/08/30/%E7%BB%93%E5%90%88-MiniMind-%E6%BA%90%E7%A0%81%E5%BD%BB%E5%BA%95%E6%90%9E%E6%87%82-LoRA-%E4%B8%8E-MoE/"><span class="title">结合 MiniMind 源码彻底搞懂 LoRA 与 MoE</span></a><a class="item title" href="/2019/09/05/%E8%B7%B3%E5%8F%B0%E9%98%B6/"><span class="title">跳台阶</span></a><a class="item title" href="/2019/09/03/%E9%81%8D%E5%8E%86%E6%96%87%E4%BB%B6%E5%A4%B9%E5%9B%BE%E7%89%87/"><span class="title">遍历文件夹图片</span></a><a class="item title" href="/2019/09/04/%E9%87%87%E5%9D%91%E8%AE%B0%E5%BD%95/"><span class="title">采坑记录</span></a><a class="item title" href="/2019/08/29/%E9%80%8F%E8%A7%86%E5%8F%98%E6%8D%A2/"><span class="title">透视变换</span></a></div></widget>
 </div>
 <footer class="footer dis-select"><div class="social-wrap"><a class="social" href="https://github.com/caiusy" target="_blank" rel="external nofollow noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-2.1c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.68 1.25 3.33.96.1-.74.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.15 1.17A10.9 10.9 0 0 1 12 6.14c.97 0 1.95.13 2.86.38 2.18-1.48 3.14-1.17 3.14-1.17.62 1.58.23 2.74.11 3.03.74.8 1.18 1.82 1.18 3.07 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.07.78 2.16v3.2c0 .3.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg></a></div></footer>
 </div></aside><div class="l_main" id="main" tabindex="-1">
@@ -114,8 +114,14 @@
 <span id="more"></span>
 
 <p>本文沿着四轮实验追踪这些变化。检测 AP 均指指定子集上的 COCO AP50–95，多类 mAP 对类别取等权平均。各表只在相同评测集、入口和口径下横向比较。延迟为 RTX 3090 Ti、batch 1、已解码图像上的端到端测量，包含预处理、前向和后处理。训练采用单一随机种子 42。 <a target="_blank" rel="noopener" href="https://cocodataset.org/#detection-eval">COCO 检测评估</a></p>
+<p><strong>先选你要回答的问题：</strong></p>
+<ul>
+<li>想省推理时间：看第 1 节同一单图入口的 AP 和 p50，不要拿重评表里另一入口的 AP 来算速度收益。</li>
+<li>想知道专家有没有学会分工：第 2 节比较动态与固定分类头，第 3 节把同样的问题放到车辆关键点上。路由权重不同，不等于任务指标更好。</li>
+<li>想提高三类检测精度：第 4 节把「只改推理尺寸」「固定尺寸再换训练图」分开。验证集用来选型，留出集用来复核，不能跨列排名。</li>
+</ul>
 <h2 id="1-骨干-ES-MoE：多算了什么，换来多少-AP？"><a href="#1-骨干-ES-MoE：多算了什么，换来多少-AP？" class="headerlink" title="1. 骨干 ES-MoE：多算了什么，换来多少 AP？"></a>1. 骨干 ES-MoE：多算了什么，换来多少 AP？</h2><p>以 YOLO-Master v26.02 的 N 型检测器为起点，在骨干第 3、6、9、12 层保留 ES-MoE，或以 <code>Identity</code> 逐处替换。每个模块通过全局平均池化生成整图共享的三个 softmax 权重，再混合 3×3、5×5、7×7 卷积专家的输出。这份配置训练和推理都执行三个专家。两组均从头训练，以 COCO train2017 的 3,000 张图训练，在 val2017 的 400 张图上评估汽车检测，输入 416×416、batch 16、AdamW。 <a target="_blank" rel="noopener" href="https://github.com/Tencent/YOLO-Master/releases/tag/YOLO-Master-v26.02">YOLO-Master v26.02</a></p>
-<p><img src="/images/yolo-moe-ablation-study/network-full.png" alt="YOLO-Master-N 的骨干、跨层融合和检测头，以及各层特征图尺寸"></p>
+<p><img src="/images/yolo-moe-ablation-study/network-full.png" alt="YOLO-Master-N 的骨干、跨层融合和检测头，以及各层特征图尺寸" width="2010" height="1212" decoding="async"></p>
 <table>
 <thead>
 <tr>
@@ -140,11 +146,11 @@
 </tbody></table>
 <p>表中用 COCO 原始标注重评各组最佳权重的预测，保留 crowd 忽略规则。两个训练计划各自从随机初始化开始，学习率按各自周期衰减。两种架构延长训练后都提高了约 10 个 AP 点。由于替换 ES-MoE 同时改变了参数量和计算量，0.49 个点衡量的是加入整块模块的效果，动态权重本身的贡献仍待隔离。 <a href="/images/yolo-moe-ablation-study/backbone-20.json">20 轮重评</a> · <a href="/images/yolo-moe-ablation-study/backbone-100.json">100 轮重评</a></p>
 <p>接着固定 100 轮权重，用同一个单图入口重测。全专家、Top-2、Top-1 每张图分别调用 12、8、4 次专家，汽车 AP 依次为 **25.22%、3.32%、0.57%**，p50 延迟为 <strong>14.79、18.31、16.51 ms</strong>。直通组在同入口的 AP 为 25.19%，p50 为 11.51 ms。少执行几个专家没有带来端到端提速。训练时的特征依赖和硬路由的分发、合并开销是两个待验证的解释。 <a href="/images/yolo-moe-ablation-study/backbone-sparse.json">单图评估与测速</a></p>
-<p><img src="/images/yolo-moe-ablation-study/sparse-100.png" alt="全专家与硬 Top-K 的汽车 AP 和端到端延迟"></p>
+<p><img src="/images/yolo-moe-ablation-study/sparse-100.png" alt="全专家与硬 Top-K 的汽车 AP 和端到端延迟" width="1500" height="525" loading="lazy" decoding="async"></p>
 <h2 id="2-把专家移到分类头：分工发生在类别，还是尺度？"><a href="#2-把专家移到分类头：分工发生在类别，还是尺度？" class="headerlink" title="2. 把专家移到分类头：分工发生在类别，还是尺度？"></a>2. 把专家移到分类头：分工发生在类别，还是尺度？</h2><p>恢复原 COCO 子集中的行人与汽车标注，骨干采用直通组。最早的分类头在 P3、P4、P5 的分类投影各放三个点专家，每个网格位置混合三组 logits。检查 200 张校准图的标注框中心时，P3 和 P5 的行人与汽车都最常选本尺度的专家 0，P4 的两类则各有约 94% 的中心将专家 1 排在第一。专家编号只在本层有效，这次统计反映的是标注中心的路由行为。 <a href="/images/yolo-moe-ablation-study/head-router-audit.json">路由探针与裁剪复核</a></p>
-<p><img src="/images/yolo-moe-ablation-study/routing.png" alt="行人与汽车标注中心在 P3、P4、P5 上的专家平均权重"></p>
+<p><img src="/images/yolo-moe-ablation-study/routing.png" alt="行人与汽车标注中心在 P3、P4、P5 上的专家平均权重" width="1024" height="720" loading="lazy" decoding="async"></p>
 <p>下一步只改 P4。动态 V1 在标准分类分数上加一条残差，用每个位置、每个类别的 sigmoid 权重混合点专家和上下文专家。点专家以 1×1 投影处理当前位置，上下文专家通过 3×3 深度卷积读取邻域。固定门控沿用两个专家和基础分支，每类只学习一个混合系数。简化头直接加上下文增量。三种 P4 分类方案均沿用框回归分支。</p>
-<p><img src="/images/yolo-moe-ablation-study/network-variants.png" alt="三尺度局部专家、P4 动态门控、固定门控与简化上下文的计算路径"></p>
+<p><img src="/images/yolo-moe-ablation-study/network-variants.png" alt="三尺度局部专家、P4 动态门控、固定门控与简化上下文的计算路径" width="2010" height="1212" loading="lazy" decoding="async"></p>
 <table>
 <thead>
 <tr>
@@ -191,7 +197,7 @@
 </tbody></table>
 <p>把动态 V1 换成匹配的固定门控，两类分别提高 0.32、0.62 个百分点。简化上下文头相对标准头，汽车 AP 提高 0.80 个百分点，行人变化 +0.12。两者在同轮补测中 p50 分别为 12.77 和 12.92 ms，差值很小。固定混合中的常量加权可以折叠进线性投影，折叠后 p50 为 12.59 ms。多轮设计都参考了同一验证子集，这些数值反映开发过程中的权衡。 <a href="/images/yolo-moe-ablation-study/head-summary.csv">逐类 AP</a> · <a href="/images/yolo-moe-ablation-study/head-compact.json">部署补测</a></p>
 <h2 id="3-车辆-14-个关键点可以各自选择专家吗？"><a href="#3-车辆-14-个关键点可以各自选择专家吗？" class="headerlink" title="3. 车辆 14 个关键点可以各自选择专家吗？"></a>3. 车辆 14 个关键点可以各自选择专家吗？</h2><p>CarFusion 实验沿用简化 P4 分类头，只在 P4 的关键点输出上比较动态与固定门控。P3 和 P5 保留标准输出。P4 先得到基础预测，再把点专家和上下文专家的修正加到预测上。每个点有三项输出，分别对应 x、y 和可见性分数，因此 14 个点共 42 个通道。同一个点的三项输出共享一个门控。固定组每点学习一个全局权重，动态组在每个网格读取特征生成 14 个权重，两组均计算全部两个专家。 <a target="_blank" rel="noopener" href="https://www.cs.cmu.edu/~ILIM/projects/IM/CarFusion/cvpr2018/index.html">CarFusion 数据集</a></p>
-<p><img src="/images/yolo-moe-ablation-study/pose-architecture.png" alt="车辆框、类别、姿态三条路径与 P4 的逐点门控"></p>
+<p><img src="/images/yolo-moe-ablation-study/pose-architecture.png" alt="车辆框、类别、姿态三条路径与 P4 的逐点门控" width="1714" height="922" loading="lazy" decoding="async"></p>
 <p>举个前向计算的例子。假设某个关键点在 P4 某网格上的 x 基础输出为 0.40，点专家给出 +0.10，上下文专家给出 −0.10。若当前上下文权重为 0.75，融合后的 x 输出就是 <code>0.40 + 0.25 × 0.10 + 0.75 × (−0.10) = 0.35</code>。同一位置的 y 和可见性也用 0.75 混合各自的修正值，随后由关键点头解码位置。这些数字仅用于说明张量怎样组合。</p>
 <p>两组均从头训练 100 轮，输入 416。按场景划分，Butler、Craig、Morewood 系列训练 3,000 张，Fifth 验证 400 张，Penn 测试 400 张。Pose AP 基于 OKS 匹配，该实现对 14 个点使用相同的 sigma（1/14）。</p>
 <table>
@@ -223,7 +229,7 @@
 </tr>
 </tbody></table>
 <p>动态组在验证集 Pose AP 低 0.49 个点，在测试集高 0.69 个点。按验证 Pose AP 选型，固定组胜出。在 220 个车辆中心抽查中，各关键点的平均上下文权重从 0.433 到 0.997，跨目标的权重标准差中位数为 0.114，能观察到输入相关变化。 <a href="/images/yolo-moe-ablation-study/pose-summary.json">关键点汇总</a></p>
-<p><img src="/images/yolo-moe-ablation-study/pose-paired-pck.png" alt="两组共同检出的车辆上，各关键点落入归一化误差阈值的比例"></p>
+<p><img src="/images/yolo-moe-ablation-study/pose-paired-pck.png" alt="两组共同检出的车辆上，各关键点落入归一化误差阈值的比例" width="1350" height="600" loading="lazy" decoding="async"></p>
 <p>配对分析在 723 个标注框中选出两组共同检出的 594 辆车，比较已标注点是否落在框面积平方根的 10% 以内。第 14 点没有可评估的标注，第 9 点只有 33 个。这个分析回答的是两组都找到车以后定位如何，漏检仍通过全样本 Box AP 和 Pose AP 体现。 <a href="/images/yolo-moe-ablation-study/pose-paired-pck.csv">逐点样本量与命中率</a></p>
 <h2 id="4-三类检测：分别改变路由、尺寸和训练图"><a href="#4-三类检测：分别改变路由、尺寸和训练图" class="headerlink" title="4. 三类检测：分别改变路由、尺寸和训练图"></a>4. 三类检测：分别改变路由、尺寸和训练图</h2><p>三类 COCO 子集有 3,000 张训练图，行人、自行车、汽车标注分别为 11,992、2,136、5,031 个。验证和测试各 500 张，分别只有 158 和 77 个自行车实例。为了让固定与动态组起步一致，先训练固定门控 30 轮，然后让动态组的路由卷积从零输入权重开始，偏置复制已学到的固定门控参数。两组从同一检查点续训 20 轮。</p>
 <h3 id="保持训练尺寸，单独改变推理设置"><a href="#保持训练尺寸，单独改变推理设置" class="headerlink" title="保持训练尺寸，单独改变推理设置"></a>保持训练尺寸，单独改变推理设置</h3><p>416 输入下，微调后动态组的验证 mAP 为 16.03%，固定组为 15.83%。测试集排序翻转，动态为 13.02%，固定为 13.88%。同样两组改为 640 推理，动态训练组测试 mAP 为 15.26%，固定训练组为 14.49%。在动态权重上只冻结行人门控，640 的验证 mAP 微升至 17.82%，测试 mAP 则由 15.26% 微降至 15.24%。这里可以分别读出三件事：输入增大后的变化、完整训练策略之间的差异，以及在已训练模型上关闭一条路由的变化。 <a href="/images/yolo-moe-ablation-study/traffic-routing-resolution.json">路由与输入联合消融</a> · <a href="/images/yolo-moe-ablation-study/traffic-matched-640.json">640 同尺寸对照</a></p>
@@ -257,7 +263,7 @@
 </tr>
 </tbody></table>
 <p>平均 AP 提高 1.11 个点，中位延迟增加 0.30 ms。收益集中在自行车与汽车。该留出集包含背景图，自行车只有 79 个实例。 <a href="/images/yolo-moe-ablation-study/traffic-resolution-audit.json">分辨率评估及配对测速</a></p>
-<p><img src="/images/yolo-moe-ablation-study/resolution-audit.png" alt="五档推理尺寸的验证精度与延迟"></p>
+<p><img src="/images/yolo-moe-ablation-study/resolution-audit.png" alt="五档推理尺寸的验证精度与延迟" width="1440" height="640" loading="lazy" decoding="async"></p>
 <h3 id="固定-416-训练、704-推理，改变训练数据"><a href="#固定-416-训练、704-推理，改变训练数据" class="headerlink" title="固定 416 训练、704 推理，改变训练数据"></a>固定 416 训练、704 推理，改变训练数据</h3><p>四组都从 v1.2 出发续训 20 轮，每轮使用 3,000 张图。正项加权把自行车的分类 BCE 正项乘以约 1.53。P3 专家组在此基础上增加零初始化的自行车分类残差。换图组保留原结构和普通损失，用 1,500 张新图替换一半旧图，按自行车、汽车、行人优先级构建互斥组，每组换 500 张。</p>
 <table>
 <thead>
@@ -334,7 +340,7 @@
 </tr>
 </tbody></table>
 <p>原清单组按预先设定的验证 mAP 规则胜出。再换图的模型在三个复核集上平均分都更高，在新 1,500 张上比原清单续训高 1.79 个点，自行车 AP 从 13.11% 升至 17.80%。原 4,000 张留出集上的自行车 AP 却从 v1.3 的 3.91% 降至 3.23%。平均收益和少数类表现需要同时读。另做权重插值时，保留原清单续训组 50%、75%、100% 的参数更新，验证 mAP 分别为 21.26%、21.65%、21.97%，因此 v1.4 保留完整更新量。 <a href="/images/yolo-moe-ablation-study/traffic-repeat-ablation.json">第二轮消融</a> · <a href="/images/yolo-moe-ablation-study/traffic-repeat1500.json">1,500 张复核</a> · <a href="/images/yolo-moe-ablation-study/traffic-repeat-blend.json">权重插值</a></p>
-<p><img src="/images/yolo-moe-ablation-study/repeat-learning.png" alt="第二轮续训的训练损失与训练器验证曲线，曲线使用 416，正文最终评估使用 704"></p>
+<p><img src="/images/yolo-moe-ablation-study/repeat-learning.png" alt="第二轮续训的训练损失与训练器验证曲线，曲线使用 416，正文最终评估使用 704" width="1800" height="570" loading="lazy" decoding="async"></p>
 <h2 id="MoE-到底有没有用？这四组实验给出的用法"><a href="#MoE-到底有没有用？这四组实验给出的用法" class="headerlink" title="MoE 到底有没有用？这四组实验给出的用法"></a>MoE 到底有没有用？这四组实验给出的用法</h2><p><strong>对当前模型，我会保留 P4 局部上下文，把动态门控作为三类检测的候选配置，车辆关键点沿用固定门控。</strong> 理由在于，增加专家分支、按输入调整混合比例、跳过部分专家计算，分别追求表达能力、适应性和速度。三者需要不同的对照才能判断收益。</p>
 <table>
 <thead>

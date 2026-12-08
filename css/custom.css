@@ -151,3 +151,29 @@ body:has(.l_main>.article.banner){background:var(--paper)}
 }
 /* Home laboratory gateway: same editorial grid, stronger destination. */
 .home-labs{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);border:1px solid var(--rule);border-radius:14px;background:var(--surface);margin:24px 0 2px;overflow:hidden}.home-labs-main{padding:26px 28px;background:linear-gradient(145deg,var(--soft),var(--surface) 74%)}.home-labs-kicker{margin:0 0 13px;color:var(--accent);font:700 11px/1.4 "Avenir Next",sans-serif;letter-spacing:.15em}.home-labs h2{margin:0 0 12px;color:var(--ink);font-family:"Iowan Old Style","Songti SC",serif;font-size:clamp(23px,2.6vw,32px);line-height:1.35;letter-spacing:-.025em}.home-labs-main>p:not(.home-labs-kicker){margin:0 0 20px;color:var(--muted);font-size:13px;line-height:1.75}.home-labs-all{display:inline-flex;gap:18px;align-items:center;padding:10px 14px;border-radius:7px;background:var(--accent);color:var(--surface)!important;font-size:13px;font-weight:700}.home-labs-all:hover{filter:brightness(1.1)}.home-labs-list{display:grid;grid-template-rows:repeat(4,1fr)}.home-labs-list a{display:grid;grid-template-columns:1fr auto;align-content:center;gap:2px 12px;padding:11px 18px;border-left:1px solid var(--rule);border-bottom:1px solid var(--rule);color:var(--ink)}.home-labs-list a:last-child{border-bottom:0}.home-labs-list a:hover{background:var(--soft);color:var(--accent)}.home-labs-list span{grid-column:1;color:var(--muted);font-size:10px;letter-spacing:.06em}.home-labs-list strong{grid-column:1;font-size:13px;font-weight:650}.home-labs-list b{grid-column:2;grid-row:1/3;align-self:center;color:var(--accent);font-weight:400}.hero-actions a[href="/labs/"]{white-space:nowrap}@media(max-width:800px){.home-labs{grid-template-columns:1fr}.home-labs-list{grid-template-columns:1fr 1fr;grid-template-rows:auto}.home-labs-list a{min-height:82px;border-top:1px solid var(--rule);border-left:0}.home-labs-list a:nth-child(odd){border-right:1px solid var(--rule)}.home-labs-list a:nth-last-child(-n+2){border-bottom:0}}@media(max-width:430px){.home-labs-main{padding:22px}.home-labs-list{grid-template-columns:1fr}.home-labs-list a,.home-labs-list a:nth-child(odd){border-right:0;border-bottom:1px solid var(--rule)}.home-labs-list a:last-child{border-bottom:0}}
+
+/* Article figures and data tables retain their native detail without widening a phone page. */
+.l_main>article.md-text.content{min-width:0}
+.l_main>article.md-text.content .image-zoom img{max-width:100%;height:auto;max-height:none}
+.l_main>article .table-scroll{width:100%;max-width:100%;box-sizing:border-box;overflow-x:auto;overscroll-behavior-inline:contain;margin:0 auto 1.3em}
+.l_main>article .table-scroll table{display:table;overflow:visible;min-width:min(100%,28rem);width:max-content;max-width:none;margin:0}
+.l_main>article .table-scroll td,.l_main>article .table-scroll th{max-width:30ch;white-space:normal;overflow-wrap:anywhere}
+.table-scroll:focus-visible,.zoom-viewport:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.table-scroll-hint:not([hidden]){display:block;color:var(--muted);font-size:.78rem;text-align:right}
+.zoom-dialog{padding:0;box-sizing:border-box;width:min(94vw,1100px);max-height:94dvh}
+.zoom-dialog .zoom-tools{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--rule)}
+.zoom-dialog .zoom-tools button,.zoom-dialog .zoom-tools a{position:static;display:inline-flex;align-items:center;min-height:40px;margin:0;padding:4px 12px;color:var(--ink);background:var(--surface);border:1px solid var(--rule);border-radius:7px;font:inherit;font-size:14px}
+.zoom-dialog .zoom-tools a{margin-inline-start:auto;color:var(--accent)}
+.zoom-dialog .zoom-viewport{overflow:auto;max-height:68vh;max-height:68dvh;padding:8px;box-sizing:border-box}
+.zoom-dialog .zoom-viewport img{display:block;width:auto;height:auto;margin:0 auto;max-width:100%;max-height:62vh;max-height:62dvh}
+.zoom-dialog.natural-size .zoom-viewport img{max-width:none;max-height:none;margin:0}
+.zoom-dialog p{padding:0 12px 12px;margin:0;line-height:1.55}
+.article-motion{display:block;width:100%;max-width:480px;height:auto;margin:1rem auto}
+@media print{.zoom-dialog,.table-scroll-hint{display:none!important}.l_main>article .table-scroll{overflow:visible}.l_main>article .table-scroll table{width:100%}}
+
+/* Keep the draggable character on articles, but reserve tips for an explicit tap. */
+@media (max-width:767px) {
+  .study-pikachu.article-companion:not(.is-small){width:56px;right:8px;bottom:max(10px,env(safe-area-inset-bottom))}
+  .article-companion:not(.show-tip) .cat-note{display:none}
+  .article-companion.show-tip .cat-note:not([hidden]){position:fixed;left:50%;bottom:max(78px,env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:min(78vw,270px);box-sizing:border-box;font-size:12px;line-height:1.5}
+}

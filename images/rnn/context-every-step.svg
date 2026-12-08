@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 310" role="img" aria-labelledby="t d">
+<title id="t">将同一个上下文 c 提供给每个解码步骤</title>
+<desc id="d">编码器产生 c，c 分别输入解码第 1、2、3 步。隐状态按时间顺序向右传递。</desc>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L6 3 0 6Z" fill="#256276"/></marker></defs>
+<rect width="640" height="310" rx="16" fill="#f3f8fa"/>
+<g fill="none" stroke="#256276" stroke-width="3" marker-end="url(#a)"><path d="M320 95v38H114v38"/><path d="M320 95v76"/><path d="M320 132h206v39"/><path d="M186 207h59"/><path d="M392 207h59"/></g>
+<g fill="#d0ece6" stroke="#47786b"><rect x="208" y="33" width="224" height="62" rx="10"/><rect x="42" y="175" width="144" height="65" rx="10"/><rect x="248" y="175" width="144" height="65" rx="10"/><rect x="454" y="175" width="144" height="65" rx="10"/></g>
+<g font-family="system-ui,'PingFang SC',sans-serif" font-size="23" text-anchor="middle" fill="#15384c"><text x="320" y="72">编码器上下文 c</text><text x="114" y="215">解码 1</text><text x="320" y="215">解码 2</text><text x="526" y="215">解码 3</text><text x="320" y="281" font-size="18">横向箭头：前一步的隐状态</text></g></svg>

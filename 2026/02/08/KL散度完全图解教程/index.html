@@ -20,16 +20,16 @@
   <title>KL 散度直觉理解与数学推导 - Caius Lu</title>
 
   
-    <meta name="description" content="🎯 学习目标假设你完全不懂信息论，本教程将带你从零开始，用最通俗的语言、最生动的例子、最直观的图示，彻底理解 KL 散度的本质。   📊 配套资源    5张高清可视化图表（Jensen不等式、KL非负性证明、前向vs反向KL对比等） Python可视化代码 练习题及参考答案">
+    <meta name="description" content="从一次结果的信息量推到熵、交叉熵和 KL 散度，理解两个分布之间的差异为什么有方向。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="KL 散度直觉理解与数学推导">
 <meta property="og:url" content="https://caiusy.github.io/2026/02/08/KL%E6%95%A3%E5%BA%A6%E5%AE%8C%E5%85%A8%E5%9B%BE%E8%A7%A3%E6%95%99%E7%A8%8B/">
 <meta property="og:site_name" content="Caius Lu">
-<meta property="og:description" content="🎯 学习目标假设你完全不懂信息论，本教程将带你从零开始，用最通俗的语言、最生动的例子、最直观的图示，彻底理解 KL 散度的本质。   📊 配套资源    5张高清可视化图表（Jensen不等式、KL非负性证明、前向vs反向KL对比等） Python可视化代码 练习题及参考答案">
+<meta property="og:description" content="从一次结果的信息量推到熵、交叉熵和 KL 散度，理解两个分布之间的差异为什么有方向。">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://caiusy.github.io/images/avatar.jpg">
 <meta property="article:published_time" content="2026-02-07T16:00:00.000Z">
-<meta property="article:modified_time" content="2026-05-15T17:03:44.253Z">
+<meta property="article:modified_time" content="2026-12-08T16:15:42.814Z">
 <meta property="article:author" content="Caius Lu">
 <meta property="article:tag" content="深度学习">
 <meta property="article:tag" content="Python">
@@ -62,7 +62,7 @@
 
   
 
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Caius Lu","sameAs":[],"image":"https://caiusy.github.io/images/avatar.jpg"},"dateCreated":"2026-02-08T00:00:00+08:00","dateModified":"2026-05-16T01:03:44+08:00","datePublished":"2026-02-08T00:00:00+08:00","description":"\n🎯 学习目标假设你完全不懂信息论，本教程将带你从零开始，用最通俗的语言、最生动的例子、最直观的图示，彻底理解 KL 散度的本质。\n\n\n📊 配套资源  \n\n5张高清可视化图表（Jensen不等式、KL非负性证明、前向vs反向KL对比等）\nPython可视化代码\n练习题及参考答案\n\n","headline":"KL 散度直觉理解与数学推导","mainEntityOfPage":{"@type":"WebPage","@id":"https://caiusy.github.io/2026/02/08/KL%E6%95%A3%E5%BA%A6%E5%AE%8C%E5%85%A8%E5%9B%BE%E8%A7%A3%E6%95%99%E7%A8%8B/"},"publisher":{"@type":"Organization","name":"Caius Lu","sameAs":[],"image":"https://caiusy.github.io/images/avatar.jpg","logo":{"@type":"ImageObject","url":"https://caiusy.github.io/images/avatar.jpg"}},"url":"https://caiusy.github.io/2026/02/08/KL%E6%95%A3%E5%BA%A6%E5%AE%8C%E5%85%A8%E5%9B%BE%E8%A7%A3%E6%95%99%E7%A8%8B/","keywords":"深度学习, Python","image":[]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Caius Lu","sameAs":[],"image":"https://caiusy.github.io/images/avatar.jpg"},"dateCreated":"2026-02-08T00:00:00+08:00","dateModified":"2026-12-09T00:15:42+08:00","datePublished":"2026-02-08T00:00:00+08:00","description":"\n🎯 学习目标假设你完全不懂信息论，本教程将带你从零开始，用最通俗的语言、最生动的例子、最直观的图示，彻底理解 KL 散度的本质。\n\n\n📊 配套资源  \n\n5张高清可视化图表（Jensen不等式、KL非负性证明、前向vs反向KL对比等）\nPython可视化代码\n练习题及参考答案\n\n","headline":"KL 散度直觉理解与数学推导","mainEntityOfPage":{"@type":"WebPage","@id":"https://caiusy.github.io/2026/02/08/KL%E6%95%A3%E5%BA%A6%E5%AE%8C%E5%85%A8%E5%9B%BE%E8%A7%A3%E6%95%99%E7%A8%8B/"},"publisher":{"@type":"Organization","name":"Caius Lu","sameAs":[],"image":"https://caiusy.github.io/images/avatar.jpg","logo":{"@type":"ImageObject","url":"https://caiusy.github.io/images/avatar.jpg"}},"url":"https://caiusy.github.io/2026/02/08/KL%E6%95%A3%E5%BA%A6%E5%AE%8C%E5%85%A8%E5%9B%BE%E8%A7%A3%E6%95%99%E7%A8%8B/","keywords":"深度学习, Python","image":[]}</script>
   <link rel="stylesheet" href="/css/custom.css?v=20261027stats1">
 
 <style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
@@ -83,7 +83,7 @@
 
 
 
-<widget class="widget-wrapper recent post-list"><div class="widget-header dis-select"><span class="name">最近更新</span></div><div class="widget-body fs14"><a class="item title" href="/2026/12/07/yolo-moe-ablation-study/"><span class="title">YOLO 加上混合专家以后，精度究竟从哪里来？</span></a><a class="item title" href="/2026/11/01/radar-camera-05-reliability/"><span class="title">【雷视融合专题 05】雷达不准怎么用：从数据体检到分维度融合</span></a><a class="item title" href="/2026/10/30/radar-camera-04-tracklet-stitching/"><span class="title">【雷视融合专题 04】纯视觉 ID 碎片怎么压到 5%：从轨迹拼接调研到几何约束实验</span></a><a class="item title" href="/2026/10/30/radar-camera-03-pure-vision-recovery/"><span class="title">【雷视融合专题 03】从 ES-MEOT 的 MTPMB 到纯视觉 3D 跟踪：目标丢帧后如何找回原 ID</span></a><a class="item title" href="/2026/10/27/radar-camera-02-point-vs-eot/"><span class="title">【雷视融合专题 02】一辆车为什么会有多个雷达点？从点目标跟踪到 EOT</span></a><a class="item title" href="/2026/10/27/radar-camera-01-datasets/"><span class="title">【雷视融合专题 01】路侧雷视公开数据集：从 RAD、点云到稳定 Radar Track</span></a><a class="item title" href="/2026/10/23/deepseek-dsa-lightning-indexer/"><span class="title">从一个 Token 理解 DeepSeek DSA：Lightning Indexer、Top-K 与 MLA 压缩缓存</span></a><a class="item title" href="/2026/02/22/linkedlist-pointer-complete-guide/"><span class="title">链表与指针完全图解：从内存本质到 LeetCode 实战</span></a><a class="item title" href="/2026/08/30/%E7%BB%93%E5%90%88-MiniMind-%E6%BA%90%E7%A0%81%E5%BD%BB%E5%BA%95%E6%90%9E%E6%87%82-LoRA-%E4%B8%8E-MoE/"><span class="title">结合 MiniMind 源码彻底搞懂 LoRA 与 MoE</span></a><a class="item title" href="/2026/02/23/graph-theory-and-search/"><span class="title">图论与搜索：邻接表、BFS/DFS 与最短路的题型模板</span></a></div></widget>
+<widget class="widget-wrapper recent post-list"><div class="widget-header dis-select"><span class="name">最近更新</span></div><div class="widget-body fs14"><a class="item title" href="/2019/09/14/%E6%A0%91%E7%9A%84%E5%AD%90%E7%BB%93%E6%9E%84/"><span class="title">树的子结构</span></a><a class="item title" href="/2023/01/22/%E6%B5%99%E6%B1%9F%E5%A4%A7%E5%AD%A6%E8%A7%86%E8%A7%89SLAM%E5%85%AC%E5%BC%80%E8%AF%BE-%E4%BB%8E%E8%A7%86%E9%A2%91%E6%A0%87%E5%AE%9A%E5%88%B0SLAM/"><span class="title">从视频标定到SLAM</span></a><a class="item title" href="/2019/09/02/%E7%94%A8%E4%B8%A4%E4%B8%AA%E6%A0%88%E5%AE%9E%E7%8E%B0%E9%98%9F%E5%88%97/"><span class="title">用两个栈实现队列</span></a><a class="item title" href="/2023/01/22/%E7%9B%AE%E6%A0%87%E6%A3%80%E6%B5%8B%E4%B8%AD%E7%9A%84%E5%8C%B9%E9%85%8D%E6%9C%BA%E5%88%B6/"><span class="title">目标检测中的匹配机制</span></a><a class="item title" href="/2019/09/07/%E7%9F%A9%E5%BD%A2%E8%A6%86%E7%9B%96/"><span class="title">矩形覆盖</span></a><a class="item title" href="/2026/08/30/%E7%BB%93%E5%90%88-MiniMind-%E6%BA%90%E7%A0%81%E5%BD%BB%E5%BA%95%E6%90%9E%E6%87%82-LoRA-%E4%B8%8E-MoE/"><span class="title">结合 MiniMind 源码彻底搞懂 LoRA 与 MoE</span></a><a class="item title" href="/2019/09/05/%E8%B7%B3%E5%8F%B0%E9%98%B6/"><span class="title">跳台阶</span></a><a class="item title" href="/2019/09/03/%E9%81%8D%E5%8E%86%E6%96%87%E4%BB%B6%E5%A4%B9%E5%9B%BE%E7%89%87/"><span class="title">遍历文件夹图片</span></a><a class="item title" href="/2019/09/04/%E9%87%87%E5%9D%91%E8%AE%B0%E5%BD%95/"><span class="title">采坑记录</span></a><a class="item title" href="/2019/08/29/%E9%80%8F%E8%A7%86%E5%8F%98%E6%8D%A2/"><span class="title">透视变换</span></a></div></widget>
 </div>
 <footer class="footer dis-select"><div class="social-wrap"><a class="social" href="https://github.com/caiusy" target="_blank" rel="external nofollow noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-2.1c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.68 1.25 3.33.96.1-.74.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.15 1.17A10.9 10.9 0 0 1 12 6.14c.97 0 1.95.13 2.86.38 2.18-1.48 3.14-1.17 3.14-1.17.62 1.58.23 2.74.11 3.03.74.8 1.18 1.82 1.18 3.07 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.07.78 2.16v3.2c0 .3.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg></a></div></footer>
 </div></aside><div class="l_main" id="main" tabindex="-1">
@@ -96,7 +96,7 @@
   <div class="content">
     <div class="top bread-nav footnote"><div class="left"><div class="flex-row" id="breadcrumb"><a class="cap breadcrumb" href="/">主页</a>
 <span class="sep"></span><a class="cap breadcrumb" href="/">文章</a><span class="sep"></span><a class="cap breadcrumb-link" href="/categories/%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/">学习笔记</a> <span class="sep"></span> <a class="cap breadcrumb-link" href="/categories/%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/%E6%A6%82%E5%BF%B5%E7%AC%94%E8%AE%B0/">概念笔记</a> <span class="sep"></span> <a class="cap breadcrumb-link" href="/categories/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/">深度学习</a></div>
-<div class="flex-row" id="post-meta"><span class="text created">发布于：<time datetime="2026-02-07T16:00:00.000Z">2026-02-08</time></span><span class="sep updated"></span><span class="text updated">更新于：<time datetime="2026-05-15T17:03:44.253Z">2026-05-16</time></span></div></div></div>
+<div class="flex-row" id="post-meta"><span class="text created">发布于：<time datetime="2026-02-07T16:00:00.000Z">2026-02-08</time></span><span class="sep updated"></span><span class="text updated">更新于：<time datetime="2026-12-08T16:15:42.814Z">2026-12-09</time></span></div></div></div>
     
     <div class="bottom only-title">
       
@@ -122,19 +122,19 @@
 
 <hr>
 <h2 id="📑-目录"><a href="#📑-目录" class="headerlink" title="📑 目录"></a>📑 目录</h2><ol>
-<li><a href="#%E7%AC%AC%E4%B8%80%E7%AB%A0%E4%BF%A1%E6%81%AF%E7%9A%84%E4%BB%B7%E5%80%BC">第一章：信息的价值 - 为什么需要信息论？</a></li>
-<li><a href="#%E7%AC%AC%E4%BA%8C%E7%AB%A0%E4%BF%A1%E6%81%AF%E9%87%8F">第二章：信息量 - 惊讶度的数学</a></li>
-<li><a href="#%E7%AC%AC%E4%B8%89%E7%AB%A0%E6%A6%82%E7%8E%87%E5%88%86%E5%B8%83">第三章：概率分布 - 世界的规律</a></li>
-<li><a href="#%E7%AC%AC%E5%9B%9B%E7%AB%A0%E7%86%B5">第四章：熵 - 平均惊讶程度</a></li>
-<li><a href="#%E7%AC%AC%E4%BA%94%E7%AB%A0%E4%BA%A4%E5%8F%89%E7%86%B5">第五章：交叉熵 - 用错编码的代价</a></li>
-<li><a href="#%E7%AC%AC%E5%85%AD%E7%AB%A0kl%E6%95%A3%E5%BA%A6">第六章：KL散度 - 测量分布的差异</a><ul>
+<li><a href="#%E7%AC%AC%E4%B8%80%E7%AB%A0%EF%BC%9A%E4%BF%A1%E6%81%AF%E7%9A%84%E4%BB%B7%E5%80%BC">第一章：信息的价值 - 为什么需要信息论？</a></li>
+<li><a href="#%E7%AC%AC%E4%BA%8C%E7%AB%A0%EF%BC%9A%E4%BF%A1%E6%81%AF%E9%87%8F">第二章：信息量 - 惊讶度的数学</a></li>
+<li><a href="#%E7%AC%AC%E4%B8%89%E7%AB%A0%EF%BC%9A%E6%A6%82%E7%8E%87%E5%88%86%E5%B8%83">第三章：概率分布 - 世界的规律</a></li>
+<li><a href="#%E7%AC%AC%E5%9B%9B%E7%AB%A0%EF%BC%9A%E7%86%B5">第四章：熵 - 平均惊讶程度</a></li>
+<li><a href="#%E7%AC%AC%E4%BA%94%E7%AB%A0%EF%BC%9A%E4%BA%A4%E5%8F%89%E7%86%B5">第五章：交叉熵 - 用错编码的代价</a></li>
+<li><a href="#%E7%AC%AC%E5%85%AD%E7%AB%A0%EF%BC%9AKL%E6%95%A3%E5%BA%A6">第六章：KL散度 - 测量分布的差异</a><ul>
 <li>6.4.1 Jensen 不等式科普</li>
 <li>6.4.2 KL 散度非负性的详细证明</li>
 <li>6.4.3 前向 KL vs 反向 KL：深度解析</li>
 </ul>
 </li>
-<li><a href="#%E7%AC%AC%E4%B8%83%E7%AB%A0%E5%AE%9E%E6%88%98%E5%BA%94%E7%94%A8">第七章：实战应用 - 从 RLHF 到 VAE</a></li>
-<li><a href="#%E7%AC%AC%E5%85%AB%E7%AB%A0%E6%80%BB%E7%BB%93">第八章：总结与记忆技巧</a></li>
+<li><a href="#%E7%AC%AC%E4%B8%83%E7%AB%A0%EF%BC%9A%E5%AE%9E%E6%88%98%E5%BA%94%E7%94%A8">第七章：实战应用 - 从 RLHF 到 VAE</a></li>
+<li><a href="#%E7%AC%AC%E5%85%AB%E7%AB%A0%EF%BC%9A%E6%80%BB%E7%BB%93">第八章：总结与记忆技巧</a></li>
 </ol>
 <hr>
 <h2 id="第一章：信息的价值"><a href="#第一章：信息的价值" class="headerlink" title="第一章：信息的价值"></a>第一章：信息的价值</h2><h3 id="1-1-没有信息的世界"><a href="#1-1-没有信息的世界" class="headerlink" title="1.1 没有信息的世界"></a>1.1 没有信息的世界</h3><p>想象一下，你生活在一个完全没有信息的世界：</p>
@@ -144,7 +144,7 @@
 <li>考试会考什么？🤷 <strong>不知道</strong></li>
 </ul>
 <p>这是一个充满<strong>不确定性</strong>的世界。你无法做任何有效的决策，因为你对未来一无所知。</p>
-<p><img src="/images/01_why_information.png" alt="信息的价值"></p>
+<p><img src="/images/01_why_information.png" alt="信息的价值" width="1657" height="682" decoding="async"></p>
 <h3 id="1-2-信息的本质"><a href="#1-2-信息的本质" class="headerlink" title="1.2 信息的本质"></a>1.2 信息的本质</h3><p><strong>信息 = 消除不确定性的工具</strong></p>
 <p>当你知道：</p>
 <ul>
@@ -183,7 +183,7 @@
 <td><strong>巨大！</strong></td>
 </tr>
 </tbody></table>
-<p><img src="/images/02_surprise.png" alt="惊讶度"></p>
+<p><img src="/images/02_surprise.png" alt="惊讶度" width="1425" height="723" loading="lazy" decoding="async"></p>
 <p><strong>发现规律了吗？</strong></p>
 <p>$$<br>\boxed{\text{概率越低} \rightarrow \text{越惊讶} \rightarrow \text{信息量越大}}<br>$$</p>
 <h3 id="2-2-信息量的公式"><a href="#2-2-信息量的公式" class="headerlink" title="2.2 信息量的公式"></a>2.2 信息量的公式</h3><p>我们需要一个公式来量化”惊讶程度”。这个公式必须满足：</p>
@@ -195,7 +195,7 @@
 <li><p><strong>独立事件信息量可以相加</strong><br>例如：$I(A \text{且} B) = I(A) + I(B)$</p>
 </li>
 </ol>
-<p><img src="/images/03_formula_birth.png" alt="公式诞生"></p>
+<p><img src="/images/03_formula_birth.png" alt="公式诞生" width="1425" height="904" loading="lazy" decoding="async"></p>
 <p><strong>唯一满足这些要求的函数就是对数：</strong></p>
 <p>$$<br>\boxed{I(x) = -\log_2 P(x)}<br>$$</p>
 <h3 id="2-3-变量详解"><a href="#2-3-变量详解" class="headerlink" title="2.3 变量详解"></a>2.3 变量详解</h3><p>让我们逐个击破每个符号：</p>
@@ -279,7 +279,7 @@
 </tr>
 </tbody></table>
 <p>这就是一个<strong>均匀分布</strong>（每个结果概率相同）。</p>
-<p><img src="/images/04_distribution.png" alt="分布"></p>
+<p><img src="/images/04_distribution.png" alt="分布" width="1746" height="777" loading="lazy" decoding="async"></p>
 <h3 id="3-2-真实世界-vs-我的猜测"><a href="#3-2-真实世界-vs-我的猜测" class="headerlink" title="3.2 真实世界 vs 我的猜测"></a>3.2 真实世界 vs 我的猜测</h3><p>在机器学习中，我们关心两个分布：</p>
 <table>
 <thead>
@@ -303,7 +303,7 @@
 <td>我猜测的重点章节</td>
 </tr>
 </tbody></table>
-<p><img src="/images/05_two_distributions.png" alt="两个分布"></p>
+<p><img src="/images/05_two_distributions.png" alt="两个分布" width="1500" height="823" loading="lazy" decoding="async"></p>
 <p><strong>问题来了：</strong><br>如何衡量 $Q$（我的猜测）和 $P$（真相）有多不一样？</p>
 <p>👉 <strong>这就是 KL 散度要解决的问题！</strong></p>
 <hr>
@@ -323,7 +323,7 @@
 <li>雪天：32%</li>
 </ul>
 <p>→ 你完全不知道会怎样，经常惊讶 → <strong>熵高</strong></p>
-<p><img src="/images/06_entropy.png" alt="熵"></p>
+<p><img src="/images/06_entropy.png" alt="熵" width="1732" height="746" loading="lazy" decoding="async"></p>
 <h3 id="4-2-熵的公式"><a href="#4-2-熵的公式" class="headerlink" title="4.2 熵的公式"></a>4.2 熵的公式</h3><p>$$<br>\boxed{H(P) = -\sum_{x} P(x) \log_2 P(x)}<br>$$</p>
 <p><strong>逐项解读：</strong></p>
 <table>
@@ -370,7 +370,7 @@
 <p><strong>场景B：编码错误</strong><br>如果你拿着中文的编码本 $Q$ 去发英文电报 $P$，会发生什么？</p>
 <p>你可能给 “E”（英文最常见）分配了超长代码，因为中文里没有 “E” 这个音。</p>
 <p><strong>结果：</strong> 每条消息都比理论最优长度多出一大截！</p>
-<p><img src="/images/07_cross_entropy.png" alt="交叉熵"></p>
+<p><img src="/images/07_cross_entropy.png" alt="交叉熵" width="1425" height="838" loading="lazy" decoding="async"></p>
 <h3 id="5-2-交叉熵公式"><a href="#5-2-交叉熵公式" class="headerlink" title="5.2 交叉熵公式"></a>5.2 交叉熵公式</h3><p>$$<br>\boxed{H(P, Q) = -\sum_{x} P(x) \log_2 Q(x)}<br>$$</p>
 <p><strong>关键区别：</strong></p>
 <table>
@@ -409,7 +409,7 @@
 <p>$$<br>\boxed{D_{KL}(P | Q) = H(P, Q) - H(P)}<br>$$</p>
 <p>展开后：</p>
 <p>$$<br>\boxed{D_{KL}(P | Q) = \sum_{x} P(x) \log \frac{P(x)}{Q(x)}}<br>$$</p>
-<p><img src="/images/08_kl_formula.png" alt="KL公式"></p>
+<p><img src="/images/08_kl_formula.png" alt="KL公式" width="1541" height="953" loading="lazy" decoding="async"></p>
 <h3 id="6-2-公式深度解析"><a href="#6-2-公式深度解析" class="headerlink" title="6.2 公式深度解析"></a>6.2 公式深度解析</h3><p>让我们把公式拆成最小的零件：</p>
 <p>$$<br>D_{KL}(P | Q) = \sum_{x} P(x) \cdot \log \frac{P(x)}{Q(x)}<br>$$</p>
 <p><strong>第1部分：$x$</strong></p>
@@ -493,7 +493,7 @@
 <td><strong>0.570 bits</strong></td>
 </tr>
 </tbody></table>
-<p><img src="/images/09_kl_calculation.png" alt="KL计算"></p>
+<p><img src="/images/09_kl_calculation.png" alt="KL计算" width="1541" height="838" loading="lazy" decoding="async"></p>
 <p><strong>结果解读：</strong></p>
 <ol>
 <li><p><strong>KL散度 = 0.570 bits</strong><br>意味着：用你的预测 $Q$ 代替真实 $P$，平均每次多浪费 0.57 bits</p>
@@ -523,7 +523,7 @@
 <blockquote>
 <p>“先平均再变换” ≥ “先变换再平均”</p>
 </blockquote>
-<p><img src="/images/jensen_inequality.png" alt="Jensen不等式几何解释"></p>
+<p><img src="/images/jensen_inequality.png" alt="Jensen不等式几何解释" width="1484" height="1035" loading="lazy" decoding="async"></p>
 <p><strong>用图来理解</strong></p>
 <p>假设只有两个点 $x_1$ 和 $x_2$，权重各 0.5：</p>
 <figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line">y</span><br><span class="line">│</span><br><span class="line">│      A ●───────────────● B      ← f(x₁) 和 f(x₂)</span><br><span class="line">│       ╲ ．．．．．．．．╱</span><br><span class="line">│        ╲    ● M'       ╱         ← 弦的中点（先变换再平均）</span><br><span class="line">│         ╲    ↓        ╱</span><br><span class="line">│          ╲   ↓       ╱</span><br><span class="line">│           ╲  ● M    ╱            ← 曲线上的点（先平均再变换）</span><br><span class="line">│            ╲       ╱</span><br><span class="line">│             ╲_____╱   ← 凹函数曲线</span><br><span class="line">│</span><br><span class="line">└──────────────────────────── x</span><br><span class="line">          x₁    中点    x₂</span><br></pre></td></tr></tbody></table></figure>
@@ -533,7 +533,7 @@
 <li><strong>M’</strong> = $\frac{f(x_1)+f(x_2)}{2}$（先变换再平均）</li>
 </ul>
 <p>因为曲线是凹的，所以 <strong>M 在 M’ 上方</strong>，即 $f(\text{平均}) \geq \text{平均}(f)$</p>
-<h4 id="6-4-2-KL-散度非负性的详细证明"><a href="#6-4-2-KL-散度非负性的详细证明" class="headerlink" title="6.4.2 KL 散度非负性的详细证明"></a>6.4.2 KL 散度非负性的详细证明</h4><p><img src="/images/kl_nonnegative_proof.png" alt="KL散度非负性证明"></p>
+<h4 id="6-4-2-KL-散度非负性的详细证明"><a href="#6-4-2-KL-散度非负性的详细证明" class="headerlink" title="6.4.2 KL 散度非负性的详细证明"></a>6.4.2 KL 散度非负性的详细证明</h4><p><img src="/images/kl_nonnegative_proof.png" alt="KL散度非负性证明" width="2085" height="1092" loading="lazy" decoding="async"></p>
 <p><strong>目标：证明 $D_{KL}(P|Q) \geq 0$</strong></p>
 <p><strong>第一步：写出定义</strong></p>
 <p>$$<br>D_{KL}(P|Q) = \sum_x P(x) \log \frac{P(x)}{Q(x)}<br>$$</p>
@@ -562,8 +562,8 @@
 <p><strong>性质2：不对称性（超级重要！）</strong></p>
 <p>$$<br>D_{KL}(P | Q) \neq D_{KL}(Q | P)<br>$$</p>
 <p>KL散度<strong>不是距离</strong>！方向很重要！</p>
-<p><img src="/images/10_asymmetry.png" alt="不对称性"></p>
-<h4 id="6-4-3-前向-KL-vs-反向-KL：深度解析"><a href="#6-4-3-前向-KL-vs-反向-KL：深度解析" class="headerlink" title="6.4.3 前向 KL vs 反向 KL：深度解析"></a>6.4.3 前向 KL vs 反向 KL：深度解析</h4><p><img src="/images/forward_vs_reverse_kl.png" alt="前向vs反向KL对比"></p>
+<p><img src="/images/10_asymmetry.png" alt="不对称性" width="1712" height="882" loading="lazy" decoding="async"></p>
+<h4 id="6-4-3-前向-KL-vs-反向-KL：深度解析"><a href="#6-4-3-前向-KL-vs-反向-KL：深度解析" class="headerlink" title="6.4.3 前向 KL vs 反向 KL：深度解析"></a>6.4.3 前向 KL vs 反向 KL：深度解析</h4><p><img src="/images/forward_vs_reverse_kl.png" alt="前向vs反向KL对比" width="2044" height="1785" loading="lazy" decoding="async"></p>
 <p>KL 散度的不对称性是其最重要的特性之一。理解前向和反向 KL 的区别，对于深度学习中的应用至关重要。</p>
 <p><strong>核心区别：谁在做主？</strong></p>
 <table>
@@ -645,7 +645,7 @@
 <li><strong>规则</strong>：”只要我踩到了雷（$P \approx 0$），我就死定了（Loss 无穷大）。但我没踩到的地方，雷再大也炸不到我。”</li>
 <li><strong>结果</strong>：为了保命，你发现最好的策略是<strong>缩在一个绝对安全的地方不动</strong>。你放弃了探索其他区域，只死守一个山头。</li>
 </ul>
-<p><img src="/images/kl_penalty_curves.png" alt="KL惩罚曲线"></p>
+<p><img src="/images/kl_penalty_curves.png" alt="KL惩罚曲线" width="2085" height="885" loading="lazy" decoding="async"></p>
 <hr>
 <h2 id="第七章：实战应用"><a href="#第七章：实战应用" class="headerlink" title="第七章：实战应用"></a>第七章：实战应用</h2><h3 id="7-1-RLHF中的KL惩罚"><a href="#7-1-RLHF中的KL惩罚" class="headerlink" title="7.1 RLHF中的KL惩罚"></a>7.1 RLHF中的KL惩罚</h3><p>在训练大模型（如 ChatGPT）时，有个步骤叫 <strong>RLHF</strong>（基于人类反馈的强化学习）。</p>
 <p><strong>问题：</strong><br>如果只优化人类打分（Reward），模型可能会：</p>
@@ -656,7 +656,7 @@
 </ul>
 <p><strong>解决方案：加KL惩罚</strong></p>
 <p>$$<br>\max ; \mathbb{E}[\text{Reward}] - \beta \cdot D_{KL}(\pi_{\text{new}} | \pi_{\text{old}})<br>$$</p>
-<p><img src="/images/11_rlhf.png" alt="RLHF"></p>
+<p><img src="/images/11_rlhf.png" alt="RLHF" width="1541" height="838" loading="lazy" decoding="async"></p>
 <p><strong>各部分含义：</strong></p>
 <table>
 <thead>
@@ -727,7 +727,7 @@
 </tr>
 </tbody></table>
 <hr>
-<h2 id="第八章：总结"><a href="#第八章：总结" class="headerlink" title="第八章：总结"></a>第八章：总结</h2><h3 id="8-1-知识地图"><a href="#8-1-知识地图" class="headerlink" title="8.1 知识地图"></a>8.1 知识地图</h3><p><img src="/images/12_summary.png" alt="总结"></p>
+<h2 id="第八章：总结"><a href="#第八章：总结" class="headerlink" title="第八章：总结"></a>第八章：总结</h2><h3 id="8-1-知识地图"><a href="#8-1-知识地图" class="headerlink" title="8.1 知识地图"></a>8.1 知识地图</h3><p><img src="/images/12_summary.png" alt="总结" width="1657" height="1069" loading="lazy" decoding="async"></p>
 <p><strong>从信息论到KL散度的完整路径：</strong></p>
 <figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">信息量 I(x) = -log P(x)</span><br><span class="line">    ↓</span><br><span class="line">熵 H(P) = 期望[I(x)] = -Σ P(x)log P(x)</span><br><span class="line">    ↓</span><br><span class="line">交叉熵 H(P,Q) = -Σ P(x)log Q(x)</span><br><span class="line">    ↓</span><br><span class="line">KL散度 = H(P,Q) - H(P) = Σ P(x)log[P(x)/Q(x)]</span><br></pre></td></tr></tbody></table></figure>
 
@@ -857,7 +857,7 @@
 </tbody></table>
 <p>VAE 使用反向 KL 是因为它不需要知道 $P$ 的归一化常数。</p>
 <hr>
-<h3 id="8-5-数值计算实例"><a href="#8-5-数值计算实例" class="headerlink" title="8.5 数值计算实例"></a>8.5 数值计算实例</h3><p><img src="/images/kl_numerical_example.png" alt="KL散度数值计算"></p>
+<h3 id="8-5-数值计算实例"><a href="#8-5-数值计算实例" class="headerlink" title="8.5 数值计算实例"></a>8.5 数值计算实例</h3><p><img src="/images/kl_numerical_example.png" alt="KL散度数值计算" width="1785" height="1152" loading="lazy" decoding="async"></p>
 <p><strong>完整示例：离散分布的 KL 散度计算</strong></p>
 <p>设有离散分布 P 和 Q，取值为 {A, B, C}：</p>
 <table>

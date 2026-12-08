@@ -20,16 +20,16 @@
   <title>Matplotlib绘制六种可视化图表 - Caius Lu</title>
 
   
-    <meta name="description" content="01 折线图1   2   3   4   5   6   7   8   9   10   11   12   13   14   15   16   17    |  import numpy as np    import matplotlib.pyplot as plt      x &#x3D; np.linspace(0,2,100)      plt.plot(x, x, label&#x3D;&#39;lin">
+    <meta name="description" content="对照图和绘图代码，区分折线、散点、直方、分组柱状、饼图及多维坐标的用途。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Matplotlib绘制六种可视化图表">
 <meta property="og:url" content="https://caiusy.github.io/2019/08/24/pythonplot/">
 <meta property="og:site_name" content="Caius Lu">
-<meta property="og:description" content="01 折线图1   2   3   4   5   6   7   8   9   10   11   12   13   14   15   16   17    |  import numpy as np    import matplotlib.pyplot as plt      x &#x3D; np.linspace(0,2,100)      plt.plot(x, x, label&#x3D;&#39;lin">
+<meta property="og:description" content="对照图和绘图代码，区分折线、散点、直方、分组柱状、饼图及多维坐标的用途。">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://caiusy.github.io/images/avatar.jpg">
 <meta property="article:published_time" content="2019-08-23T16:00:00.000Z">
-<meta property="article:modified_time" content="2026-05-15T17:03:44.267Z">
+<meta property="article:modified_time" content="2026-12-08T16:15:42.819Z">
 <meta property="article:author" content="Caius Lu">
 <meta property="article:tag" content="Python">
 <meta name="twitter:card" content="summary">
@@ -61,7 +61,7 @@
 
   
 
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Caius Lu","sameAs":[],"image":"https://caiusy.github.io/images/avatar.jpg"},"dateCreated":"2019-08-24T00:00:00+08:00","dateModified":"2026-05-16T01:03:44+08:00","datePublished":"2019-08-24T00:00:00+08:00","description":"","headline":"Matplotlib绘制六种可视化图表","mainEntityOfPage":{"@type":"WebPage","@id":"https://caiusy.github.io/2019/08/24/pythonplot/"},"publisher":{"@type":"Organization","name":"Caius Lu","sameAs":[],"image":"https://caiusy.github.io/images/avatar.jpg","logo":{"@type":"ImageObject","url":"https://caiusy.github.io/images/avatar.jpg"}},"url":"https://caiusy.github.io/2019/08/24/pythonplot/","keywords":"Python","image":[]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Caius Lu","sameAs":[],"image":"https://caiusy.github.io/images/avatar.jpg"},"dateCreated":"2019-08-24T00:00:00+08:00","dateModified":"2026-12-09T00:15:42+08:00","datePublished":"2019-08-24T00:00:00+08:00","description":"","headline":"Matplotlib绘制六种可视化图表","mainEntityOfPage":{"@type":"WebPage","@id":"https://caiusy.github.io/2019/08/24/pythonplot/"},"publisher":{"@type":"Organization","name":"Caius Lu","sameAs":[],"image":"https://caiusy.github.io/images/avatar.jpg","logo":{"@type":"ImageObject","url":"https://caiusy.github.io/images/avatar.jpg"}},"url":"https://caiusy.github.io/2019/08/24/pythonplot/","keywords":"Python","image":[]}</script>
   <link rel="stylesheet" href="/css/custom.css?v=20261027stats1">
 
 <style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
@@ -82,7 +82,7 @@
 
 
 
-<widget class="widget-wrapper recent post-list"><div class="widget-header dis-select"><span class="name">最近更新</span></div><div class="widget-body fs14"><a class="item title" href="/2026/12/07/yolo-moe-ablation-study/"><span class="title">YOLO 加上混合专家以后，精度究竟从哪里来？</span></a><a class="item title" href="/2026/11/01/radar-camera-05-reliability/"><span class="title">【雷视融合专题 05】雷达不准怎么用：从数据体检到分维度融合</span></a><a class="item title" href="/2026/10/30/radar-camera-04-tracklet-stitching/"><span class="title">【雷视融合专题 04】纯视觉 ID 碎片怎么压到 5%：从轨迹拼接调研到几何约束实验</span></a><a class="item title" href="/2026/10/30/radar-camera-03-pure-vision-recovery/"><span class="title">【雷视融合专题 03】从 ES-MEOT 的 MTPMB 到纯视觉 3D 跟踪：目标丢帧后如何找回原 ID</span></a><a class="item title" href="/2026/10/27/radar-camera-02-point-vs-eot/"><span class="title">【雷视融合专题 02】一辆车为什么会有多个雷达点？从点目标跟踪到 EOT</span></a><a class="item title" href="/2026/10/27/radar-camera-01-datasets/"><span class="title">【雷视融合专题 01】路侧雷视公开数据集：从 RAD、点云到稳定 Radar Track</span></a><a class="item title" href="/2026/10/23/deepseek-dsa-lightning-indexer/"><span class="title">从一个 Token 理解 DeepSeek DSA：Lightning Indexer、Top-K 与 MLA 压缩缓存</span></a><a class="item title" href="/2026/02/22/linkedlist-pointer-complete-guide/"><span class="title">链表与指针完全图解：从内存本质到 LeetCode 实战</span></a><a class="item title" href="/2026/08/30/%E7%BB%93%E5%90%88-MiniMind-%E6%BA%90%E7%A0%81%E5%BD%BB%E5%BA%95%E6%90%9E%E6%87%82-LoRA-%E4%B8%8E-MoE/"><span class="title">结合 MiniMind 源码彻底搞懂 LoRA 与 MoE</span></a><a class="item title" href="/2026/02/23/graph-theory-and-search/"><span class="title">图论与搜索：邻接表、BFS/DFS 与最短路的题型模板</span></a></div></widget>
+<widget class="widget-wrapper recent post-list"><div class="widget-header dis-select"><span class="name">最近更新</span></div><div class="widget-body fs14"><a class="item title" href="/2019/09/14/%E6%A0%91%E7%9A%84%E5%AD%90%E7%BB%93%E6%9E%84/"><span class="title">树的子结构</span></a><a class="item title" href="/2023/01/22/%E6%B5%99%E6%B1%9F%E5%A4%A7%E5%AD%A6%E8%A7%86%E8%A7%89SLAM%E5%85%AC%E5%BC%80%E8%AF%BE-%E4%BB%8E%E8%A7%86%E9%A2%91%E6%A0%87%E5%AE%9A%E5%88%B0SLAM/"><span class="title">从视频标定到SLAM</span></a><a class="item title" href="/2019/09/02/%E7%94%A8%E4%B8%A4%E4%B8%AA%E6%A0%88%E5%AE%9E%E7%8E%B0%E9%98%9F%E5%88%97/"><span class="title">用两个栈实现队列</span></a><a class="item title" href="/2023/01/22/%E7%9B%AE%E6%A0%87%E6%A3%80%E6%B5%8B%E4%B8%AD%E7%9A%84%E5%8C%B9%E9%85%8D%E6%9C%BA%E5%88%B6/"><span class="title">目标检测中的匹配机制</span></a><a class="item title" href="/2019/09/07/%E7%9F%A9%E5%BD%A2%E8%A6%86%E7%9B%96/"><span class="title">矩形覆盖</span></a><a class="item title" href="/2026/08/30/%E7%BB%93%E5%90%88-MiniMind-%E6%BA%90%E7%A0%81%E5%BD%BB%E5%BA%95%E6%90%9E%E6%87%82-LoRA-%E4%B8%8E-MoE/"><span class="title">结合 MiniMind 源码彻底搞懂 LoRA 与 MoE</span></a><a class="item title" href="/2019/09/05/%E8%B7%B3%E5%8F%B0%E9%98%B6/"><span class="title">跳台阶</span></a><a class="item title" href="/2019/09/03/%E9%81%8D%E5%8E%86%E6%96%87%E4%BB%B6%E5%A4%B9%E5%9B%BE%E7%89%87/"><span class="title">遍历文件夹图片</span></a><a class="item title" href="/2019/09/04/%E9%87%87%E5%9D%91%E8%AE%B0%E5%BD%95/"><span class="title">采坑记录</span></a><a class="item title" href="/2019/08/29/%E9%80%8F%E8%A7%86%E5%8F%98%E6%8D%A2/"><span class="title">透视变换</span></a></div></widget>
 </div>
 <footer class="footer dis-select"><div class="social-wrap"><a class="social" href="https://github.com/caiusy" target="_blank" rel="external nofollow noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-2.1c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.68 1.25 3.33.96.1-.74.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.15 1.17A10.9 10.9 0 0 1 12 6.14c.97 0 1.95.13 2.86.38 2.18-1.48 3.14-1.17 3.14-1.17.62 1.58.23 2.74.11 3.03.74.8 1.18 1.82 1.18 3.07 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.07.78 2.16v3.2c0 .3.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg></a></div></footer>
 </div></aside><div class="l_main" id="main" tabindex="-1">
@@ -95,7 +95,7 @@
   <div class="content">
     <div class="top bread-nav footnote"><div class="left"><div class="flex-row" id="breadcrumb"><a class="cap breadcrumb" href="/">主页</a>
 <span class="sep"></span><a class="cap breadcrumb" href="/">文章</a><span class="sep"></span><a class="cap breadcrumb-link" href="/categories/Python/">Python</a> <span class="sep"></span> <a class="cap breadcrumb-link" href="/categories/%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/">学习笔记</a> <span class="sep"></span> <a class="cap breadcrumb-link" href="/categories/%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/%E5%B7%A5%E7%A8%8B%E7%AC%94%E8%AE%B0/">工程笔记</a> <span class="sep"></span> <a class="cap breadcrumb-link" href="/categories/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/">工程实践</a></div>
-<div class="flex-row" id="post-meta"><span class="text created">发布于：<time datetime="2019-08-23T16:00:00.000Z">2019-08-24</time></span><span class="sep updated"></span><span class="text updated">更新于：<time datetime="2026-05-15T17:03:44.267Z">2026-05-16</time></span></div></div></div>
+<div class="flex-row" id="post-meta"><span class="text created">发布于：<time datetime="2019-08-23T16:00:00.000Z">2019-08-24</time></span><span class="sep updated"></span><span class="text updated">更新于：<time datetime="2026-12-08T16:15:42.819Z">2026-12-09</time></span></div></div></div>
     
     <div class="bottom only-title">
       
@@ -106,26 +106,8 @@
     </div>
     
   </div>
-  </div><div class="reader-tools" role="group" aria-label="阅读设置"><span id="reading-estimate">长文阅读</span><div><button type="button" id="reader-size" aria-label="切换正文字号" aria-pressed="false">大字</button><button type="button" id="reader-focus" aria-pressed="false">专注阅读</button><button type="button" id="reader-link">复制链接</button></div></div><div id="reading-progress" role="progressbar" aria-label="阅读进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div><article class="md-text content"><h2 id="01-折线图"><a href="#01-折线图" class="headerlink" title="01 折线图"></a>01 折线图</h2><pre><code>1  
-2  
-3  
-4  
-5  
-6  
-7  
-8  
-9  
-10  
-11  
-12  
-13  
-14  
-15  
-16  
-17  
-</code></pre>
-<p>| </p>
-<pre><code>import numpy as np   
+  </div><div class="reader-tools" role="group" aria-label="阅读设置"><span id="reading-estimate">长文阅读</span><div><button type="button" id="reader-size" aria-label="切换正文字号" aria-pressed="false">大字</button><button type="button" id="reader-focus" aria-pressed="false">专注阅读</button><button type="button" id="reader-link">复制链接</button></div></div><div id="reading-progress" role="progressbar" aria-label="阅读进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div><article class="md-text content"><p>对照图和绘图代码，区分折线、散点、直方、分组柱状、饼图及多维坐标的用途。</p>
+<h2 id="01-折线图"><a href="#01-折线图" class="headerlink" title="01 折线图"></a>01 折线图</h2><pre><code>import numpy as np   
 import matplotlib.pyplot as plt  
   
 x = np.linspace(0,2,100)  
@@ -144,18 +126,8 @@ plt.legend()
 plt.show()  
   
 </code></pre>
-<p>—|—<br><img src="/2019/08/24/pythonplot/images/20190824_pythonplot_zhexian.png"></p>
-<h2 id="02-散点图"><a href="#02-散点图" class="headerlink" title="02 散点图"></a>02 散点图</h2><pre><code>1  
-2  
-3  
-4  
-5  
-6  
-7  
-8  
-</code></pre>
-<p>| </p>
-<pre><code>import numpy as np  
+<p>—|—<br><img src="/images/20190824_pythonplot_zhexian.png" alt="折线绘图示例：用线段连接各个采样点" width="640" height="480" decoding="async"></p>
+<h2 id="02-散点图"><a href="#02-散点图" class="headerlink" title="02 散点图"></a>02 散点图</h2><pre><code>import numpy as np  
 import matplotlib.pyplot as plt  
   
 x = np.arange(0., 5., 0.2)  
@@ -165,40 +137,8 @@ plt.plot(x, x, 'r--', x, x**2, 'bs', x, x**3, 'g^')
 plt.show()  
   
 </code></pre>
-<p>—|—<br><img src="/2019/08/24/pythonplot/images/20190824_pythonplot_sandian.png"></p>
-<h2 id="03-直方图"><a href="#03-直方图" class="headerlink" title="03 直方图"></a>03 直方图</h2><pre><code>1  
-2  
-3  
-4  
-5  
-6  
-7  
-8  
-9  
-10  
-11  
-12  
-13  
-14  
-15  
-16  
-17  
-18  
-19  
-20  
-21  
-22  
-23  
-24  
-25  
-26  
-27  
-28  
-29  
-30  
-</code></pre>
-<p>| </p>
-<pre><code>import numpy as np  
+<p>—|—<br><img src="/images/20190824_pythonplot_sandian.png" alt="散点图：每个标记表示一对横纵坐标" width="640" height="480" loading="lazy" decoding="async"></p>
+<h2 id="03-直方图"><a href="#03-直方图" class="headerlink" title="03 直方图"></a>03 直方图</h2><pre><code>import numpy as np  
 import matplotlib.pyplot as plt  
   
 np.random.seed(19680801)  
@@ -230,31 +170,8 @@ plt.grid(True)
 plt.show()  
   
 </code></pre>
-<p>—|—<br><img src="/2019/08/24/pythonplot/images/20190824_pythonplot_zhifang.png"></p>
-<h2 id="04-柱状图"><a href="#04-柱状图" class="headerlink" title="04 柱状图"></a>04 柱状图</h2><h3 id="4-1-并列柱状图"><a href="#4-1-并列柱状图" class="headerlink" title="4.1 并列柱状图"></a>4.1 并列柱状图</h3><pre><code>1  
-2  
-3  
-4  
-5  
-6  
-7  
-8  
-9  
-10  
-11  
-12  
-13  
-14  
-15  
-16  
-17  
-18  
-19  
-20  
-21  
-</code></pre>
-<p>| </p>
-<pre><code>import numpy as np  
+<p>—|—<br><img src="/images/20190824_pythonplot_zhifang.png" alt="直方图：按区间统计样本的频数" width="640" height="480" loading="lazy" decoding="async"></p>
+<h2 id="04-柱状图"><a href="#04-柱状图" class="headerlink" title="04 柱状图"></a>04 柱状图</h2><h3 id="4-1-并列柱状图"><a href="#4-1-并列柱状图" class="headerlink" title="4.1 并列柱状图"></a>4.1 并列柱状图</h3><pre><code>import numpy as np  
 import matplotlib.pyplot as plt  
 size = 5  
 a = np.random.random(size)  
@@ -277,29 +194,8 @@ plt.legend()
 plt.show()  
   
 </code></pre>
-<p>—|—<br><img src="/2019/08/24/pythonplot/images/20190824_pythonplot_binlie.png"></p>
-<h3 id="4-2-叠加柱状图"><a href="#4-2-叠加柱状图" class="headerlink" title="4.2 叠加柱状图"></a>4.2 叠加柱状图</h3><pre><code>1  
-2  
-3  
-4  
-5  
-6  
-7  
-8  
-9  
-10  
-11  
-12  
-13  
-14  
-15  
-16  
-17  
-18  
-19  
-</code></pre>
-<p>| </p>
-<pre><code>import numpy as np  
+<p>—|—<br><img src="/images/20190824_pythonplot_binlie.png" alt="并列柱状图：同一类别的不同系列并排比较" width="640" height="480" loading="lazy" decoding="async"></p>
+<h3 id="4-2-叠加柱状图"><a href="#4-2-叠加柱状图" class="headerlink" title="4.2 叠加柱状图"></a>4.2 叠加柱状图</h3><pre><code>import numpy as np  
 import matplotlib.pyplot as plt  
   
 size = 5  
@@ -320,25 +216,8 @@ plt.grid(True)
 plt.show()  
   
 </code></pre>
-<p>—|—<br><img src="/2019/08/24/pythonplot/images/20190824_pythonplot_diejia.png"></p>
-<h2 id="05-饼图"><a href="#05-饼图" class="headerlink" title="05 饼图"></a>05 饼图</h2><h3 id="5-1-普通饼图"><a href="#5-1-普通饼图" class="headerlink" title="5.1 普通饼图"></a>5.1 普通饼图</h3><pre><code>1  
-2  
-3  
-4  
-5  
-6  
-7  
-8  
-9  
-10  
-11  
-12  
-13  
-14  
-15  
-</code></pre>
-<p>| </p>
-<pre><code>import matplotlib.pyplot as plt  
+<p>—|—<br><img src="/images/20190824_pythonplot_diejia.png" alt="堆叠柱状图：在每个类别内叠加 a、b、c 三组数值" width="640" height="480" loading="lazy" decoding="async"></p>
+<h2 id="05-饼图"><a href="#05-饼图" class="headerlink" title="05 饼图"></a>05 饼图</h2><h3 id="5-1-普通饼图"><a href="#5-1-普通饼图" class="headerlink" title="5.1 普通饼图"></a>5.1 普通饼图</h3><pre><code>import matplotlib.pyplot as plt  
   
 labels = 'Frogs', 'Hogs', 'Dogs', 'Logs'  
 sizes = [15, 30, 45, 10]  
@@ -355,36 +234,8 @@ plt.axis('equal')
 plt.show()  
   
 </code></pre>
-<p>—|—<br><img src="/2019/08/24/pythonplot/images/20190824_pythonplot_bingtu1.png"></p>
-<h3 id="5-2-嵌套饼图"><a href="#5-2-嵌套饼图" class="headerlink" title="5.2 嵌套饼图"></a>5.2 嵌套饼图</h3><pre><code>1  
-2  
-3  
-4  
-5  
-6  
-7  
-8  
-9  
-10  
-11  
-12  
-13  
-14  
-15  
-16  
-17  
-18  
-19  
-20  
-21  
-22  
-23  
-24  
-25  
-26  
-</code></pre>
-<p>| </p>
-<pre><code>import numpy as np  
+<p>—|—<br><img src="/images/20190824_pythonplot_bingtu1.png" alt="饼图：扇形的面积表示各项所占比例" width="640" height="480" loading="lazy" decoding="async"></p>
+<h3 id="5-2-嵌套饼图"><a href="#5-2-嵌套饼图" class="headerlink" title="5.2 嵌套饼图"></a>5.2 嵌套饼图</h3><pre><code>import numpy as np  
 import matplotlib.pyplot as plt  
   
 # 设置每环的宽度  
@@ -412,32 +263,8 @@ plt.axis('equal')
 plt.show()  
   
 </code></pre>
-<p>—|—<br><img src="/2019/08/24/pythonplot/images/20190824_pythonplot_qiantaobingtu.png"></p>
-<h3 id="5-3-极轴饼图"><a href="#5-3-极轴饼图" class="headerlink" title="5.3 极轴饼图"></a>5.3 极轴饼图</h3><pre><code>1  
-2  
-3  
-4  
-5  
-6  
-7  
-8  
-9  
-10  
-11  
-12  
-13  
-14  
-15  
-16  
-17  
-18  
-19  
-20  
-21  
-22  
-</code></pre>
-<p>| </p>
-<pre><code>import numpy as np  
+<p>—|—<br><img src="/images/20190824_pythonplot_qiantaobingtu.png" alt="嵌套饼图：用内外两圈展示分组比例" width="640" height="480" loading="lazy" decoding="async"></p>
+<h3 id="5-3-极轴饼图"><a href="#5-3-极轴饼图" class="headerlink" title="5.3 极轴饼图"></a>5.3 极轴饼图</h3><pre><code>import numpy as np  
 import matplotlib.pyplot as plt  
   
 np.random.seed(19680801)  
@@ -461,27 +288,8 @@ for r, bar in zip(radii, bars):
 plt.show()  
   
 </code></pre>
-<p>—|—<br><img src="/2019/08/24/pythonplot/images/20190824_pythonplot_jizhou.png"></p>
-<h2 id="06-三维图"><a href="#06-三维图" class="headerlink" title="06 三维图"></a>06 三维图</h2><h3 id="6-1-绘制三维散点图"><a href="#6-1-绘制三维散点图" class="headerlink" title="6.1 绘制三维散点图"></a>6.1 绘制三维散点图</h3><pre><code>1  
-2  
-3  
-4  
-5  
-6  
-7  
-8  
-9  
-10  
-11  
-12  
-13  
-14  
-15  
-16  
-17  
-</code></pre>
-<p>| </p>
-<pre><code>import numpy as np  
+<p>—|—<br><img src="/images/20190824_pythonplot_jizhou.png" alt="极坐标柱状图：各扇区的半径表示数值大小" width="640" height="480" loading="lazy" decoding="async"></p>
+<h2 id="06-三维图"><a href="#06-三维图" class="headerlink" title="06 三维图"></a>06 三维图</h2><h3 id="6-1-绘制三维散点图"><a href="#6-1-绘制三维散点图" class="headerlink" title="6.1 绘制三维散点图"></a>6.1 绘制三维散点图</h3><pre><code>import numpy as np  
 import matplotlib.pyplot as plt  
 from mpl_toolkits.mplot3d import Axes3D  
   
@@ -500,26 +308,8 @@ ax.set_xlabel('X')
 plt.show()  
   
 </code></pre>
-<p>—|—<br><img src="/2019/08/24/pythonplot/images/20190824_pythonplot_sanwei.png"></p>
-<h3 id="6-2-绘制三维平面图"><a href="#6-2-绘制三维平面图" class="headerlink" title="6.2 绘制三维平面图"></a>6.2 绘制三维平面图</h3><pre><code>1  
-2  
-3  
-4  
-5  
-6  
-7  
-8  
-9  
-10  
-11  
-12  
-13  
-14  
-15  
-16  
-</code></pre>
-<p>| </p>
-<pre><code>from matplotlib import pyplot as plt  
+<p>—|—<br><img src="/images/20190824_pythonplot_sanwei.png" alt="三维坐标中绘制样本点的示例" width="640" height="480" loading="lazy" decoding="async"></p>
+<h3 id="6-2-绘制三维平面图"><a href="#6-2-绘制三维平面图" class="headerlink" title="6.2 绘制三维平面图"></a>6.2 绘制三维平面图</h3><pre><code>from matplotlib import pyplot as plt  
 import numpy as np  
 from mpl_toolkits.mplot3d import Axes3D  
   
@@ -537,7 +327,7 @@ ax.plot_surface(X, Y, Z, rstride=1, cstride=1, cmap='rainbow')
 plt.show()  
   
 </code></pre>
-<p>—|—<br><img src="/2019/08/24/pythonplot/images/20190824_pythonplot_pingmian3d.png"></p>
+<p>—|—<br><img src="/images/20190824_pythonplot_pingmian3d.png" alt="三维坐标系中的曲面绘制示例" width="640" height="480" loading="lazy" decoding="async"></p>
 <p>参考链接： <a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/bMvrle-FRvli0pRNi83waQ">https://mp.weixin.qq.com/s/bMvrle-FRvli0pRNi83waQ</a></p>
 </article>
 <div class="article-footer">

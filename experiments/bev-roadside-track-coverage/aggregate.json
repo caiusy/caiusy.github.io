@@ -1,0 +1,136 @@
+{
+  "causality": {
+    "all_prefixes_exact": true,
+    "future_suffix_drop_pivots": 7,
+    "pairs_at_pivots": 32
+  },
+  "fixed_horizons_s": {
+    "1": {
+      "paired": {
+        "cv": {
+          "eligible": 72,
+          "emitted": 72,
+          "hit_2m": 22,
+          "hit_5m": 56,
+          "mean_m": 3.580212941242295,
+          "median_m": 3.1438277962178525,
+          "p95_m": 7.70522141090465
+        },
+        "hold": {
+          "eligible": 72,
+          "emitted": 72,
+          "hit_2m": 2,
+          "hit_5m": 68,
+          "mean_m": 3.3752571205869906,
+          "median_m": 3.1111152668503808,
+          "p95_m": 5.849097049594088
+        }
+      },
+      "status": {
+        "flagged_occluded": 18,
+        "visible": 54
+      }
+    },
+    "2": {
+      "paired": {
+        "cv": {
+          "eligible": 72,
+          "emitted": 72,
+          "hit_2m": 24,
+          "hit_5m": 47,
+          "mean_m": 4.689999547950392,
+          "median_m": 3.337244648912403,
+          "p95_m": 11.691472258548593
+        },
+        "hold": {
+          "eligible": 72,
+          "emitted": 72,
+          "hit_2m": 2,
+          "hit_5m": 68,
+          "mean_m": 3.887241499797144,
+          "median_m": 3.145675803126781,
+          "p95_m": 9.585456149554402
+        }
+      },
+      "status": {
+        "flagged_occluded": 16,
+        "visible": 56
+      }
+    }
+  },
+  "matched_incremental_anchor_error": {
+    "eligible": 72,
+    "emitted": 72,
+    "hit_2m": 4,
+    "hit_5m": 72,
+    "mean_m": 2.9874107910065812,
+    "median_m": 3.081850473821037,
+    "p95_m": 3.832924148915044
+  },
+  "matching": {
+    "base_match": 882,
+    "base_output": 1403,
+    "frames": 125,
+    "frames_with_shadow": 118,
+    "incremental_match": 72,
+    "shadow_origin": 274,
+    "unmatched_after": 141,
+    "unmatched_before": 213,
+    "visible_vehicle": 1095
+  },
+  "maxcard_sensitivity": {
+    "base_match": 882,
+    "incremental_match": 72
+  },
+  "notes": "Single fixed camera, previously examined scene, repeated object IDs. Frame-level comparisons are offline annotations, not confirmed false-positive or deployment rates. The three count groups can be rerun with origin_audit.py and a compatible frontend.",
+  "reproduced_exact_metrics": {
+    "baseline": {
+      "eligible": 168,
+      "emitted": 63,
+      "hit_2m": 0,
+      "hit_5m": 63,
+      "mean_m": 3.4438719172998673,
+      "median_m": 3.309930605013844,
+      "p95_m": 4.793227914880681
+    },
+    "candidate": {
+      "eligible": 168,
+      "emitted": 103,
+      "hit_2m": 0,
+      "hit_5m": 74,
+      "mean_m": 5.914569719028382,
+      "median_m": 3.7790855784681,
+      "p95_m": 17.252661880040993
+    },
+    "newly_emitted_cv": {
+      "eligible": 40,
+      "emitted": 40,
+      "hit_2m": 0,
+      "hit_5m": 11,
+      "mean_m": 9.805918756750792,
+      "median_m": 8.807844966036118,
+      "p95_m": 19.38573211263607
+    },
+    "newly_emitted_hold": {
+      "eligible": 40,
+      "emitted": 40,
+      "hit_2m": 4,
+      "hit_5m": 7,
+      "mean_m": 15.8278113164838,
+      "median_m": 16.733940999379975,
+      "p95_m": 28.01064872253972
+    }
+  },
+  "shadow_outcome": {
+    "incremental_visible_match": 72,
+    "no_annotated_box_at_gate": 137,
+    "overlaps_already_matched_or_conflicted_visible": 16,
+    "overlaps_occluded_or_truncated_vehicle": 49
+  },
+  "track_repetition": {
+    "distinct_incremental_not_matched_baseline_anywhere": 2,
+    "distinct_matched_baseline": 20,
+    "distinct_matched_incremental": 2,
+    "max_repeated_incremental_origin_rows_one_id": 68
+  }
+}

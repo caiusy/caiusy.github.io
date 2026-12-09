@@ -1,0 +1,5742 @@
+{
+ "voice": "HTS Voice Mei (Normal), MMDAgent Project Team; © 2009–2013 Nagoya Institute of Technology, Department of Computer Science; CC BY 3.0",
+ "engine": "pyopenjtalk-plus 0.4.1.post9 / Open JTalk",
+ "files": [
+  {
+   "text": "愛",
+   "mp3": "audio/model/9a6c458a3a56f29287.mp3",
+   "seconds": 0.945,
+   "sha256": "bd468930daf97b3832add34820bd1b59c34da480314cae7568de98ca29ca20a3"
+  },
+  {
+   "text": "上",
+   "mp3": "audio/model/db5ba671d244ee8284.mp3",
+   "seconds": 1.005,
+   "sha256": "979a8fd0c665de02db30a7984b1666c4fa9836d5de7725a7856a37672a868537"
+  },
+  {
+   "text": "家",
+   "mp3": "audio/model/c8ae97be80f3867c08.mp3",
+   "seconds": 1.005,
+   "sha256": "39141b3cd5aca16c4095299dc6a452793294b5e20754a9986f7e61a093b2b923"
+  },
+  {
+   "text": "青",
+   "mp3": "audio/model/dc06463a46eb5685ac.mp3",
+   "seconds": 1.005,
+   "sha256": "f7149e91c63da2883c12afa51f98b3e3c0cf848a533233c965c699f173e7e498"
+  },
+  {
+   "text": "絵",
+   "mp3": "audio/model/99369fd992de027354.mp3",
+   "seconds": 0.875,
+   "sha256": "af8932bae54ee05ceca7c50420d77014e60f1014c962e40e5f0d67521f2ae537"
+  },
+  {
+   "text": "駅",
+   "mp3": "audio/model/53e5e276999d5674f7.mp3",
+   "seconds": 1.045,
+   "sha256": "bc813e1967010b4ef022153d1f6c08f74225a1195509c66b2fc9f31f1b672ca1"
+  },
+  {
+   "text": "朝",
+   "mp3": "audio/model/419c745398dffb654b.mp3",
+   "seconds": 1.12,
+   "sha256": "5a7bcc0a4b8d975c8e8f8441410c1cf3e4360d10f131dc9667a3dece3b453847"
+  },
+  {
+   "text": "足",
+   "mp3": "audio/model/5b76d055140807c396.mp3",
+   "seconds": 1.06,
+   "sha256": "1458b6f639490fa88732d2bd6b3c34184e6de1738f6340fc2f6392ec15a12f6a"
+  },
+  {
+   "text": "椅子",
+   "mp3": "audio/model/e57f49ca9c8120c900.mp3",
+   "seconds": 1.06,
+   "sha256": "c956b85e13a24e3f181ce6986bb7889c11050637c309c6d04f4583b0dd455f47"
+  },
+  {
+   "text": "犬",
+   "mp3": "audio/model/1e82f9b0b67529c5bc.mp3",
+   "seconds": 0.99,
+   "sha256": "3407320a6a33eeca1119e3a145e66f84c99269ed60373fa66ff57b71094a511d"
+  },
+  {
+   "text": "猫",
+   "mp3": "audio/model/a810bf845a30738211.mp3",
+   "seconds": 1.15,
+   "sha256": "45653155abcd01e3c04e8154fd280d68c5a749b3119a450b93cc5cabc83c298a"
+  },
+  {
+   "text": "傘",
+   "mp3": "audio/model/bbb6574d70298e0130.mp3",
+   "seconds": 1.21,
+   "sha256": "3bfcb71e1c3490128c69bac64d7d9de50c1650ed49f6b466250588ea2c44ccc1"
+  },
+  {
+   "text": "水",
+   "mp3": "audio/model/327b54d04f71f21261.mp3",
+   "seconds": 1.045,
+   "sha256": "9a65376184839593eeb8718bd8ec665860cd4c54f6f5674af7ef841d2c0e437a"
+  },
+  {
+   "text": "本",
+   "mp3": "audio/model/83831c3f910cf940c6.mp3",
+   "seconds": 0.97,
+   "sha256": "96304a078780d5f3bfde71555e965b5feee4554af356f9500b5d4cd2723b7700"
+  },
+  {
+   "text": "山",
+   "mp3": "audio/model/4862540a299762b3f0.mp3",
+   "seconds": 1.11,
+   "sha256": "b6352d404e17ddd2f140f54c4ea561f652f3c80b42e174b4db8cebe9216deafd"
+  },
+  {
+   "text": "川",
+   "mp3": "audio/model/b5aae693581d12c80a.mp3",
+   "seconds": 1.105,
+   "sha256": "88ffad237dcfdf53ebcd8201cc526b78e8968db539fc33f5cc984cae3980d562"
+  },
+  {
+   "text": "海",
+   "mp3": "audio/model/0ac6d5192ec21d34f7.mp3",
+   "seconds": 1.0,
+   "sha256": "ff6b96a181fffd3cddc342f32f1de908a5314f35423abf2f53eba54f37c7a545"
+  },
+  {
+   "text": "耳",
+   "mp3": "audio/model/6448195cd7a60caa9c.mp3",
+   "seconds": 1.03,
+   "sha256": "2ab135e21b9bc762490aacb5d541374b2ee1d009ad8c07ea0761f013cda81e68"
+  },
+  {
+   "text": "目",
+   "mp3": "audio/model/67220858d7f44bbc12.mp3",
+   "seconds": 0.945,
+   "sha256": "1a75551c9c4b29a7bf857d7a2ee432687b59d8623b55460ccd3b348928d0fd78"
+  },
+  {
+   "text": "手",
+   "mp3": "audio/model/48e3a023f89979771b.mp3",
+   "seconds": 0.945,
+   "sha256": "35feb6ee9e7a2768662e010bdbe09687b4a1dc539916d75409aa06534ffe2c8e"
+  },
+  {
+   "text": "おはよう",
+   "mp3": "audio/model/4314662c3426676a1d.mp3",
+   "seconds": 1.295,
+   "sha256": "cb6c070ec30949a5f5fe67189c0815976f7c2169c43001fe3ce6b9506f889426"
+  },
+  {
+   "text": "こんにちは",
+   "mp3": "audio/model/125aeadf27b0459b87.mp3",
+   "seconds": 1.495,
+   "sha256": "3f960f60fede82ce80f7fa2d78df0effb12a6a764b7837349a75e6dc0bd7b70f"
+  },
+  {
+   "text": "こんばんは",
+   "mp3": "audio/model/70d3e9fba8c749125e.mp3",
+   "seconds": 1.425,
+   "sha256": "bae836c97d7d1f1a992d38b931b5558da6234b30aa48626cc1a4bfc032cb7676"
+  },
+  {
+   "text": "おやすみなさい",
+   "mp3": "audio/model/cc55004c9547def996.mp3",
+   "seconds": 1.715,
+   "sha256": "34c8d6932319924210e90494633bb28b34c1233d33354348377c29f9393d2fba"
+  },
+  {
+   "text": "さようなら",
+   "mp3": "audio/model/7d91977f8227bc5a8b.mp3",
+   "seconds": 1.495,
+   "sha256": "2ccfa530d7d254e69836b3411f6d65005d97678432f29660131c373df88bf354"
+  },
+  {
+   "text": "またね",
+   "mp3": "audio/model/f8482d249c9166c555.mp3",
+   "seconds": 1.23,
+   "sha256": "5f7e8f95565e271796a9de584821104cabc86e69daee01d3c90d13dd7d7e118c"
+  },
+  {
+   "text": "ありがとう",
+   "mp3": "audio/model/5773be7d3dedf7cbda.mp3",
+   "seconds": 1.435,
+   "sha256": "4b02149672c2348f8eed8ab8bbc6d7429bb4b8efb97110725d69b3d5136cb1e4"
+  },
+  {
+   "text": "どうも",
+   "mp3": "audio/model/ac99e75ff6d5a8c914.mp3",
+   "seconds": 1.17,
+   "sha256": "ea65e2066b4611d6a4c1dc369e9cf0fff219245147df681f648d13b003db4cb7"
+  },
+  {
+   "text": "すみません",
+   "mp3": "audio/model/20c644122287a48428.mp3",
+   "seconds": 1.48,
+   "sha256": "b26ee1a705a58aea97d189932631026b483e6e2e066cd09b807d791f98734a0e"
+  },
+  {
+   "text": "ごめんなさい",
+   "mp3": "audio/model/de8c57eb96d931514a.mp3",
+   "seconds": 1.53,
+   "sha256": "33bfb40b0581bf3732b2bfd36d3ed343c0cef3945c5e30ec63b170b2a0562a4a"
+  },
+  {
+   "text": "お願いします",
+   "mp3": "audio/model/c5c3df248eaaa49271.mp3",
+   "seconds": 1.46,
+   "sha256": "588d0ee7a04a891c8a464d60e7c2c505a8c7e95c845c533611aa1ced141580a4"
+  },
+  {
+   "text": "どうぞ",
+   "mp3": "audio/model/5041f23aecc8158431.mp3",
+   "seconds": 1.19,
+   "sha256": "e4a0fe43d2cf24f63974a4a29f95ecf4681f094b38abe042007194d5c266ff36"
+  },
+  {
+   "text": "どういたしまして",
+   "mp3": "audio/model/90d7d4d05f94e8afd3.mp3",
+   "seconds": 1.695,
+   "sha256": "d22dc1f076239c7fe05e90b038fb10875cf9c79acbe0d3e4517ef03f52347c39"
+  },
+  {
+   "text": "はじめまして",
+   "mp3": "audio/model/1a7b00c2059a05e6e4.mp3",
+   "seconds": 1.665,
+   "sha256": "a234a76be9fc59891c8c9ca83752863f5334c0b9f4d9a346444d2b3a4db21e0b"
+  },
+  {
+   "text": "よろしくお願いします",
+   "mp3": "audio/model/68414bd403e6c61055.mp3",
+   "seconds": 2.155,
+   "sha256": "09e5918df9c0d579284c9cb5cb2031777287b70027ea094e7173a8fa31ad4739"
+  },
+  {
+   "text": "いただきます",
+   "mp3": "audio/model/37f7ed6ee1334b26ac.mp3",
+   "seconds": 1.38,
+   "sha256": "66311b3f97a16c07b9d6012f8b193add4b4c398967e3f09a582c7150f2cadc27"
+  },
+  {
+   "text": "ごちそうさまでした",
+   "mp3": "audio/model/86e285b0e6e8a158c0.mp3",
+   "seconds": 2.04,
+   "sha256": "aeb67ac77acb58dccb337fec50f2e93041ebce4e6562fac6a890317b68bcd515"
+  },
+  {
+   "text": "いってきます",
+   "mp3": "audio/model/54e46276fc09f71cc3.mp3",
+   "seconds": 1.345,
+   "sha256": "c3a7dc4a215548e1f0b9278196f89255c1da2093a7d9958d4e82030ef36fe4cf"
+  },
+  {
+   "text": "いってらっしゃい",
+   "mp3": "audio/model/892d2d83e8a8444df9.mp3",
+   "seconds": 1.52,
+   "sha256": "36c04a1106797e987be2acf6322ff61246be9b4385973d0b34b180eacd1fc2d8"
+  },
+  {
+   "text": "ただいま",
+   "mp3": "audio/model/7eec51f732542d298d.mp3",
+   "seconds": 1.315,
+   "sha256": "31dc50e0deb4d43c23f329b4346e0eda98152ab884e1566f476a2b3ef1cb031a"
+  },
+  {
+   "text": "おかえりなさい",
+   "mp3": "audio/model/2b31a644e14154e9d2.mp3",
+   "seconds": 1.67,
+   "sha256": "d2b5bb5e5c921c95ed901cf2471ec0644ee465067da3851e8dc54e6e39231eb0"
+  },
+  {
+   "text": "はい",
+   "mp3": "audio/model/8f90d85ec13a0b1b12.mp3",
+   "seconds": 1.035,
+   "sha256": "5b0c93aacd7b4b02745ad001fd5b2a26fbccfbfbd83675366249f7d61eca78fc"
+  },
+  {
+   "text": "いいえ",
+   "mp3": "audio/model/48ef2b674823d03d45.mp3",
+   "seconds": 1.12,
+   "sha256": "25e01f92cd09de579a4565e533cedbcea29a9d8ff3feb4ad736b0230282b0d89"
+  },
+  {
+   "text": "もしもし",
+   "mp3": "audio/model/d8c046f794f1488a7f.mp3",
+   "seconds": 1.395,
+   "sha256": "77a6e84aad233c81835c1bf9b322bbe07dd7a0c0f304272f846b5b49f28cdf42"
+  },
+  {
+   "text": "失礼します",
+   "mp3": "audio/model/b3167abff85ab3986b.mp3",
+   "seconds": 1.54,
+   "sha256": "c5b4d2200355757881ee2691f7e86b8286e3698878f7e69891996e4451f30c3a"
+  },
+  {
+   "text": "お元気ですか",
+   "mp3": "audio/model/6ed3684e9009a40187.mp3",
+   "seconds": 1.57,
+   "sha256": "0c3bbb47c39475d2f78b10393e74c6d812d7546ca59a627d16e26b5eea68202e"
+  },
+  {
+   "text": "私",
+   "mp3": "audio/model/dbc879e139da5b0af3.mp3",
+   "seconds": 1.265,
+   "sha256": "5241cac26cb4b9e7f272078a971ee30a93d834308e106b73a0c630486e6260c0"
+  },
+  {
+   "text": "私たち",
+   "mp3": "audio/model/3e9ae84d1ba447d78f.mp3",
+   "seconds": 1.365,
+   "sha256": "737a1d2c12facd42eb9a74019e8a67526fb3fc27469cb91d6943bb6834616dcb"
+  },
+  {
+   "text": "あなた",
+   "mp3": "audio/model/e640f55e0224b22ed2.mp3",
+   "seconds": 1.2,
+   "sha256": "dd8fb735a6a692f9b7bbed664a6f789b7996fcfada7b6c29c98b87afda2d3776"
+  },
+  {
+   "text": "彼",
+   "mp3": "audio/model/35a943e91674e6810e.mp3",
+   "seconds": 1.1,
+   "sha256": "f63abcde34831f63734491025e20a049e99efe88281461cedc7cc63592a38368"
+  },
+  {
+   "text": "彼女",
+   "mp3": "audio/model/36f41a0760b12426cb.mp3",
+   "seconds": 1.26,
+   "sha256": "1a5f844bff5ad5ad544b79befc79b3017d9ad6b8c311618040d9a58812e74620"
+  },
+  {
+   "text": "人",
+   "mp3": "audio/model/50f5d65d57290f7542.mp3",
+   "seconds": 1.1,
+   "sha256": "a0760feb7ca5fdf9bdb3721e2f82b8b56d2c517bcc4347cd95a34310de63f1f8"
+  },
+  {
+   "text": "男",
+   "mp3": "audio/model/4e79758a990062236c.mp3",
+   "seconds": 1.265,
+   "sha256": "eb687f75cacd535336b1acf65440957b4bc8e80f682ec1928cc16cf1631a8b8e"
+  },
+  {
+   "text": "女",
+   "mp3": "audio/model/0ab4610b9257c29855.mp3",
+   "seconds": 1.095,
+   "sha256": "7e8fd45fa4e97c09ae96d34a0177cd3511d677ccd35dc5c46b5aafbdeca0c999"
+  },
+  {
+   "text": "男の子",
+   "mp3": "audio/model/a9c4f3d98f2412e195.mp3",
+   "seconds": 1.585,
+   "sha256": "8b5672aebfbfe023ad43d441bc35e41f1efa553fb68a39fc718ac29fe1c0e692"
+  },
+  {
+   "text": "女の子",
+   "mp3": "audio/model/e9291c8a0748fb406d.mp3",
+   "seconds": 1.43,
+   "sha256": "45ad28f0a827450bb8c0ada1955c7f6bd44e44573e106197e66a9cf44f05284b"
+  },
+  {
+   "text": "子供",
+   "mp3": "audio/model/6fb0aaad480ac6a8a2.mp3",
+   "seconds": 1.24,
+   "sha256": "3984182391fc4da3c084dd524adef2e6c347a84fc44f0217ef9a90adf6ebc4d9"
+  },
+  {
+   "text": "大人",
+   "mp3": "audio/model/44dd6014a532924b85.mp3",
+   "seconds": 1.195,
+   "sha256": "682530f15bc25615cfd1aa276de472c4cf56128b8d8792986954c476859b3bb0"
+  },
+  {
+   "text": "赤ちゃん",
+   "mp3": "audio/model/473efc8558d0f4a0ea.mp3",
+   "seconds": 1.285,
+   "sha256": "9c61b95084fb4141c8fa993b181a73a47ab03915df52bacdd4e139cc2033c808"
+  },
+  {
+   "text": "家族",
+   "mp3": "audio/model/3c659f5514a2e0d392.mp3",
+   "seconds": 1.265,
+   "sha256": "242d58c2db16f0968d58b09eaf450c6091481071193b58da5b30ea298cee0ff0"
+  },
+  {
+   "text": "両親",
+   "mp3": "audio/model/37b500269e4b039cd8.mp3",
+   "seconds": 1.205,
+   "sha256": "fd2e6a62519b525168a22b45cbf729d8a981c532adb21534403a760d5301b851"
+  },
+  {
+   "text": "父",
+   "mp3": "audio/model/ca4c64d9ae27fa4a3a.mp3",
+   "seconds": 1.14,
+   "sha256": "dbf2ece60d323ea193c83f752eaddeb40e476659e78fc551d6e14b333b584ac1"
+  },
+  {
+   "text": "母",
+   "mp3": "audio/model/1a3205c3a91ea555ab.mp3",
+   "seconds": 1.155,
+   "sha256": "11a4fa1951ffe2b52ad7147b0a696d67a89aa6c00cb2561cacf326e92523b53b"
+  },
+  {
+   "text": "お父さん",
+   "mp3": "audio/model/51089130533f1ee5ff.mp3",
+   "seconds": 1.315,
+   "sha256": "a510cf97246db18989840253d6f8fe1dbf78ecebccc4e839394ccea64369bdf9"
+  },
+  {
+   "text": "お母さん",
+   "mp3": "audio/model/4a951d5a64c956e8d7.mp3",
+   "seconds": 1.36,
+   "sha256": "d9b1fbb2c668e98b7e57fd226375a11a520a5a223a32f096c3c40f0a6c4272ba"
+  },
+  {
+   "text": "兄",
+   "mp3": "audio/model/b7488a2d40a3868b23.mp3",
+   "seconds": 0.99,
+   "sha256": "2f006e4c4ec30ec3dc8201a9b085b11bff6666927d301f017bf6dcc1c4246975"
+  },
+  {
+   "text": "姉",
+   "mp3": "audio/model/6a9849543e49add3e6.mp3",
+   "seconds": 1.05,
+   "sha256": "31a6bc38176af6c5f610544975c38aa88f2aa06346261b9a9dd377f99b4af4b0"
+  },
+  {
+   "text": "お兄さん",
+   "mp3": "audio/model/4a9b426c3ff3c26045.mp3",
+   "seconds": 1.18,
+   "sha256": "13a44acc0c0ea1cc88ca81a438f46f93655d670e6616d069722f4a3dbe125d42"
+  },
+  {
+   "text": "お姉さん",
+   "mp3": "audio/model/45f3c2335c06e445a0.mp3",
+   "seconds": 1.18,
+   "sha256": "abbf3388a791f0bef4838fca07d20efe6782b21dd05f9d63a629ac3786e9a7d6"
+  },
+  {
+   "text": "弟",
+   "mp3": "audio/model/f1d9eb390e4a841ea5.mp3",
+   "seconds": 1.3,
+   "sha256": "c8f313d9e8ff613f28829a32f881019ad7d579a77c2d50d2f97e8fc69077dfc7"
+  },
+  {
+   "text": "妹",
+   "mp3": "audio/model/219c2f148bcece1427.mp3",
+   "seconds": 1.305,
+   "sha256": "28071a4913b1aa60cc9f97ecef49696513f7d861a80c865d63b6c1eb5db419e2"
+  },
+  {
+   "text": "兄弟",
+   "mp3": "audio/model/f6c71210522b228724.mp3",
+   "seconds": 1.245,
+   "sha256": "6700e90d54cfa3dec50ea6c897afad27d981d8e473396e44f1ad96f36cc37504"
+  },
+  {
+   "text": "祖父",
+   "mp3": "audio/model/dbc221f3c152eb57b8.mp3",
+   "seconds": 1.165,
+   "sha256": "3a71f5b234ebb815116797e36f36645b251661ff7b4a61d7b862264e12f841da"
+  },
+  {
+   "text": "祖母",
+   "mp3": "audio/model/1fb2101ff72a3c26de.mp3",
+   "seconds": 1.19,
+   "sha256": "95e0319919b82936e8fcb51ead527e0156772c520811618450e39d8fa05b4575"
+  },
+  {
+   "text": "おじいさん",
+   "mp3": "audio/model/9e14da64354afcca78.mp3",
+   "seconds": 1.33,
+   "sha256": "705fd23ddfb2c860a554b323470090af00446bdc4c869e7b8bbb010ca3ecd85a"
+  },
+  {
+   "text": "おばあさん",
+   "mp3": "audio/model/5e555dde4027abf477.mp3",
+   "seconds": 1.315,
+   "sha256": "ecb73b0067160e5b0858137abad997b66ec0db2746499a03cbf45676297667b5"
+  },
+  {
+   "text": "夫",
+   "mp3": "audio/model/a344c50fdb6e195f94.mp3",
+   "seconds": 1.145,
+   "sha256": "bb4a98e0df33de31742ca1a9098cfdebecdb8789a30edb7cce98c1b9871f567f"
+  },
+  {
+   "text": "妻",
+   "mp3": "audio/model/19333c6c0ac510622c.mp3",
+   "seconds": 1.16,
+   "sha256": "b9d19fc2b75ace06a4d7b678cf542ecb323bafa9e8e9294262fa5cc61533966b"
+  },
+  {
+   "text": "奥さん",
+   "mp3": "audio/model/61ef0dcac6ed054dda.mp3",
+   "seconds": 1.22,
+   "sha256": "2792deeb62d0a142d987ff43fb4885b51897f188f8ae45755ae59d94d6c5a0c2"
+  },
+  {
+   "text": "友達",
+   "mp3": "audio/model/93015cdfdcb0f67afd.mp3",
+   "seconds": 1.33,
+   "sha256": "ee7c120ab13a0cb73f7bfaf3b0851216f04eaa4bec28b0e8e8b804f2b21aaf45"
+  },
+  {
+   "text": "名前",
+   "mp3": "audio/model/7ec26292414bccefa3.mp3",
+   "seconds": 1.2,
+   "sha256": "dd0efe7ef79e70597553f22e558ad3d7dd7819aaa0b58d752410d10475ed9ae1"
+  },
+  {
+   "text": "学校",
+   "mp3": "audio/model/dc6e2aafeb9e125b69.mp3",
+   "seconds": 1.305,
+   "sha256": "b7fd5cdcbf0ef2cc5dc12ccd4b290daa1cb170867955f071483633f184513678"
+  },
+  {
+   "text": "学生",
+   "mp3": "audio/model/13a58ec2074e014ae6.mp3",
+   "seconds": 1.375,
+   "sha256": "0ab8a825c96bfdea21276e5d4ff22915dad8f05d6df5ded848350e1330f0390a"
+  },
+  {
+   "text": "生徒",
+   "mp3": "audio/model/df208fd7b7d07a2ba4.mp3",
+   "seconds": 1.29,
+   "sha256": "6b91fad72d3866c32c5e1ddcd4f07e21e4ccda8b29c62c7a2b92de44af3d8ed2"
+  },
+  {
+   "text": "先生",
+   "mp3": "audio/model/cd98e43da31bb1b90d.mp3",
+   "seconds": 1.4,
+   "sha256": "ee51ef137409f17395478c93220be0b218cd8e4fee7937babec532f35ce69f37"
+  },
+  {
+   "text": "教師",
+   "mp3": "audio/model/df194452d1619e2ba0.mp3",
+   "seconds": 1.22,
+   "sha256": "04ac8c9c4053aebefce409b2e2231a34d2fefc8a6f2e4a34ccdaecb2746e48ba"
+  },
+  {
+   "text": "大学",
+   "mp3": "audio/model/4513bba5432d9eff5d.mp3",
+   "seconds": 1.29,
+   "sha256": "14ef1e6d7b90e4894336a4acc864454da70bfa360f49a9a581a58fa4774ff3d3"
+  },
+  {
+   "text": "大学生",
+   "mp3": "audio/model/c247a0ffd43dccd5d1.mp3",
+   "seconds": 1.59,
+   "sha256": "d9f1ac3f91b771e97e1d77d223b4fad47fcf3c561c5fcff66a76633ee8967fbd"
+  },
+  {
+   "text": "高校",
+   "mp3": "audio/model/1cfe30caee111190cc.mp3",
+   "seconds": 1.38,
+   "sha256": "35914eeb0dbdbd75b1e9c090cb0f270762c2ec1f0874c161aecd176ca54c44e2"
+  },
+  {
+   "text": "高校生",
+   "mp3": "audio/model/17ece02134ecbfd0d0.mp3",
+   "seconds": 1.645,
+   "sha256": "964c52b0babe5f3f0c8a23748f19bdbed3f32695f7fd5ca56543b8626ad508e0"
+  },
+  {
+   "text": "中学校",
+   "mp3": "audio/model/9fc06465dbecbfc2b6.mp3",
+   "seconds": 1.58,
+   "sha256": "3de26b855aa8f975dddd72d35850b98684f714cf5e0efdfa4235f87bf8a2c39b"
+  },
+  {
+   "text": "小学校",
+   "mp3": "audio/model/3d2ebab10be105b1a0.mp3",
+   "seconds": 1.65,
+   "sha256": "213cec7bb3709b34a73b6682dd2a232037ec342c3d78628bfce060b8fe58ddd1"
+  },
+  {
+   "text": "教室",
+   "mp3": "audio/model/df7a65bb1371b44193.mp3",
+   "seconds": 1.3,
+   "sha256": "527969b9dc2ede136fa0c91bf14ffc4b08a289799b381090bc6d73f9f2c009fb"
+  },
+  {
+   "text": "授業",
+   "mp3": "audio/model/79c02cfcfb1151d758.mp3",
+   "seconds": 1.225,
+   "sha256": "11d68c75c76c61b4c6e2ad931f9b9ca5f60956ad05909465fdf8b02f918135d2"
+  },
+  {
+   "text": "宿題",
+   "mp3": "audio/model/68a74a616bfd5d6edd.mp3",
+   "seconds": 1.325,
+   "sha256": "1b2c1ac8570d003648d07410e64bcb16d2d1750500b08b3895e5d848191b036c"
+  },
+  {
+   "text": "勉強",
+   "mp3": "audio/model/1d0c7e303d2eee3ec3.mp3",
+   "seconds": 1.345,
+   "sha256": "336559ee6b035402ae6f308e66af58970659aa1a5a12fff2a73d272c2a133c07"
+  },
+  {
+   "text": "練習",
+   "mp3": "audio/model/43956281ccc681ce4c.mp3",
+   "seconds": 1.235,
+   "sha256": "cabe6c806d1d44b5f7f87b425725a8996de743801ed5a1793f95e8e31729c41b"
+  },
+  {
+   "text": "試験",
+   "mp3": "audio/model/c4282091daa49cdbf0.mp3",
+   "seconds": 1.165,
+   "sha256": "092cd18604cac68591caa994c2194455a283c8388c419026e80844a121c9a815"
+  },
+  {
+   "text": "テスト",
+   "mp3": "audio/model/8a535a3f4dcd2c396d.mp3",
+   "seconds": 1.21,
+   "sha256": "b1e3e8630699f30b968d13f1d8f2ae9c524e51394c242dee0cf3207c3d2e8476"
+  },
+  {
+   "text": "質問",
+   "mp3": "audio/model/71f69a5044ab643182.mp3",
+   "seconds": 1.3,
+   "sha256": "79bb765067afb164a54c4f11075151c12b259a2834b6e4c0c67ca741f3ce3eb4"
+  },
+  {
+   "text": "問題",
+   "mp3": "audio/model/498fc9621097ac4dde.mp3",
+   "seconds": 1.225,
+   "sha256": "33f7bf12f491e1c3664ae5e0b54ab8ce5f0b278ddfb59989e271a5b26fb5e61a"
+  },
+  {
+   "text": "答え",
+   "mp3": "audio/model/3fa509879d6361f217.mp3",
+   "seconds": 1.24,
+   "sha256": "5ca32511a3ef2153610413a7c12d293ff4ab50416737eb0ce91e6c1bea9fe129"
+  },
+  {
+   "text": "教科書",
+   "mp3": "audio/model/fcd2ef7b3320cdec3b.mp3",
+   "seconds": 1.495,
+   "sha256": "2e4e199326fb270e7856d1961de5239bd1db4177ec352c001e85c4673f6fb586"
+  },
+  {
+   "text": "辞書",
+   "mp3": "audio/model/7eb609b364a675a623.mp3",
+   "seconds": 1.205,
+   "sha256": "151e0414cb5fd2c012939792565bea8014bf8071300148ec786f23685eea6150"
+  },
+  {
+   "text": "ノート",
+   "mp3": "audio/model/f476f0590332ecdafd.mp3",
+   "seconds": 1.19,
+   "sha256": "4475d2f1ef7ccdcb36b22bbfcef9f1e803d5e34846b2c36bb16ca428e41af282"
+  },
+  {
+   "text": "ページ",
+   "mp3": "audio/model/2bb9df2369234dd1a0.mp3",
+   "seconds": 1.135,
+   "sha256": "47efd1ac89d8ba8de4f9b881c21dc65d25bd0f99f94d29052567cb34e5fb6ec4"
+  },
+  {
+   "text": "鉛筆",
+   "mp3": "audio/model/4e840ad99d76ae6a00.mp3",
+   "seconds": 1.205,
+   "sha256": "5d877a9fe2495773122b9890d75f71041723585ac2054521a04a789bd2b6ef2f"
+  },
+  {
+   "text": "ペン",
+   "mp3": "audio/model/f97642d4309f103c5f.mp3",
+   "seconds": 0.935,
+   "sha256": "cb3a1b1216190085ed578c52a34239a4c39ba439de332c69531914b3dc458e17"
+  },
+  {
+   "text": "ボールペン",
+   "mp3": "audio/model/ff738feb72835d3620.mp3",
+   "seconds": 1.28,
+   "sha256": "920c9115fe59875de31d7633ea4b94cea3c47f41287f3d00fbecc0dca942a384"
+  },
+  {
+   "text": "消しゴム",
+   "mp3": "audio/model/cb3970bb142686b211.mp3",
+   "seconds": 1.355,
+   "sha256": "6b043754a0fae3fededab5f9209321aa8e7398fb3e4a834deb140803e47e49c5"
+  },
+  {
+   "text": "封筒",
+   "mp3": "audio/model/9ec068ebd526223efb.mp3",
+   "seconds": 1.315,
+   "sha256": "d45515c314a29d947040c38d298f0ec5a3ed25e16a9a4093d01b73402b783b8f"
+  },
+  {
+   "text": "紙",
+   "mp3": "audio/model/8436738202727432d7.mp3",
+   "seconds": 1.065,
+   "sha256": "229b2024b24a202be177e4aab97b1328bcab6502688bf14894b327540401a29f"
+  },
+  {
+   "text": "作文",
+   "mp3": "audio/model/33cca6f5487849aa83.mp3",
+   "seconds": 1.345,
+   "sha256": "66792bd0892a2b6f65c59a14add7edabfabdf0914ef0c9e61aa2d871b42c8c0c"
+  },
+  {
+   "text": "会社",
+   "mp3": "audio/model/a9181ae30ebcd87c28.mp3",
+   "seconds": 1.285,
+   "sha256": "ec786eb42a42ef67c72b2ac7d9fccb5a1a8a9d003fce444b3b0d86fa97f6d4b5"
+  },
+  {
+   "text": "会社員",
+   "mp3": "audio/model/5de2231f9984a5853a.mp3",
+   "seconds": 1.31,
+   "sha256": "e8956485f8e526f608ec95cfa1916b7df7f4a448f510fd095b4be68a9d4d5799"
+  },
+  {
+   "text": "仕事",
+   "mp3": "audio/model/fb7db808eb037549d5.mp3",
+   "seconds": 1.32,
+   "sha256": "45a9fe7ecc217934c115f0f758226e65cb57d1d7cd5a95c1ad8758c1fbc387f2"
+  },
+  {
+   "text": "社員",
+   "mp3": "audio/model/d2d856b4467f3d5aa0.mp3",
+   "seconds": 1.13,
+   "sha256": "736c8b24d93bc5464ce19e8c75361fcdadef2a399c30e9faabc9dcd078251e2f"
+  },
+  {
+   "text": "銀行員",
+   "mp3": "audio/model/348963f321e09304cc.mp3",
+   "seconds": 1.395,
+   "sha256": "c03652d581c8342b60c9d1e31cbaa0472af4f663754feeb5a0ae8273c8f134d5"
+  },
+  {
+   "text": "店員",
+   "mp3": "audio/model/2ed99c463a5b2128eb.mp3",
+   "seconds": 1.115,
+   "sha256": "d0b5ca589672e52d0936e13e0745a7f5e75c2ebe59a02bb98211f66109732e02"
+  },
+  {
+   "text": "医者",
+   "mp3": "audio/model/a9f15b25835f959be8.mp3",
+   "seconds": 1.12,
+   "sha256": "15b3ac46d4a08544f6fb1417e960ffb4be77f7db620034b259d2ae8242126036"
+  },
+  {
+   "text": "警官",
+   "mp3": "audio/model/0ac325abf9fc513191.mp3",
+   "seconds": 1.255,
+   "sha256": "92181a98b3147d7ab6eb34827e34e5512359e8f169f6b7cdcba681d56a17e78c"
+  },
+  {
+   "text": "留学生",
+   "mp3": "audio/model/0aafc21fe06b486d4d.mp3",
+   "seconds": 1.605,
+   "sha256": "4f22ebcbbd3732254af79942eb75bab5daca7130153a9dde7d114f5acd4580d7"
+  },
+  {
+   "text": "クラス",
+   "mp3": "audio/model/428926567c1a54452c.mp3",
+   "seconds": 1.235,
+   "sha256": "3755cb8e8a6fb4694cc562c25367203439d429e79120562c9c66c40d0aa14495"
+  },
+  {
+   "text": "レイ",
+   "mp3": "audio/model/7faf5c4e05b4279d94.mp3",
+   "seconds": 1.0,
+   "sha256": "601cae7052b83cf1bc6a168eaebe53f34dbf94d388c7cede9019a620da3a6197"
+  },
+  {
+   "text": "ゼロ",
+   "mp3": "audio/model/32778b29fea5806531.mp3",
+   "seconds": 1.1,
+   "sha256": "a92763c29e057e0fb49648d956cd555f6d8f6fc556b5ecba2649bb35c46395a9"
+  },
+  {
+   "text": "一",
+   "mp3": "audio/model/51a75f4634dfa8598a.mp3",
+   "seconds": 1.035,
+   "sha256": "ed2fb331ec0d58d7e951c59ba2eb6a7ddf8ee6cd6046ee56afdb29596118e190"
+  },
+  {
+   "text": "二",
+   "mp3": "audio/model/084b42f6e95e4e6545.mp3",
+   "seconds": 0.885,
+   "sha256": "9b2557239c47146684a0f5e67065d3f3980db6aa35d984484cfb13ae6b2d00fd"
+  },
+  {
+   "text": "三",
+   "mp3": "audio/model/a4c3313deb18096046.mp3",
+   "seconds": 1.04,
+   "sha256": "f8bc269e5671280032804933d6a35351bc2325961987d2faecd4974e1071ceaf"
+  },
+  {
+   "text": "四",
+   "mp3": "audio/model/754a9d5828d502f19a.mp3",
+   "seconds": 0.955,
+   "sha256": "3e9ec4755bde7893e516fca8b9ee74f66f475c35a36100161a5e5448758e83ea"
+  },
+  {
+   "text": "五",
+   "mp3": "audio/model/c9b87f516a38ea36a0.mp3",
+   "seconds": 0.94,
+   "sha256": "b93c9ab9a03cb1acf8f7bd0ee2769bea03086a1c2b8788f4dd59e998b760a7fa"
+  },
+  {
+   "text": "六",
+   "mp3": "audio/model/de07b5383874b2a32b.mp3",
+   "seconds": 1.08,
+   "sha256": "fd337234776de2228df6553e3d2106540e3027aebd49d746d166fa3061158608"
+  },
+  {
+   "text": "七",
+   "mp3": "audio/model/1b0542878c67f6cdf3.mp3",
+   "seconds": 1.085,
+   "sha256": "f1e2bb64d4f953d1bfaccddaebac22cd6d11f5f1952066cabd760aba3e641249"
+  },
+  {
+   "text": "八",
+   "mp3": "audio/model/2c467d3673926b209f.mp3",
+   "seconds": 1.1,
+   "sha256": "631a2b07224a67b19605d617d8247843a474c17850e9c93373facb61d44ed82a"
+  },
+  {
+   "text": "九",
+   "mp3": "audio/model/df897da6e02ecd3093.mp3",
+   "seconds": 1.03,
+   "sha256": "3cd76f4ee70f91866c51c58850b98d8e185140647025ad1d957f0dda8f44a386"
+  },
+  {
+   "text": "十",
+   "mp3": "audio/model/fc7edd399a5c4b9372.mp3",
+   "seconds": 1.03,
+   "sha256": "2a2aeac6b00dad1b038581f85753e62a8c86a268ff87472487494590123c4cab"
+  },
+  {
+   "text": "十一",
+   "mp3": "audio/model/41cbc3e287cbeb5581.mp3",
+   "seconds": 1.165,
+   "sha256": "2a09651aa990c2332551b628cb5a83cb4db12d6baa1aef5a8872120577520c3b"
+  },
+  {
+   "text": "十二",
+   "mp3": "audio/model/80b044f1afc988e190.mp3",
+   "seconds": 1.15,
+   "sha256": "f2bd17d6e1119a53ef7786a85b4bef2171c53bf7e7d35e2114f7cb6bda928b6f"
+  },
+  {
+   "text": "二十",
+   "mp3": "audio/model/e5ec573b3977ce9d55.mp3",
+   "seconds": 1.015,
+   "sha256": "38be3bb68e68b63cc27fcadf08be17ffa42d90e9cd517d5295e93c7d48f72f32"
+  },
+  {
+   "text": "三十",
+   "mp3": "audio/model/a70676fba2a260e897.mp3",
+   "seconds": 1.22,
+   "sha256": "03d1f7ad092eaa74d5cd00084d6f002eeb7916787956710eaed261bddd196602"
+  },
+  {
+   "text": "百",
+   "mp3": "audio/model/089d8c4c00705fce48.mp3",
+   "seconds": 1.115,
+   "sha256": "d43b7cea2d62b8ecb6a88f87d6a444f1f997fc2ca25d0a69ad3a9328a312c0ef"
+  },
+  {
+   "text": "三百",
+   "mp3": "audio/model/e6a5e7b74720e53d46.mp3",
+   "seconds": 1.29,
+   "sha256": "9273aad9801f50663968184da3383d6661933d23d2d923bd41e0f3f9a2e4206e"
+  },
+  {
+   "text": "六百",
+   "mp3": "audio/model/21b6e693707378dfca.mp3",
+   "seconds": 1.2,
+   "sha256": "a5fb363c2b8093013715997c1f06ffa3bda2c0f4da1248822a0ae271eee56c56"
+  },
+  {
+   "text": "ハッピャク",
+   "mp3": "audio/model/a3ab1eca6cb90244b6.mp3",
+   "seconds": 1.25,
+   "sha256": "9d3e8c0dc26dff1b04214979639b5f98811176f7f7a7f71522178ba7e183c0e7"
+  },
+  {
+   "text": "千",
+   "mp3": "audio/model/23d862decf4f14ab0b.mp3",
+   "seconds": 1.04,
+   "sha256": "e74a166195f81d65e42ea3827b6201f740f181c6b312b7b97dcb99624560ae2a"
+  },
+  {
+   "text": "三千",
+   "mp3": "audio/model/5d171a1f5c04c452dc.mp3",
+   "seconds": 1.16,
+   "sha256": "0fc238b02fa60793e1ab71b7d2900553ffc9e49755e64b4a16b05f06a1a68818"
+  },
+  {
+   "text": "八千",
+   "mp3": "audio/model/5090f810ed5804ac86.mp3",
+   "seconds": 1.05,
+   "sha256": "3f29e167b8b5dd76fa43106d1416560e2ae9384a4b31b45c1ced085f303edc75"
+  },
+  {
+   "text": "一万",
+   "mp3": "audio/model/7396ef3616ec16ed18.mp3",
+   "seconds": 1.065,
+   "sha256": "2b2c84a443fbc9cc351d1cdf29cafd6717dd681e8ec88aaf955f5c501eb948a1"
+  },
+  {
+   "text": "半分",
+   "mp3": "audio/model/ec519160bd534136a1.mp3",
+   "seconds": 1.2,
+   "sha256": "7f6a7557ad72371c4bca4ba8922900d5f574f49b5a1b3ede52b5d2e61efb79af"
+  },
+  {
+   "text": "全部",
+   "mp3": "audio/model/5c55a67935af8f4508.mp3",
+   "seconds": 1.145,
+   "sha256": "1c707adc0577c62a24f84b8f9d5af616a082b4ca7c02e5a55da47b9c79e69bbf"
+  },
+  {
+   "text": "数",
+   "mp3": "audio/model/a8df40502f55bec88b.mp3",
+   "seconds": 1.08,
+   "sha256": "cc6d27e177528d810a7f15a54e034cc4691bb18927cec623de8f4a72ba6d6f32"
+  },
+  {
+   "text": "番号",
+   "mp3": "audio/model/18e554f0d70996ee87.mp3",
+   "seconds": 1.275,
+   "sha256": "dae7f565595b07ea584553e72bcc1dcff8533d008b46e052555cb71abc8e7909"
+  },
+  {
+   "text": "一つ",
+   "mp3": "audio/model/0d6a3f1b9aaf4ade18.mp3",
+   "seconds": 1.205,
+   "sha256": "58462738fb09e47039f0a307104b824c12f8dd878e0f4998aa0e06317ebf611d"
+  },
+  {
+   "text": "二つ",
+   "mp3": "audio/model/16f20597cd0a425c37.mp3",
+   "seconds": 1.205,
+   "sha256": "cff1299192695a31a878ab77b4c8c9bbd260adf38d68c9a9c24968744ec2c82b"
+  },
+  {
+   "text": "三つ",
+   "mp3": "audio/model/0b993ba83fd2043808.mp3",
+   "seconds": 1.155,
+   "sha256": "dba03044dc7b0885ef64947100b7be6343409578cf11a84b56f6c9b64ee88a74"
+  },
+  {
+   "text": "四つ",
+   "mp3": "audio/model/8a300d55dac92bab8f.mp3",
+   "seconds": 1.175,
+   "sha256": "7e78c7ca5b32e90e09948380ba6410a8f7fbdff021e21fc0d365cdd4c4130785"
+  },
+  {
+   "text": "五つ",
+   "mp3": "audio/model/36e300667a893f2c7e.mp3",
+   "seconds": 1.22,
+   "sha256": "72735b7e3286dcb94eaacd753a8220e153fd2f064992ea983c0d1cc02e48e37b"
+  },
+  {
+   "text": "六つ",
+   "mp3": "audio/model/30da95bbc1edc54596.mp3",
+   "seconds": 1.155,
+   "sha256": "6ff285432fe586fc2b6ae98ed8d777fc16752ab5417ecec056df45b202ab575b"
+  },
+  {
+   "text": "七つ",
+   "mp3": "audio/model/072bd6cb0ec4561d67.mp3",
+   "seconds": 1.2,
+   "sha256": "98315f686717e9a3ee1a4ba5f76578e6e23065345db1b15e7c5a9c718cc07f6b"
+  },
+  {
+   "text": "八つ",
+   "mp3": "audio/model/78165e75d86515e0a6.mp3",
+   "seconds": 1.175,
+   "sha256": "bcd976154a570054b9475654fa61be4691128b448bf1e69614b3ff25cd3242a5"
+  },
+  {
+   "text": "九つ",
+   "mp3": "audio/model/a832c8744c9fe29435.mp3",
+   "seconds": 1.42,
+   "sha256": "cb1aec1b522674486e0d7d0d15a1e93bfdfd5168e1871287ba19d9ae400186b7"
+  },
+  {
+   "text": "トオ",
+   "mp3": "audio/model/7f68c8739aaeb0c2f9.mp3",
+   "seconds": 1.06,
+   "sha256": "3e68ffeeedf8108378ffa693810acfcfee8c7a0bcac2e01192d4f85a0eefebd8"
+  },
+  {
+   "text": "一人",
+   "mp3": "audio/model/45b3f27e3a97e2c1fe.mp3",
+   "seconds": 1.14,
+   "sha256": "8cab427b81838dcff63e5bca1c6f43077b58a7f16872c44297b96bcfa615be3b"
+  },
+  {
+   "text": "二人",
+   "mp3": "audio/model/8981f8b72b351ea341.mp3",
+   "seconds": 1.14,
+   "sha256": "fb179e5a675b9b5935b24e66e04120da1455df9dbe835844ea699a77af136305"
+  },
+  {
+   "text": "三人",
+   "mp3": "audio/model/85a55ed48d6f4932f8.mp3",
+   "seconds": 1.115,
+   "sha256": "e1e7596228cf323de4fadc07bc9ea5264633da2fa1eb36a31f73ff4706271ce0"
+  },
+  {
+   "text": "一枚",
+   "mp3": "audio/model/19f72f4add7ef65b26.mp3",
+   "seconds": 1.13,
+   "sha256": "990021747705a7f4e58450d79b277f01078d0cbcab1e237123c0521606fa7701"
+  },
+  {
+   "text": "一本",
+   "mp3": "audio/model/dd71905c050ca86e30.mp3",
+   "seconds": 1.155,
+   "sha256": "2d3ce856aadbdab5067a6ee3081c9eef9f3dfe873b16d471742a840c93c335bd"
+  },
+  {
+   "text": "二本",
+   "mp3": "audio/model/1b18ef955f282b333d.mp3",
+   "seconds": 0.96,
+   "sha256": "5f6021e3581823b87a02c5074be02acbb874fae29f2365fdcc95696c064747ed"
+  },
+  {
+   "text": "三本",
+   "mp3": "audio/model/7ea0d9280a320c4776.mp3",
+   "seconds": 1.14,
+   "sha256": "fe51c3d585c009894b6dd085b02fe2228f5208628e5ac5fd7f00eae081f35f35"
+  },
+  {
+   "text": "一個",
+   "mp3": "audio/model/9df49f8e8421893d7a.mp3",
+   "seconds": 1.175,
+   "sha256": "399a50daf54a92f899b945628acf471235dcbce65f23d13c0a15f979462b838d"
+  },
+  {
+   "text": "一台",
+   "mp3": "audio/model/8d85c025597af5cc4c.mp3",
+   "seconds": 1.115,
+   "sha256": "c888efee97e78fe76fa6e35649fd56896f89384e4bcba82f36f13a391a9e55d2"
+  },
+  {
+   "text": "一冊",
+   "mp3": "audio/model/ac3c696439b94bb02d.mp3",
+   "seconds": 1.105,
+   "sha256": "2efd8b4f681188d41d6fbd14716e6433b6a39e25514eef6f8c63aabcb7cab175"
+  },
+  {
+   "text": "一杯",
+   "mp3": "audio/model/aff352b1a6e1d3ab04.mp3",
+   "seconds": 1.22,
+   "sha256": "ad9c743003e7895f737316c1769b8425cdc0145636339275be96e7161004854a"
+  },
+  {
+   "text": "一匹",
+   "mp3": "audio/model/1eee07e8b516177b3d.mp3",
+   "seconds": 1.095,
+   "sha256": "6d464573e55f5d40b19c628aac31c14871dbe41a6823a43fd38d13e282202459"
+  },
+  {
+   "text": "一回",
+   "mp3": "audio/model/7a5f993474fd3fb2f9.mp3",
+   "seconds": 1.22,
+   "sha256": "d400abe11a8ad7a6a9bad9a18aad15a92a0e2f70e851a0356a2392c5c15952c7"
+  },
+  {
+   "text": "一階",
+   "mp3": "audio/model/9c9a3b54369c46582e.mp3",
+   "seconds": 1.09,
+   "sha256": "6c18887159aee541968aafc2d968d5762f34723393793d1fc045766934053f27"
+  },
+  {
+   "text": "一歳",
+   "mp3": "audio/model/1220e72f8f45ebf0c4.mp3",
+   "seconds": 1.05,
+   "sha256": "cb3e33368fa4c04388585e727d5dff19a9026558852ec66cb08b183af6b186ed"
+  },
+  {
+   "text": "二十歳",
+   "mp3": "audio/model/00020d845fb578019a.mp3",
+   "seconds": 1.25,
+   "sha256": "c1df689218f1da0e2753e016a94937cc9a7bf5b53037d983a7e04ffbf943db83"
+  },
+  {
+   "text": "何人",
+   "mp3": "audio/model/4c9d94a64103061f0a.mp3",
+   "seconds": 1.015,
+   "sha256": "13ac4587f7091e3f09fff61a0b19737e5806dd278c0a7c678cdd7f983830f924"
+  },
+  {
+   "text": "何枚",
+   "mp3": "audio/model/476ac39b7c658794be.mp3",
+   "seconds": 1.08,
+   "sha256": "5f6191d29b09cce6ce1592641a214acc2e9b57a96f0cc881f807af158dc61898"
+  },
+  {
+   "text": "何歳",
+   "mp3": "audio/model/da36720afdbd0b1d70.mp3",
+   "seconds": 1.105,
+   "sha256": "c9dcb19a28e5fd98b63781dfac1ca6a8bf363c8665104eaf7428d28581db3031"
+  },
+  {
+   "text": "今",
+   "mp3": "audio/model/7bafa8a1f2dc627d38.mp3",
+   "seconds": 1.06,
+   "sha256": "699e8df55f200c98c1cc531710ebcc14ff3e2285d61b8ebbf3016f3c83e1e2e9"
+  },
+  {
+   "text": "今日",
+   "mp3": "audio/model/5c9cf5e0dd47dc80ac.mp3",
+   "seconds": 1.09,
+   "sha256": "6bc3cbe9e566f832c45563c321a33d13f95f152ef1545534947d28ff132194bc"
+  },
+  {
+   "text": "昨日",
+   "mp3": "audio/model/655d11bd2af019c238.mp3",
+   "seconds": 1.195,
+   "sha256": "138d4986dce76b2b3a2758679bab6279de8c21488da85b94081ff57a25e1a7cd"
+  },
+  {
+   "text": "明日",
+   "mp3": "audio/model/6450d5f86685fd0162.mp3",
+   "seconds": 1.155,
+   "sha256": "e250356631e86f9d931718112fd04c5f5e5e2eca69d7d6de773809c60a8cd7a6"
+  },
+  {
+   "text": "一昨日",
+   "mp3": "audio/model/51488fb954bbef3e10.mp3",
+   "seconds": 1.265,
+   "sha256": "0f545c01ec9666c33ced67ed32bb0518033d3e3ad2a899d432b6387b90fc2b5e"
+  },
+  {
+   "text": "アサッテ",
+   "mp3": "audio/model/c295e20172f5d9133e.mp3",
+   "seconds": 1.305,
+   "sha256": "7527249d1d711cc63e8d2e85f6f2a4af7c3f606a78a03ba7b937ed259b71d238"
+  },
+  {
+   "text": "今朝",
+   "mp3": "audio/model/e4a62aaa753d2b0c51.mp3",
+   "seconds": 1.205,
+   "sha256": "a39e5208802d8587a82df8c90632e66b2031673f329d1ccbdef8e865833e8767"
+  },
+  {
+   "text": "今晩",
+   "mp3": "audio/model/65321ff464c1f15a6d.mp3",
+   "seconds": 1.2,
+   "sha256": "30bce75e40eb811a24d52148e70a3b06c5f98a22c53a5a77d5d99e8d38045eb6"
+  },
+  {
+   "text": "毎朝",
+   "mp3": "audio/model/f5bc1f1cdf7036f45b.mp3",
+   "seconds": 1.33,
+   "sha256": "fd2364deab434802265b3635c5d8b957c19183b5c6216db189ffb0df6fe2ccab"
+  },
+  {
+   "text": "毎晩",
+   "mp3": "audio/model/ebb43347552af633f2.mp3",
+   "seconds": 1.16,
+   "sha256": "f1b84d984f46cbba17f683d7d104ef8c3e3d06eaa154a4855a58b27f68ed7aee"
+  },
+  {
+   "text": "毎日",
+   "mp3": "audio/model/46f5dc37debefec86d.mp3",
+   "seconds": 1.29,
+   "sha256": "78c85e2a70ccbdacc5c43aebf8d8673e32348212c6ddf071e0b5f1c2615d00bf"
+  },
+  {
+   "text": "昼",
+   "mp3": "audio/model/0201c422a7fc856c99.mp3",
+   "seconds": 1.04,
+   "sha256": "8888d39186efdb695b8ae162125f937ce7bc6a817c305bb214e39a3ae5ae161d"
+  },
+  {
+   "text": "夜",
+   "mp3": "audio/model/a519542a5fb4163581.mp3",
+   "seconds": 1.025,
+   "sha256": "d01a98fd20fedf10704d282fe0af4ccc93f1ab29f37c7e756e498d7f639c47c9"
+  },
+  {
+   "text": "夕方",
+   "mp3": "audio/model/9ebe715902bc912e20.mp3",
+   "seconds": 1.34,
+   "sha256": "0f0382082f4982ba14de8dcb3581b6f154baba779855e5cc70690da3b656c054"
+  },
+  {
+   "text": "晩",
+   "mp3": "audio/model/2151f794596cfe9183.mp3",
+   "seconds": 0.92,
+   "sha256": "16f1b3d94082994f808afbebf4458b0941852576b7eb9b2d565e836e61a604e9"
+  },
+  {
+   "text": "朝ご飯",
+   "mp3": "audio/model/c1f6196f950d8f10db.mp3",
+   "seconds": 1.315,
+   "sha256": "cd1ebe6cb46a99828eeb03414aec30ec161c86666beb0dca9c6cae0178260643"
+  },
+  {
+   "text": "昼ご飯",
+   "mp3": "audio/model/21421997a2db8a3a0e.mp3",
+   "seconds": 1.35,
+   "sha256": "619fe2d4da538a1a374a030a248783386a462954940842fe3f0e22f2d454f6b6"
+  },
+  {
+   "text": "晩ご飯",
+   "mp3": "audio/model/49020d6abb06b3e405.mp3",
+   "seconds": 1.23,
+   "sha256": "a20175f845064beb4b10892c1e131e9a01f55e3fd3e955058081a394e8e70083"
+  },
+  {
+   "text": "午前",
+   "mp3": "audio/model/1ce5d91ba605cc9bd2.mp3",
+   "seconds": 1.085,
+   "sha256": "e0eb0e0ad1b84d371f03fcbc4a448198120f6d65f3e8cd0e3d9b5ec2bedc735a"
+  },
+  {
+   "text": "午後",
+   "mp3": "audio/model/43622b073681257456.mp3",
+   "seconds": 1.08,
+   "sha256": "0dff1932351589f0c1032af497c8a501e69f3f0a48a30e847cd7d019a59f6fd2"
+  },
+  {
+   "text": "正午",
+   "mp3": "audio/model/b4c64306d422add80e.mp3",
+   "seconds": 1.3,
+   "sha256": "f49f1059cc00d60a8445b30284f59c74643984acfcbe680f61c284c455b871d4"
+  },
+  {
+   "text": "時間",
+   "mp3": "audio/model/bf6267da6077b6bedd.mp3",
+   "seconds": 1.135,
+   "sha256": "3b889a82ff8a4d112e3aea807b202857f930b106e1b67343de6785b74a0aa2e4"
+  },
+  {
+   "text": "一時",
+   "mp3": "audio/model/21f390bbcdd78ff3ac.mp3",
+   "seconds": 1.19,
+   "sha256": "7498c7b8c1cde527060921a8e8e7932172c09414831e5bb13576433c88221a00"
+  },
+  {
+   "text": "四時",
+   "mp3": "audio/model/6f3795dbeb5826cbcf.mp3",
+   "seconds": 0.925,
+   "sha256": "4495c834271361aecb11a759a462ce081bc5ebd9f4e4fcc08d9eb6f1c7bb3970"
+  },
+  {
+   "text": "七時",
+   "mp3": "audio/model/8ba4ae296738c21e04.mp3",
+   "seconds": 1.29,
+   "sha256": "5aac1c92bf1e6f0436ef036a6922c751ef0e668e4904b3c6d0639e0088c699f4"
+  },
+  {
+   "text": "九時",
+   "mp3": "audio/model/d27413819277d02f24.mp3",
+   "seconds": 1.07,
+   "sha256": "c6a85d73e6df69060a851befa0ff8e1a1925e166465187c5bc19e6e355591b02"
+  },
+  {
+   "text": "一分",
+   "mp3": "audio/model/e7194cf43965c2ecd8.mp3",
+   "seconds": 1.155,
+   "sha256": "1175bbaf0aefd151f3a5fdf07735900ae40d943310f8adc2637aa3354f78d2ee"
+  },
+  {
+   "text": "ジュップン",
+   "mp3": "audio/model/9e5c0033b96e2633f1.mp3",
+   "seconds": 1.105,
+   "sha256": "7f18d7674ddbc2b3d1ce67be0edf7dabbcdaf2310d862b733425fe0b9be625ab"
+  },
+  {
+   "text": "半",
+   "mp3": "audio/model/f30071fa503a5928e6.mp3",
+   "seconds": 0.97,
+   "sha256": "dc788c03dd2844282fefee2112d2c1a1b0f5cf0303de850f0261a4f27c714f30"
+  },
+  {
+   "text": "一時間",
+   "mp3": "audio/model/f64a32e3828cc1f42f.mp3",
+   "seconds": 1.245,
+   "sha256": "547059097af6b7625273a3e94a0fe36b5328a8f2293c232519d02b0d8753dd6a"
+  },
+  {
+   "text": "何時",
+   "mp3": "audio/model/af4ffebc6c4839d18d.mp3",
+   "seconds": 1.0,
+   "sha256": "214ca7124b5334f37334f4318eacfdcea757cf034fd1b61906f232cb3bed1da5"
+  },
+  {
+   "text": "何分",
+   "mp3": "audio/model/4bc07844c19dfc1469.mp3",
+   "seconds": 1.055,
+   "sha256": "f9f56da30f7892be9cd3cc69f6f3e07288e4662d5259c7d2c1c184e9e0e897db"
+  },
+  {
+   "text": "先週",
+   "mp3": "audio/model/9253b4c859d1e268f2.mp3",
+   "seconds": 1.34,
+   "sha256": "076f98658c12d49966c90445983c7bd5f23524aaa12203f9cb526705a3839e6d"
+  },
+  {
+   "text": "今週",
+   "mp3": "audio/model/a670e0f392717412e5.mp3",
+   "seconds": 1.265,
+   "sha256": "4fcb87f83a67139dcdb178cf4a704046cba06a8d3f0d9100ba84551687ca15ef"
+  },
+  {
+   "text": "来週",
+   "mp3": "audio/model/1ea631f89910e91738.mp3",
+   "seconds": 1.27,
+   "sha256": "7ebfed22b238fabda13969804ded90e9afb707658d48f0afaf5dd7259ebc4d48"
+  },
+  {
+   "text": "毎週",
+   "mp3": "audio/model/227060417ae64ae0fd.mp3",
+   "seconds": 1.27,
+   "sha256": "010c78dfea54e72766b3e79a8e0c2141794e26cb6507af2f60a4fd6d64b65d6b"
+  },
+  {
+   "text": "週末",
+   "mp3": "audio/model/ad5be9c1595bde03bf.mp3",
+   "seconds": 1.395,
+   "sha256": "e04bf8bf434aec403dd5de676288350eb18f735ce6c6ea08d6be59ad83d89c2e"
+  },
+  {
+   "text": "休み",
+   "mp3": "audio/model/27cad35e135b124ae9.mp3",
+   "seconds": 1.24,
+   "sha256": "4521866a4e07460006afc58137a110c137945a09618efb428a1a85a870992a4c"
+  },
+  {
+   "text": "月曜日",
+   "mp3": "audio/model/175bb7f22f8f615201.mp3",
+   "seconds": 1.4,
+   "sha256": "7eb1a38976ed382b31437e010b8b337f6e4f533ce31383e6889565c27617007b"
+  },
+  {
+   "text": "火曜日",
+   "mp3": "audio/model/119679184c636326f4.mp3",
+   "seconds": 1.275,
+   "sha256": "5132f3f9c4c5ca382125e5ba774b9fdb16f233c6757e7464738d6aa3577e0f70"
+  },
+  {
+   "text": "水曜日",
+   "mp3": "audio/model/a4b6bf54a570598740.mp3",
+   "seconds": 1.415,
+   "sha256": "2cbc31da1b260ad3c6138765cfe610db7377501ec2cc040118195b435b4a0929"
+  },
+  {
+   "text": "木曜日",
+   "mp3": "audio/model/29b042cbfb205fbef3.mp3",
+   "seconds": 1.415,
+   "sha256": "233afe27eb2c718d5ab67691fe15855986976ba9f563104a9e22cbfcb267d750"
+  },
+  {
+   "text": "金曜日",
+   "mp3": "audio/model/ebc2e16722b6034988.mp3",
+   "seconds": 1.375,
+   "sha256": "4112a0887f8e1abaf615f2f2920409b07f75bda36a9ea704727d4c3e4a678b0b"
+  },
+  {
+   "text": "土曜日",
+   "mp3": "audio/model/11309afcb9633f027a.mp3",
+   "seconds": 1.23,
+   "sha256": "cdb8b673964e23e007b76f962b89edafc6fbbb00699f20f99343a269f92bd449"
+  },
+  {
+   "text": "日曜日",
+   "mp3": "audio/model/314d1cf4a95956867a.mp3",
+   "seconds": 1.405,
+   "sha256": "c4abc55648eedf934d8541e67ee307e4f87f70365a443521ddc494702c2df84e"
+  },
+  {
+   "text": "何曜日",
+   "mp3": "audio/model/76831f788c3585af54.mp3",
+   "seconds": 1.21,
+   "sha256": "1105d3d9d2026e7cdcd10ef3b92bf39a766c5f6e1f7d7a4736b6dfaf8c07b53d"
+  },
+  {
+   "text": "今月",
+   "mp3": "audio/model/8f33e4826d459e8cb4.mp3",
+   "seconds": 1.33,
+   "sha256": "226c755763b3f24b55ecc6630f332a4067a0c86c02bf312a59a14ba2e1003adc"
+  },
+  {
+   "text": "先月",
+   "mp3": "audio/model/617488b18996401580.mp3",
+   "seconds": 1.41,
+   "sha256": "95660c2b1bdfee6abb96898d6330752f410527f04d7934a4a7530c6dfb699a57"
+  },
+  {
+   "text": "来月",
+   "mp3": "audio/model/3416eba9b06aab336f.mp3",
+   "seconds": 1.3,
+   "sha256": "8f9719f335bfa1c810df6b769e09d5b8fa72e8fa45e4476dae807cfe53d2b0ea"
+  },
+  {
+   "text": "毎月",
+   "mp3": "audio/model/8029c415ebe1fb121c.mp3",
+   "seconds": 1.275,
+   "sha256": "41f03197342dfa19b7f5b6c5eee9f55359db536ee2fb74267f2c1058b79dc23c"
+  },
+  {
+   "text": "今年",
+   "mp3": "audio/model/3a7ddf6c862aa15c95.mp3",
+   "seconds": 1.295,
+   "sha256": "c66abcdb612cc87e0b04a7814c99d9ff3dea494c4149e291164bdafa52381975"
+  },
+  {
+   "text": "去年",
+   "mp3": "audio/model/c5c593d385bf56967d.mp3",
+   "seconds": 1.09,
+   "sha256": "ee0460f81543c0ee5a0d4e484997ec46d3eef2e8c053f22b4642feae48e639ca"
+  },
+  {
+   "text": "来年",
+   "mp3": "audio/model/0bdba7888b3d097346.mp3",
+   "seconds": 1.16,
+   "sha256": "caf53def8f741cd4c8c3f2f7b6eef92e6e8dc8c335098da6f73685862e0cb720"
+  },
+  {
+   "text": "毎年",
+   "mp3": "audio/model/f833a171fbe0f6f7b2.mp3",
+   "seconds": 1.365,
+   "sha256": "b5f2f48ef18e319d5c883d82a1875b795d96b0a83a285b35b2be6d16ad29f2ef"
+  },
+  {
+   "text": "誕生日",
+   "mp3": "audio/model/bfe2f4a9525f5ae8fb.mp3",
+   "seconds": 1.24,
+   "sha256": "07c7c26b8042baea99c6ab1386c9c372edec6c334a9b964d1737de3bbff0f823"
+  },
+  {
+   "text": "一月",
+   "mp3": "audio/model/364a4dfc2d47024557.mp3",
+   "seconds": 1.325,
+   "sha256": "f3161a588502d6ae1f5569f6845ebf22d5f40f3898fdda8aedd767b494e9483c"
+  },
+  {
+   "text": "四月",
+   "mp3": "audio/model/8f3c638ad7277f7dea.mp3",
+   "seconds": 1.295,
+   "sha256": "b460bfbd51f4c6123fc9a7e889c5c83d310946428a7a92c53bcfb83e21b1d922"
+  },
+  {
+   "text": "七月",
+   "mp3": "audio/model/f8cd68e290a5d7422e.mp3",
+   "seconds": 1.425,
+   "sha256": "965770956ba019cb5711a716ea402aeda062ec0978a9cd57603456a6784011ee"
+  },
+  {
+   "text": "九月",
+   "mp3": "audio/model/b45d34fc7542481e36.mp3",
+   "seconds": 1.205,
+   "sha256": "80251ca47a83f78d5034d2d18cfe7e9177a25f3c1617c9e704ee494b01ae008c"
+  },
+  {
+   "text": "十二月",
+   "mp3": "audio/model/0cab18cabae0fca0ba.mp3",
+   "seconds": 1.45,
+   "sha256": "05a33ba9c77958e9463868396c21e0249acd0fc6e2a31c1a9f42891e79c14b12"
+  },
+  {
+   "text": "ツイタチ",
+   "mp3": "audio/model/493f831fa10191b5f6.mp3",
+   "seconds": 1.36,
+   "sha256": "1d169b52b51ad98639d4426a2fb1720f4edc4102bc3be899a5acc611ee464caf"
+  },
+  {
+   "text": "二日",
+   "mp3": "audio/model/b25b5154d43eb8cae6.mp3",
+   "seconds": 1.315,
+   "sha256": "7c8de78afda5cb6da763fab85a8d5ea083fad37b5101d66717572253495f6670"
+  },
+  {
+   "text": "三日",
+   "mp3": "audio/model/e3ae38914464549c45.mp3",
+   "seconds": 1.205,
+   "sha256": "f29578590b0bc8c0c8cafc8876bb06061d17a99267efb379ff39d75f5a88511c"
+  },
+  {
+   "text": "四日",
+   "mp3": "audio/model/5bfc00165d9b70c740.mp3",
+   "seconds": 1.225,
+   "sha256": "68740553427254172dd30d063ed0bddae60573b047344230f2b0230dcced4b31"
+  },
+  {
+   "text": "五日",
+   "mp3": "audio/model/fb42e7c7326e19e06a.mp3",
+   "seconds": 1.21,
+   "sha256": "0fcd0bc8c87e007c8e100026edb806d8c8e04e604f5e7c51a49ee865ae8c9a2e"
+  },
+  {
+   "text": "六日",
+   "mp3": "audio/model/e305e976b15ef4617f.mp3",
+   "seconds": 1.25,
+   "sha256": "92967c360359d161e1d134e8bda9e4cdc2ba70fb9dafca89b2d904f8ec3353cf"
+  },
+  {
+   "text": "七日",
+   "mp3": "audio/model/51bed7178b64a9a69e.mp3",
+   "seconds": 1.28,
+   "sha256": "7437d8e81e00f558dddd3263670b58aee7f1356e5e5d840c4ccfee973c5387a2"
+  },
+  {
+   "text": "八日",
+   "mp3": "audio/model/8d380c99461ae478e2.mp3",
+   "seconds": 1.265,
+   "sha256": "a085576d861a8d4468e6a0f51ea2d71c4e48cd99bcbae490886eec546aa54b6c"
+  },
+  {
+   "text": "九日",
+   "mp3": "audio/model/eebe13fa895e2d0524.mp3",
+   "seconds": 1.505,
+   "sha256": "837c4f8256b99b99d59fa2cf3432d066e8c7818e047b0dce7728a4f473a33e05"
+  },
+  {
+   "text": "十日",
+   "mp3": "audio/model/6878b2d7befea83ff4.mp3",
+   "seconds": 1.245,
+   "sha256": "e0ea7d28704c1c2ec9967091bb1097c177031894b70a53bc285494b5ce8b8ef1"
+  },
+  {
+   "text": "十四日",
+   "mp3": "audio/model/da5f288b40784c8ed2.mp3",
+   "seconds": 1.46,
+   "sha256": "b0726ef5dc4367ed931eac29d094d5bba763712a84c077c9efce09dcc98846fa"
+  },
+  {
+   "text": "二十日",
+   "mp3": "audio/model/61afadddea3f5a83f8.mp3",
+   "seconds": 1.28,
+   "sha256": "7ffef7c27494e5dc1dd9b0091c531a02abb77a6aeabb716778efebd6e5e78ac0"
+  },
+  {
+   "text": "二十四日",
+   "mp3": "audio/model/c93c402500565eb37a.mp3",
+   "seconds": 1.485,
+   "sha256": "76db517b9dfa8fd7947b152fd4f551c0a837308c8f7aaca13e9d1448bc6d3e81"
+  },
+  {
+   "text": "一日",
+   "mp3": "audio/model/2617b02faa0cb9152f.mp3",
+   "seconds": 1.32,
+   "sha256": "cafe2e461d0d5225b9dd6dab372dea483da6f05ebcf9056bc11789344e783c0d"
+  },
+  {
+   "text": "何月",
+   "mp3": "audio/model/069069f245a086a80d.mp3",
+   "seconds": 1.305,
+   "sha256": "7beca7d7797a3f0c75691d541945b44a516efe288316cfdda73617f0dd6b823a"
+  },
+  {
+   "text": "何日",
+   "mp3": "audio/model/ef9237f10e72b9c91f.mp3",
+   "seconds": 1.15,
+   "sha256": "d1a06c4fa96b95938fac2131ff203978d32f574bb9a91a70e47c52741f3fac5d"
+  },
+  {
+   "text": "部屋",
+   "mp3": "audio/model/02c744ed8d58cb9b3c.mp3",
+   "seconds": 1.105,
+   "sha256": "dc321ba778559de9a5cbf0d43de4ae0e96814e4918428539611544f9b3e8c10b"
+  },
+  {
+   "text": "玄関",
+   "mp3": "audio/model/4599e5ce5393be37a4.mp3",
+   "seconds": 1.23,
+   "sha256": "bb72b406528951d80d1b6d2e463895193c04e09bca14a9eab1cfcd5246f23ace"
+  },
+  {
+   "text": "台所",
+   "mp3": "audio/model/1bcb370394b766b33a.mp3",
+   "seconds": 1.465,
+   "sha256": "82f9a43b26f7d2e6e358f402f8acec67e83e05e65fabc90d5ffd737481828e77"
+  },
+  {
+   "text": "お風呂",
+   "mp3": "audio/model/92126cd3f801d3e95d.mp3",
+   "seconds": 1.06,
+   "sha256": "c255f1dd645392d9a1fd2b046faa648566442d355ad7f2e17873dd6059222808"
+  },
+  {
+   "text": "トイレ",
+   "mp3": "audio/model/8544ed1121e9d512cf.mp3",
+   "seconds": 1.165,
+   "sha256": "cf64117036395c9a383a3b0ea6e570a0b097b8d03c3912e605c0f395d804206c"
+  },
+  {
+   "text": "お手洗い",
+   "mp3": "audio/model/482421b84d66298507.mp3",
+   "seconds": 1.185,
+   "sha256": "3db47e0d651d37e41b43070985ce88a4106bf39624a31dda5d9b6213cd4398a1"
+  },
+  {
+   "text": "庭",
+   "mp3": "audio/model/81b3ed91bd5c0b74a7.mp3",
+   "seconds": 1.07,
+   "sha256": "24e465c3f990e94aef9b4f9693118ae2b0b5add4348f4bf70a123954555fac22"
+  },
+  {
+   "text": "窓",
+   "mp3": "audio/model/f035c560d7054ef31a.mp3",
+   "seconds": 1.08,
+   "sha256": "986872fa84790cbbafe4721530fa89d6f5e3df655290bd33ea0bd7c3b9477170"
+  },
+  {
+   "text": "戸",
+   "mp3": "audio/model/bb84e87aaf6c6a6d14.mp3",
+   "seconds": 0.945,
+   "sha256": "092a2ff7993f85513b799d24582b714ee978bf1e32450f286092fb8fa6036854"
+  },
+  {
+   "text": "ドア",
+   "mp3": "audio/model/baab705135362cbbe8.mp3",
+   "seconds": 1.045,
+   "sha256": "33e90f2613468eece907deb17790097800911d245bed2e1c346647c0d6462449"
+  },
+  {
+   "text": "壁",
+   "mp3": "audio/model/b5f0f70d8d1a3e8281.mp3",
+   "seconds": 1.12,
+   "sha256": "1743d1922d113b258a4d82590156b1aa70108f3e817dd4bf32ff7881373ce053"
+  },
+  {
+   "text": "床",
+   "mp3": "audio/model/5cfd73078e3aaf3fc9.mp3",
+   "seconds": 1.17,
+   "sha256": "80028221fbdd8ead01eac53645f753a7f2ccd8b206fd080b8a3ccc46f62233fe"
+  },
+  {
+   "text": "階段",
+   "mp3": "audio/model/44ec5ddfce336444ce.mp3",
+   "seconds": 1.185,
+   "sha256": "02f1cf384d5b7b411f6fdc8d162f03e0c9bdbd242bade8bb09f9c2cf1d05aeca"
+  },
+  {
+   "text": "廊下",
+   "mp3": "audio/model/c0d53da1280c681efa.mp3",
+   "seconds": 1.25,
+   "sha256": "bf1f9c4564317d4f0e9e37125888e880f5916833305f6ca1ae39ca3d3bee9cd9"
+  },
+  {
+   "text": "屋根",
+   "mp3": "audio/model/da7e0aaaa86bf0d03a.mp3",
+   "seconds": 1.1,
+   "sha256": "c911d20059b5a632d5e734c55c7639fa73b552f1b6548c95344c789c8cb4dc4f"
+  },
+  {
+   "text": "机",
+   "mp3": "audio/model/145676361e978970aa.mp3",
+   "seconds": 1.235,
+   "sha256": "222048b0d2c3420d5bb1b413e674b459550043187cf1cceef4bebfc41abfcad4"
+  },
+  {
+   "text": "テーブル",
+   "mp3": "audio/model/0fac3ba703c833bc32.mp3",
+   "seconds": 1.23,
+   "sha256": "70ee4f25d4733209b6206a49a979a4e78d68cf5dd874607f97d6a4de58e92abe"
+  },
+  {
+   "text": "ベッド",
+   "mp3": "audio/model/510c20b4dc9d5ac41a.mp3",
+   "seconds": 1.15,
+   "sha256": "295530c64914cc45707c426bb75dc20ef44c2fd71fb335cf0950513ca631ca4d"
+  },
+  {
+   "text": "布団",
+   "mp3": "audio/model/1cf8a4519bcb08342a.mp3",
+   "seconds": 1.07,
+   "sha256": "0b20307aee3f44025c3477103743090b2eff1a807398a2e8ef3e4209bf78def4"
+  },
+  {
+   "text": "棚",
+   "mp3": "audio/model/e8eff0ec655a9cf475.mp3",
+   "seconds": 1.08,
+   "sha256": "6c1f59217d490bc35be1e99ca28ac518f93474792ec635e74df9328b2049374f"
+  },
+  {
+   "text": "本棚",
+   "mp3": "audio/model/decb0ca5a5ff536da8.mp3",
+   "seconds": 1.34,
+   "sha256": "175f3e163f32cae4584a9cc160172fdeadb2c62560b989fefb332f19a8e27ab7"
+  },
+  {
+   "text": "箱",
+   "mp3": "audio/model/702dff992262ec1768.mp3",
+   "seconds": 1.185,
+   "sha256": "fa6a6ae0bfde056df200714e9fc970f993649d27a3730aaae1ee88e08b706b33"
+  },
+  {
+   "text": "鏡",
+   "mp3": "audio/model/bf4f3ca1fd77e116b6.mp3",
+   "seconds": 1.19,
+   "sha256": "e9695d517f38f8174712fa1956a1e659360b93ec288dde03b81a4aad68690ee0"
+  },
+  {
+   "text": "時計",
+   "mp3": "audio/model/6fd2f3add204d80769.mp3",
+   "seconds": 1.26,
+   "sha256": "495bd9e15d440e60c159f5a5620d26ca2b6d4657ea2825c5202daeebf69b3fcc"
+  },
+  {
+   "text": "鍵",
+   "mp3": "audio/model/1c59564ec66ed2d3fa.mp3",
+   "seconds": 1.06,
+   "sha256": "7cd7820795ee3e1499bbf48dac1657e155e221b577faf528ffac37d0a6ad8cd1"
+  },
+  {
+   "text": "かばん",
+   "mp3": "audio/model/e3aa2d654d752618c0.mp3",
+   "seconds": 1.1,
+   "sha256": "eceda3df468151caa0f136ec4c519f6f61e3137589ce08c1bd0925bba1daad2b"
+  },
+  {
+   "text": "財布",
+   "mp3": "audio/model/9e1270cf3ca25bcb09.mp3",
+   "seconds": 1.24,
+   "sha256": "afbca6769039b41e15a1869820680282a4d1fd584a7c7ac98c3baa57b674f6ea"
+  },
+  {
+   "text": "写真",
+   "mp3": "audio/model/9c3250ff63e15e9104.mp3",
+   "seconds": 1.245,
+   "sha256": "0ebbc1dcb5f5d2d9cd50c3bfb7eb09886205e601c68d502c68bd31110f99973f"
+  },
+  {
+   "text": "地図",
+   "mp3": "audio/model/401cafbae2d04b3ca7.mp3",
+   "seconds": 1.115,
+   "sha256": "5101509f9f0ee62c836ecc50ecd6dde9b5d0f5fd79a377d2bca50027f4cedab0"
+  },
+  {
+   "text": "カーテン",
+   "mp3": "audio/model/47e614710be85ca0e3.mp3",
+   "seconds": 1.21,
+   "sha256": "fb99de279f2609ae85101761d925c96cb2c5d5f9bf1eeb0310cff087891f8b1e"
+  },
+  {
+   "text": "入口",
+   "mp3": "audio/model/1a7930272017090be2.mp3",
+   "seconds": 1.295,
+   "sha256": "a0c987817cfb0e9a344532f008c6ab45e1f220ae1c2c2e59884af138acd416cb"
+  },
+  {
+   "text": "出口",
+   "mp3": "audio/model/7016090059bdfab9b0.mp3",
+   "seconds": 1.185,
+   "sha256": "1c68ae87fc79e0d3f3c0a07c1b934711d65adf42bdaf172b6283908f5ab5f8df"
+  },
+  {
+   "text": "住所",
+   "mp3": "audio/model/f7107db329f6997069.mp3",
+   "seconds": 1.285,
+   "sha256": "50953236155c8a9b82b4ab6e032c966d7e17d7f899ef335e25b5c1999bb0338e"
+  },
+  {
+   "text": "アパート",
+   "mp3": "audio/model/dd9002ddd3f3f40be2.mp3",
+   "seconds": 1.3,
+   "sha256": "a30868eaf5d826c1ef7f684aac3ee43c8c44ea09ca79823f128d63231b1f611f"
+  },
+  {
+   "text": "マンション",
+   "mp3": "audio/model/4af81aaa86903cbe4e.mp3",
+   "seconds": 1.17,
+   "sha256": "6512d7cd4e19cb5abd48d021a0396dc5d8d32b37a0d0c890258134131eb717b7"
+  },
+  {
+   "text": "電気",
+   "mp3": "audio/model/44d9b2d76a6b713d7d.mp3",
+   "seconds": 1.165,
+   "sha256": "f2c75417f556cce0ef1aa98f697751d297e03fb7578bcc3f30da6b30e30d6a54"
+  },
+  {
+   "text": "電話",
+   "mp3": "audio/model/5154b7cf78edfe9c33.mp3",
+   "seconds": 1.145,
+   "sha256": "9502e5e8eab656acd4717da8fb5b3170e8275b6a81728e94a7f1e51af2555b26"
+  },
+  {
+   "text": "携帯電話",
+   "mp3": "audio/model/2c19a0e8b922ca000e.mp3",
+   "seconds": 1.53,
+   "sha256": "60c36978480c8883266cb3ecd1a17157214750c195f93ecbc23e4327c99ad746"
+  },
+  {
+   "text": "スマホ",
+   "mp3": "audio/model/84e3cb7d1e48f72566.mp3",
+   "seconds": 1.34,
+   "sha256": "e43e7f2773f999686737415c8dd3c58650c9b4b288d816f8ad2f343d371591e1"
+  },
+  {
+   "text": "テレビ",
+   "mp3": "audio/model/6ff4e9d438f1170b48.mp3",
+   "seconds": 1.135,
+   "sha256": "790739f717757507c977a0eee4096aa175640571f62349f0aa31d9b7e005bd5e"
+  },
+  {
+   "text": "ラジオ",
+   "mp3": "audio/model/56f4349ecf99333e7e.mp3",
+   "seconds": 1.21,
+   "sha256": "7042ce12c3724ddbc1e1204f122eee32c9ec079119c1d7ec3c02c79907ee8683"
+  },
+  {
+   "text": "カメラ",
+   "mp3": "audio/model/8ed84c233a439cf935.mp3",
+   "seconds": 1.235,
+   "sha256": "9e00f25c97753d544bb2f940b5396834a393db6b71b82d386fff62b51e265dfe"
+  },
+  {
+   "text": "パソコン",
+   "mp3": "audio/model/5f52ef058b01108a52.mp3",
+   "seconds": 1.315,
+   "sha256": "751eb14729481b0825e7ba0fe1651fa505d72afe1bff2d2894031f4b6be0573e"
+  },
+  {
+   "text": "コンピューター",
+   "mp3": "audio/model/64e9d32b2032f7a98c.mp3",
+   "seconds": 1.565,
+   "sha256": "ff38245a1c02528a06d1a70d14fe6ce5fffa221000eb49420bff54d6854d8eed"
+  },
+  {
+   "text": "冷蔵庫",
+   "mp3": "audio/model/f24011c239f14c2841.mp3",
+   "seconds": 1.495,
+   "sha256": "0d354bcb96405c1682d4e29e5f736fb34e964f941f666b09191bd58da11a4748"
+  },
+  {
+   "text": "洗濯機",
+   "mp3": "audio/model/7fc4848472c67633ef.mp3",
+   "seconds": 1.465,
+   "sha256": "7ffb9d69b280ece5187c13a669748c908fe490121361df9f5af03e2c37697691"
+  },
+  {
+   "text": "掃除機",
+   "mp3": "audio/model/110775ccd021c9c656.mp3",
+   "seconds": 1.26,
+   "sha256": "4f6cf1284aec65407fa2da279f5f0a84a87cb068e6c23cfcd9c2ad5e7fe35feb"
+  },
+  {
+   "text": "エアコン",
+   "mp3": "audio/model/238c41e1b9322f2757.mp3",
+   "seconds": 1.21,
+   "sha256": "c5b7150a283a87d8cd6a603179374b4d446668f5fb823004e7cd30b6be5d769e"
+  },
+  {
+   "text": "スイッチ",
+   "mp3": "audio/model/7bc16821a9d66537e4.mp3",
+   "seconds": 1.325,
+   "sha256": "4f3caea18daaa275ecd14b60da105dea0fac3fee25b7f4f8a9a7891d146d6f61"
+  },
+  {
+   "text": "電池",
+   "mp3": "audio/model/1ce227a37e3d808e4e.mp3",
+   "seconds": 1.155,
+   "sha256": "1d34e5b3989b619f377984b9f94d7fb695dfc371cd4c0812e270c0c4b9096284"
+  },
+  {
+   "text": "石けん",
+   "mp3": "audio/model/b7728d59eadafbe031.mp3",
+   "seconds": 1.29,
+   "sha256": "899a95dcacda9d7f7927a39460d6c88f7d0ab01268e32983e417efddc94c42f8"
+  },
+  {
+   "text": "タオル",
+   "mp3": "audio/model/142901e3a0fd057382.mp3",
+   "seconds": 1.105,
+   "sha256": "1a734e65f41b1f1eaf9f31e5b0e31ebc69eb3f9c0149d80b998ac0567c04ea9b"
+  },
+  {
+   "text": "歯ブラシ",
+   "mp3": "audio/model/f18918a44a6c54e325.mp3",
+   "seconds": 1.39,
+   "sha256": "85c1359c7791304fd3cac287db219bd42d7dff1c7fc8b9604ae2d39612632dfb"
+  },
+  {
+   "text": "ハンカチ",
+   "mp3": "audio/model/ba10cd83c80448e5f3.mp3",
+   "seconds": 1.4,
+   "sha256": "ef23ed3e9cc2634584de001d73b7817a6de14cdb66f04a7e075646a750d22d2d"
+  },
+  {
+   "text": "ティッシュ",
+   "mp3": "audio/model/e4cb3208aaa4d91ee2.mp3",
+   "seconds": 1.14,
+   "sha256": "c1a8480b2aa4d060f1e7b2813ff37b02e434a5c2835f515fb06eef45847722c7"
+  },
+  {
+   "text": "ごみ",
+   "mp3": "audio/model/f6c37dfbd38502ad4a.mp3",
+   "seconds": 1.025,
+   "sha256": "760375120f34b2fee13a6d98049e8cd3d1ad642c947c4ef8acd8af1c88194583"
+  },
+  {
+   "text": "ごみ箱",
+   "mp3": "audio/model/bfc0867eb15e6e67d0.mp3",
+   "seconds": 1.415,
+   "sha256": "88fef7712e08d265280c995ac4d39298b2c0e1898d1466449ea8f371de560c78"
+  },
+  {
+   "text": "マッチ",
+   "mp3": "audio/model/388ff2bc86a3c45fe3.mp3",
+   "seconds": 1.155,
+   "sha256": "38557b871645764c83d6dabfc49ed1daeafcbcca6bc32b3bf17bca2adbdbaeb4"
+  },
+  {
+   "text": "はさみ",
+   "mp3": "audio/model/2072756d12ac5fbf66.mp3",
+   "seconds": 1.255,
+   "sha256": "91cdd187b04b068a6862a3c1c5c2ebb19613a0973ad6308df07703849a0b9a00"
+  },
+  {
+   "text": "テープ",
+   "mp3": "audio/model/d5de92f34a829706bb.mp3",
+   "seconds": 1.125,
+   "sha256": "ea9608d36a2a54130cae0e992aa08974f3dbc560d5bbb7d377ffb2b01d6dc13b"
+  },
+  {
+   "text": "カレンダー",
+   "mp3": "audio/model/e6f6d06c444531e329.mp3",
+   "seconds": 1.43,
+   "sha256": "052d589bac168c0fd4b662f1c95834c9c048c8efd767373cad38af0b287ab933"
+  },
+  {
+   "text": "ポケット",
+   "mp3": "audio/model/b7558028458249ca74.mp3",
+   "seconds": 1.37,
+   "sha256": "a4fa189ec7523bf4d05f1f091bd87c28201a6d5ce2d2a26e435e01059b1dfb1c"
+  },
+  {
+   "text": "プレゼント",
+   "mp3": "audio/model/d4db811228adab1594.mp3",
+   "seconds": 1.44,
+   "sha256": "f171eea236639deba4422f83af1d38503148b6301e02a66a0f7139b1e07a5618"
+  },
+  {
+   "text": "荷物",
+   "mp3": "audio/model/ba2a88af355e2196b9.mp3",
+   "seconds": 1.21,
+   "sha256": "8a5ea6b5dbe18f93088be8c68b2cd6152dee276d6b5230d96313b6f834e9b9a5"
+  },
+  {
+   "text": "食べ物",
+   "mp3": "audio/model/23ba21e7ed4e975785.mp3",
+   "seconds": 1.345,
+   "sha256": "8419c157ef6e9153b584f4de353534e720996951ab9263fad499a9c1a6e7fb54"
+  },
+  {
+   "text": "飲み物",
+   "mp3": "audio/model/61e625d010ee54eb0a.mp3",
+   "seconds": 1.36,
+   "sha256": "641652edeb78f3acb7de564b75c05f45633261d99333522109d07c8a08760a5a"
+  },
+  {
+   "text": "ご飯",
+   "mp3": "audio/model/36e586559116888b39.mp3",
+   "seconds": 1.11,
+   "sha256": "e465ec70dcd7d20b71f7593f14d7501b0db8a9f8d927c7cddae205a50e003e5b"
+  },
+  {
+   "text": "パン",
+   "mp3": "audio/model/433c68371a3d55886b.mp3",
+   "seconds": 0.935,
+   "sha256": "74eb78823a02fb09b98e26b9e36809060dc5af6708b38440b2f2ef10343d8c78"
+  },
+  {
+   "text": "卵",
+   "mp3": "audio/model/d9ac2c62ddd765e253.mp3",
+   "seconds": 1.22,
+   "sha256": "ec168453d174f456c873ad680f92844a2dc3e6223c91bd64d9834320cb2d4f67"
+  },
+  {
+   "text": "肉",
+   "mp3": "audio/model/2f79e1fce5422a8460.mp3",
+   "seconds": 1.08,
+   "sha256": "e8ec9114823efd79318a72c2cbf8244bc27c391fa3ad2bf1bbb927541be6d9fe"
+  },
+  {
+   "text": "牛肉",
+   "mp3": "audio/model/70099ea01925d3dad8.mp3",
+   "seconds": 1.295,
+   "sha256": "a504db3384794a9e4f42df62d5b42c466eb0718502ab95a3c4f9638537916bd1"
+  },
+  {
+   "text": "豚肉",
+   "mp3": "audio/model/8c6daedbb10870d0af.mp3",
+   "seconds": 1.34,
+   "sha256": "5133e3b18e40b8b8d71c19050b17b0d1bcfc452ee83b45f7a156993a620db8f8"
+  },
+  {
+   "text": "鶏肉",
+   "mp3": "audio/model/75e3347309d55e63a1.mp3",
+   "seconds": 1.32,
+   "sha256": "7c0472181f066002c166004ac6388bea07fe8a4280c00bb8f6cbdf798742f62d"
+  },
+  {
+   "text": "魚",
+   "mp3": "audio/model/b481cb1bcb3f18baeb.mp3",
+   "seconds": 1.38,
+   "sha256": "54e4f3843351ffbfac107d0cf71b86b42fce9f35bc3f6e9520d457ccff30d94d"
+  },
+  {
+   "text": "野菜",
+   "mp3": "audio/model/9fd67a14966e85d109.mp3",
+   "seconds": 1.21,
+   "sha256": "69717085a9cb75b0b231713d51df03d62d740f1ad56350ba2896e45a69acc093"
+  },
+  {
+   "text": "果物",
+   "mp3": "audio/model/69363e7f12cbf231d1.mp3",
+   "seconds": 1.35,
+   "sha256": "ce0295c60d8d5d0e075fa004b8452615911346d455f5b902f446249de8941e5b"
+  },
+  {
+   "text": "りんご",
+   "mp3": "audio/model/4261abfc91324dc531.mp3",
+   "seconds": 1.175,
+   "sha256": "68474b516fb20a9ba10fb631e9df6bd8285a799d77b01742487db1c3df4b985e"
+  },
+  {
+   "text": "みかん",
+   "mp3": "audio/model/1cbe93b936a4bd4d40.mp3",
+   "seconds": 1.135,
+   "sha256": "e2c936582f004eb6c97776b04c8f5d42e652e409d4839cc95b49f87a090c49ae"
+  },
+  {
+   "text": "バナナ",
+   "mp3": "audio/model/787bcc7042939ad960.mp3",
+   "seconds": 1.195,
+   "sha256": "826ca26061897ecc39f2a9d18de9e14281e5cb17492c554c095cf2194790e981"
+  },
+  {
+   "text": "いちご",
+   "mp3": "audio/model/9326e08974a3da35d7.mp3",
+   "seconds": 1.235,
+   "sha256": "9510479b54253462eef1ea19dc22630f759c68b872d64b85cb5a44cc550421c7"
+  },
+  {
+   "text": "ぶどう",
+   "mp3": "audio/model/9867c7ad9ee78d76cb.mp3",
+   "seconds": 1.17,
+   "sha256": "6da8cb09c770d4c8c91f88ac5fa2b65da9a988d5f6852004c99951712b8c2ede"
+  },
+  {
+   "text": "すいか",
+   "mp3": "audio/model/34dce910f3e3b7ebda.mp3",
+   "seconds": 1.195,
+   "sha256": "64622a87e2f9c0992e263dbcdd5362b2099974e582c15c2b67e294d595db498b"
+  },
+  {
+   "text": "トマト",
+   "mp3": "audio/model/e46abe098a31967db9.mp3",
+   "seconds": 1.23,
+   "sha256": "dca232070c790dbbbd8897bb821e28c18ca9dd0a4f31445822e0fef395d4d195"
+  },
+  {
+   "text": "きゅうり",
+   "mp3": "audio/model/178c1e76b1b7098a37.mp3",
+   "seconds": 1.115,
+   "sha256": "5b18772ae7ad6cd670cb8d6b9e6bc8e5859f3e84f441e594de965d9c8e9809de"
+  },
+  {
+   "text": "じゃがいも",
+   "mp3": "audio/model/722cf2d6c6ae2f34bd.mp3",
+   "seconds": 1.355,
+   "sha256": "3b85fadc9fb90c249efcaa926b9d11984d93f20770892ef4bac823deb22f5af9"
+  },
+  {
+   "text": "にんじん",
+   "mp3": "audio/model/1df7aad047d26cc616.mp3",
+   "seconds": 1.185,
+   "sha256": "130254f9fd17ae06c9d22ccfe1c4de0457dba668607786b15536a9ae9e525ca1"
+  },
+  {
+   "text": "玉ねぎ",
+   "mp3": "audio/model/95ceec6bccd742ba49.mp3",
+   "seconds": 1.285,
+   "sha256": "be2c3cea41bf02ec532d8c72ceaaca9eb0fac71492ecf3fda6ed664fdec6356c"
+  },
+  {
+   "text": "豆腐",
+   "mp3": "audio/model/4fc10d8f397780f3b9.mp3",
+   "seconds": 1.14,
+   "sha256": "d4ce8d740cf243553f0c3cc1eec0df39e7c1345880f5d3aa4d265e9d3b825375"
+  },
+  {
+   "text": "砂糖",
+   "mp3": "audio/model/fb3cc4c83d7ac071ce.mp3",
+   "seconds": 1.315,
+   "sha256": "856418bb89b3c9011f4ea19a2cbd33ba3821efddf519dc3e8ab5fcb48a9462c3"
+  },
+  {
+   "text": "塩",
+   "mp3": "audio/model/4bcde772e50edeb6f1.mp3",
+   "seconds": 1.18,
+   "sha256": "91aa877623b2939cbea78768f78b8d17995b7004adc13785e5600699731e3c39"
+  },
+  {
+   "text": "醤油",
+   "mp3": "audio/model/fb28e5a8967a566d29.mp3",
+   "seconds": 1.225,
+   "sha256": "cd2e583e0202ed502287c4c95d8ed271a576637a8bf723b51a2a0dd273c7dd22"
+  },
+  {
+   "text": "油",
+   "mp3": "audio/model/d07cd4b0a23b3a373b.mp3",
+   "seconds": 1.18,
+   "sha256": "e4b8c4ba46ab61f9aa699f50f55650d8b63af7f2fa9cc7dcd9e9c107dfde75f5"
+  },
+  {
+   "text": "バター",
+   "mp3": "audio/model/0e846682b4e509b095.mp3",
+   "seconds": 1.195,
+   "sha256": "a3d02a7855ffba5756ee4c17154d3c7e1c260ea3f2f4be7d9b77c82da7270f57"
+  },
+  {
+   "text": "チーズ",
+   "mp3": "audio/model/a29a9cd1d35d626c01.mp3",
+   "seconds": 1.19,
+   "sha256": "de156c791c890dfe772152ceb46775d462c4aa3e4927d5c3317ec218bcb8855b"
+  },
+  {
+   "text": "お茶",
+   "mp3": "audio/model/d56d29df4445ad6685.mp3",
+   "seconds": 1.095,
+   "sha256": "532090443790f28817d02e3daa70d66d618b9584c04b2a5b24474e23e7161967"
+  },
+  {
+   "text": "紅茶",
+   "mp3": "audio/model/dbc55ac10a59ce77bc.mp3",
+   "seconds": 1.25,
+   "sha256": "031eb17b9441597e0a20c2b077e30fb93eac8dee21e496e61eae4ad3c208e1b2"
+  },
+  {
+   "text": "牛乳",
+   "mp3": "audio/model/7077ce35127a745395.mp3",
+   "seconds": 1.215,
+   "sha256": "e4c3933e504a59e678bc4a4527675071f46f13fce223a421eabb4a8b947cd419"
+  },
+  {
+   "text": "コーヒー",
+   "mp3": "audio/model/bb782cf87667ea0954.mp3",
+   "seconds": 1.285,
+   "sha256": "85dd5cd34875bae7530fdcf672ca0948c1ba8788773185c14a02367b41d036d9"
+  },
+  {
+   "text": "ジュース",
+   "mp3": "audio/model/4d0b5449c8b3d0223a.mp3",
+   "seconds": 1.225,
+   "sha256": "c14d410e7adc88d9ad92565641d5481d8d0de573c346b582452b0acad53cedca"
+  },
+  {
+   "text": "ビール",
+   "mp3": "audio/model/b92f795d7f0cc1dd94.mp3",
+   "seconds": 1.095,
+   "sha256": "555a67eabd3924b300d5f272b431d3968f430c3c5eaf73b23dc7b1ec1355a8fa"
+  },
+  {
+   "text": "お酒",
+   "mp3": "audio/model/2b6dd14eca094d96d4.mp3",
+   "seconds": 1.14,
+   "sha256": "89f7c5f24254ff4b048f3e76bdc3645f8d983e0acd8568e25cb1f95feb147b24"
+  },
+  {
+   "text": "お湯",
+   "mp3": "audio/model/2fcf2c266db78970e4.mp3",
+   "seconds": 0.98,
+   "sha256": "586a351397497c750d0fc9960b1511d1ed66dbb1f234e362ced1997beeca3e3e"
+  },
+  {
+   "text": "料理",
+   "mp3": "audio/model/d894d4292f1230538f.mp3",
+   "seconds": 1.11,
+   "sha256": "5a080ccc27d54734705e34592ac5e08156d62ebb468f7692f5fa0f0a8cea1943"
+  },
+  {
+   "text": "食事",
+   "mp3": "audio/model/0061e563a0140850c5.mp3",
+   "seconds": 1.355,
+   "sha256": "f4a6195a49e91c823e3437dc88fad80e14ac0d10945bf798c0c2046cb1ff25a5"
+  },
+  {
+   "text": "弁当",
+   "mp3": "audio/model/8b9d22a4c00b89d588.mp3",
+   "seconds": 1.295,
+   "sha256": "0c92df80ebda5a9ceeb38bb5e49682657d796a7cdbfe391f54367bbf9e2586c9"
+  },
+  {
+   "text": "おにぎり",
+   "mp3": "audio/model/62675a6eb99ecb3762.mp3",
+   "seconds": 1.245,
+   "sha256": "6aa110396c720a02e2d50c71352481a4c4e36d763ba0f0da197228157339127c"
+  },
+  {
+   "text": "寿司",
+   "mp3": "audio/model/b66b04c2509a7c34f6.mp3",
+   "seconds": 1.22,
+   "sha256": "05850bcb3e62b0e6b085d78674c4b8195935adba7dc2ebd1d87365db239c4612"
+  },
+  {
+   "text": "そば",
+   "mp3": "audio/model/a7dbc110c61b7e4787.mp3",
+   "seconds": 1.19,
+   "sha256": "fa73308e7796eedf302c2a067e6e98f5a7bec7367e515522a619117467d56ea1"
+  },
+  {
+   "text": "うどん",
+   "mp3": "audio/model/63e6f12b7f836590aa.mp3",
+   "seconds": 1.04,
+   "sha256": "6acc5af7c7b23bf60a95d4c7c088ecb8eca4ca51a12636f7c4e09f769a5c581c"
+  },
+  {
+   "text": "ラーメン",
+   "mp3": "audio/model/d4c69a8b18bc53ffd7.mp3",
+   "seconds": 1.16,
+   "sha256": "6d2719224ed19929002208529661ba0d3d657c6496d3e4a4c7a63a31c4858853"
+  },
+  {
+   "text": "カレー",
+   "mp3": "audio/model/979d721bde0562115c.mp3",
+   "seconds": 1.205,
+   "sha256": "1c9af58e77bbbda8b8db973ad204397e84618a6ed1eeb20b98f659fbe8d91ffc"
+  },
+  {
+   "text": "サラダ",
+   "mp3": "audio/model/04c2cf5dd7c45f1a5b.mp3",
+   "seconds": 1.295,
+   "sha256": "a99838d350c0b47c343d435dc928f48241c95094fbdc198f0ee8d277df3d9f71"
+  },
+  {
+   "text": "サンドイッチ",
+   "mp3": "audio/model/653c1df006f34c9bd5.mp3",
+   "seconds": 1.57,
+   "sha256": "46a341e95442580a62dc209679143ccc2c3776da2f2afd19cdb6afcfabdc7123"
+  },
+  {
+   "text": "スープ",
+   "mp3": "audio/model/c3efd63354cbbeac94.mp3",
+   "seconds": 1.21,
+   "sha256": "5c6e8f719ee535f7e1d63dddc76306b9a243b4ba62ebefe41a2b143559b4781a"
+  },
+  {
+   "text": "味噌汁",
+   "mp3": "audio/model/be09bfa12154193903.mp3",
+   "seconds": 1.375,
+   "sha256": "1d48475de9d58b3ea745db62dd93f5406c3526d7d0627e36f347d96b6b851412"
+  },
+  {
+   "text": "お菓子",
+   "mp3": "audio/model/df7b8a376b7d71d91c.mp3",
+   "seconds": 1.145,
+   "sha256": "30090eaffafccc39154545119802a0ae86e8f7e698adf4f0fa3df1afb707f8b3"
+  },
+  {
+   "text": "ケーキ",
+   "mp3": "audio/model/e151cb2b11718049da.mp3",
+   "seconds": 1.205,
+   "sha256": "f070b8d5f96f9baa26a65550e3e2006adb23219392c567a8c0cb333e7ffc4dee"
+  },
+  {
+   "text": "アイスクリーム",
+   "mp3": "audio/model/d4591ff147ec5ca90b.mp3",
+   "seconds": 1.565,
+   "sha256": "f7355a0c0c0e321b3d0ded8d494da859f6dac168871c1c6243247763c3be7013"
+  },
+  {
+   "text": "チョコレート",
+   "mp3": "audio/model/9863f8fb506ec0ea41.mp3",
+   "seconds": 1.57,
+   "sha256": "0233aef411cb8a2d32f5c2ae92c733147728bec3382dde8d50723fb8e18fdb7c"
+  },
+  {
+   "text": "皿",
+   "mp3": "audio/model/24f3a61ecd528fd01d.mp3",
+   "seconds": 1.175,
+   "sha256": "3800a6b5efb4b8ac2d13b4308dc72c1a000927ada8e1bdbc32cdbbab088fd5e2"
+  },
+  {
+   "text": "茶碗",
+   "mp3": "audio/model/a31944353ad3a92e30.mp3",
+   "seconds": 1.12,
+   "sha256": "451c964eb18d8017c31531dd989ce52360084a502522607d0375d0fdb630d8ce"
+  },
+  {
+   "text": "コップ",
+   "mp3": "audio/model/69bab4e2039057999d.mp3",
+   "seconds": 1.165,
+   "sha256": "ea07573a48b68add7425a6b80d08f415cc23767a4e07f9e55d2fe163954717ca"
+  },
+  {
+   "text": "カップ",
+   "mp3": "audio/model/508a4fc5d30e306a36.mp3",
+   "seconds": 1.17,
+   "sha256": "79eade9c7d0d36c0c1d50945c770983b97c70370650bee4422bf03d0456dfebe"
+  },
+  {
+   "text": "箸",
+   "mp3": "audio/model/22592e3d0e1c67ed0d.mp3",
+   "seconds": 1.15,
+   "sha256": "a5b12f733a67ee75dfdf236784277d742aca81a1871c8fd46fa6c4ae2c491037"
+  },
+  {
+   "text": "スプーン",
+   "mp3": "audio/model/0a9445c231ccab47a2.mp3",
+   "seconds": 1.18,
+   "sha256": "b54936082f950f80b787cfebed7d32d37d559db3c94599e1ddae4cf2fa49259a"
+  },
+  {
+   "text": "フォーク",
+   "mp3": "audio/model/ea6c8ab5f32c217ad0.mp3",
+   "seconds": 1.21,
+   "sha256": "a4a5085ed29b413cf2a88d6b0d8aff306667a239300c9c290456bd20c55e0ae1"
+  },
+  {
+   "text": "ナイフ",
+   "mp3": "audio/model/84ad13d8973d1f2758.mp3",
+   "seconds": 1.145,
+   "sha256": "6e8d1bcd09e6e094685fcfb3b7694131c153a4c12f6dbe42791b15932e82980b"
+  },
+  {
+   "text": "メニュー",
+   "mp3": "audio/model/6f3443ca32a16492ca.mp3",
+   "seconds": 1.13,
+   "sha256": "f0b284b8f9719a46ca39c563074b36118a2634d129b3962243b1e4cc955a1131"
+  },
+  {
+   "text": "レストラン",
+   "mp3": "audio/model/a531d2e9e4d36cbde8.mp3",
+   "seconds": 1.315,
+   "sha256": "8f96fa650908f468cae34cb2115b0a7a3015c9ea1e366d16c963825fdc9146ae"
+  },
+  {
+   "text": "食堂",
+   "mp3": "audio/model/180c7b13bd972c436b.mp3",
+   "seconds": 1.475,
+   "sha256": "490686c993d3ffd8f0ef1c4fc32251d11b2ccc25bf5a493491401d0f9caee608"
+  },
+  {
+   "text": "喫茶店",
+   "mp3": "audio/model/c2af0ff7166ad8c97e.mp3",
+   "seconds": 1.32,
+   "sha256": "672d3bfb779c6ccc71e8becd42e92b81360aa303a1375956ae4f23b7aa1fad7f"
+  },
+  {
+   "text": "注文",
+   "mp3": "audio/model/266125ddb97f1877b7.mp3",
+   "seconds": 1.21,
+   "sha256": "b18a082a03819d03bb46c83e4e7def541cd397d1b7ea26fbe9970d1401122031"
+  },
+  {
+   "text": "町",
+   "mp3": "audio/model/fe053083dc87bba916.mp3",
+   "seconds": 1.07,
+   "sha256": "a6df981761c6bc297634bc5c013b38001d144425f17f3d464759e2dfd2fa6465"
+  },
+  {
+   "text": "村",
+   "mp3": "audio/model/32bd9701333184d5d7.mp3",
+   "seconds": 1.07,
+   "sha256": "02b17265778040eb6862986b44da9baa39509fe70f02a310d16ef4343ae2d5b6"
+  },
+  {
+   "text": "道",
+   "mp3": "audio/model/00a9d5bd97c269b44f.mp3",
+   "seconds": 1.07,
+   "sha256": "670d6880ad81fd28d922513bb733d816149f5c2d6e080105d76473da15e29761"
+  },
+  {
+   "text": "通り",
+   "mp3": "audio/model/f580b34856f1e0f880.mp3",
+   "seconds": 1.105,
+   "sha256": "5bba79d11adc19111f24d001e2887cc3b41a9db703fbc5328bd1b5dbafd44658"
+  },
+  {
+   "text": "交差点",
+   "mp3": "audio/model/85f1b218b3f2cf0ef8.mp3",
+   "seconds": 1.37,
+   "sha256": "f233fe0477b8e44815aed3b121637a7c5815deabdbe6344dd318af3261798e37"
+  },
+  {
+   "text": "信号",
+   "mp3": "audio/model/f9ef695d7706e07981.mp3",
+   "seconds": 1.41,
+   "sha256": "f00eb45003a8b0ddea511b8dcb92d5b710f765018f386c9483b687d2910cc068"
+  },
+  {
+   "text": "橋",
+   "mp3": "audio/model/c2995d6958268e93f5.mp3",
+   "seconds": 1.15,
+   "sha256": "ffff384eedc01b1710e8af28fb0851ec47786be4fd3c16a92e7663ea9cd26b77"
+  },
+  {
+   "text": "カド",
+   "mp3": "audio/model/25bdc7135e1aee055c.mp3",
+   "seconds": 1.11,
+   "sha256": "d4a7820efff77a272dee61a6644e24dc64dbcf77de4ab1bc59892846a1209278"
+  },
+  {
+   "text": "公園",
+   "mp3": "audio/model/d4791fb11477fe30ba.mp3",
+   "seconds": 1.135,
+   "sha256": "7a9f1548df17b2a43137b15b57fff6bb8d85e5a2b6cfd08c9ea00f218a4dd34f"
+  },
+  {
+   "text": "図書館",
+   "mp3": "audio/model/c43fe4333999fca8f3.mp3",
+   "seconds": 1.315,
+   "sha256": "3275e271bbd2d9850b4c9fbc9c696e258e78b29131f6cf5d987a468cbf9929e5"
+  },
+  {
+   "text": "病院",
+   "mp3": "audio/model/616b0d572eed394078.mp3",
+   "seconds": 1.095,
+   "sha256": "4e27a06c083a71c70e5395b8e0237c960f3f5341e2dada7829ddfaa60dc7cbcb"
+  },
+  {
+   "text": "銀行",
+   "mp3": "audio/model/b250f9281528652b3b.mp3",
+   "seconds": 1.355,
+   "sha256": "79ebf5f5d26c8069f43c778c0ba8c68b347259fa5c3cd409fc1bcbf43dff6d89"
+  },
+  {
+   "text": "郵便局",
+   "mp3": "audio/model/888076bf0cb69033d9.mp3",
+   "seconds": 1.525,
+   "sha256": "1f2712e285ab21247f7b8dd8585a68baaf86dfc3103b3493a5966376f7a3fbbb"
+  },
+  {
+   "text": "交番",
+   "mp3": "audio/model/06697c99c2ad880f82.mp3",
+   "seconds": 1.185,
+   "sha256": "a1becd33b9a052ac8bcaf5f9b126ea2d8b831abec2bd536e1f88d59bc0b54825"
+  },
+  {
+   "text": "店",
+   "mp3": "audio/model/aaded36a83022ef18a.mp3",
+   "seconds": 1.175,
+   "sha256": "1c3f3409f198fa969e01240ee63a95f033ae1038915dd96004e7ea4551a5bdeb"
+  },
+  {
+   "text": "本屋",
+   "mp3": "audio/model/d45a8a9885486d392e.mp3",
+   "seconds": 1.21,
+   "sha256": "736391c24b261a1b8a27509a0234029bdce22b40e1c4712662f4c001ef162dde"
+  },
+  {
+   "text": "花屋",
+   "mp3": "audio/model/90c96f612ce305124c.mp3",
+   "seconds": 1.23,
+   "sha256": "b2201c21492222229bd74014c63c9185e93abe05377ee320a2449c27b632e210"
+  },
+  {
+   "text": "肉屋",
+   "mp3": "audio/model/d2e317fe8a6651f75a.mp3",
+   "seconds": 1.27,
+   "sha256": "ecc44e1de6e099421f1489a4c80ad03efdeaa7188998ec87dc6506fb75167a9c"
+  },
+  {
+   "text": "八百屋",
+   "mp3": "audio/model/7743804f18b8daaa0a.mp3",
+   "seconds": 1.19,
+   "sha256": "fb187c4eccff3df26ebedb9c09e0517e7962795e5790c30f70907533090c134e"
+  },
+  {
+   "text": "デパート",
+   "mp3": "audio/model/8c4b881e3a8afcb7a6.mp3",
+   "seconds": 1.32,
+   "sha256": "61ffd3600d500aba6d55d08fc8fcbdc53926df980ca67b4c311aa754e20e9d90"
+  },
+  {
+   "text": "スーパー",
+   "mp3": "audio/model/ec8fb05b2123de8c03.mp3",
+   "seconds": 1.385,
+   "sha256": "d78d04495a46870922f8ad8181a5b7393d64df3a52080f1c1c9b58c0f5c0c0d6"
+  },
+  {
+   "text": "コンビニ",
+   "mp3": "audio/model/d15bbb2516a1113e43.mp3",
+   "seconds": 1.28,
+   "sha256": "027cca652af083a1b51c065369ce5b3debb266ef66645007c0d1da08e22b21cc"
+  },
+  {
+   "text": "映画館",
+   "mp3": "audio/model/a90ab91a9930e76156.mp3",
+   "seconds": 1.335,
+   "sha256": "8d297167b8681ee2cfc56cffa7f69bdea868fdf69ebe573a47cf124e0f7b7d28"
+  },
+  {
+   "text": "美術館",
+   "mp3": "audio/model/2e13d0ce0a45d7fafc.mp3",
+   "seconds": 1.33,
+   "sha256": "8cecd5384c1fddaee70a6dd765801d6c181563e5ae3dff44c0cbc054f1101a81"
+  },
+  {
+   "text": "ホテル",
+   "mp3": "audio/model/b9c4eb36513280fbea.mp3",
+   "seconds": 1.19,
+   "sha256": "918734c67dd468b988fd4ae877ba047b6d91e1f10c0825af77e68b55895d74df"
+  },
+  {
+   "text": "空港",
+   "mp3": "audio/model/bc5622c208c4235c91.mp3",
+   "seconds": 1.36,
+   "sha256": "06aa733e6a1bfaeebc610bdd074a6af40646534cba69c3b887746b32a1fc93b4"
+  },
+  {
+   "text": "建物",
+   "mp3": "audio/model/bbc979641bcb5d2d0d.mp3",
+   "seconds": 1.365,
+   "sha256": "ec003ddf1bf9d3b320c981bfbfad962b76c17e952d13c4374f4513c013aa250a"
+  },
+  {
+   "text": "エレベーター",
+   "mp3": "audio/model/b47390ac87c3cce6c4.mp3",
+   "seconds": 1.53,
+   "sha256": "1d3bb9f1ba9e8d956406be662b5bf092169b7d88c0da7a32bce6997053aa4fb4"
+  },
+  {
+   "text": "エスカレーター",
+   "mp3": "audio/model/241046c62bb593897a.mp3",
+   "seconds": 1.65,
+   "sha256": "46ab544285fabcc6aa9039c3543c32be5c00ecd050368053ac444a8f915ad6d0"
+  },
+  {
+   "text": "売り場",
+   "mp3": "audio/model/a04e3316638a9cd20c.mp3",
+   "seconds": 1.18,
+   "sha256": "c63db5c6056cf8572e219d3bd13fccd297a9677cf068dd8cc03a4aa97c0f634d"
+  },
+  {
+   "text": "売店",
+   "mp3": "audio/model/a60549c974cf090ad0.mp3",
+   "seconds": 1.165,
+   "sha256": "c7e0a15d39b353d8a4b093a406db00fee39d9a493d8729f8007b9f360d6e0005"
+  },
+  {
+   "text": "旅行",
+   "mp3": "audio/model/e751bca25e1fc51553.mp3",
+   "seconds": 1.26,
+   "sha256": "ba843089a4f53e898cb7f7f26f5c8742fba2c26c80f4b38fb7cdcebfca662801"
+  },
+  {
+   "text": "散歩",
+   "mp3": "audio/model/39f6833d3a96a5b1fb.mp3",
+   "seconds": 1.3,
+   "sha256": "329d72f2ded8fd13ee6f540481843de9e6cee7841b30b8ecc5362c0c196811f3"
+  },
+  {
+   "text": "出張",
+   "mp3": "audio/model/ba0fa030a707e4085a.mp3",
+   "seconds": 1.45,
+   "sha256": "f46876b2745ce638fbc4a060074455bc4607aa5e2fb2f8a60538d2cef71616de"
+  },
+  {
+   "text": "車",
+   "mp3": "audio/model/e63c54d663b8177886.mp3",
+   "seconds": 1.215,
+   "sha256": "15f2d4b766b953346a43a4728a59850270567a40c6cfa86bb9b4670f9b719c12"
+  },
+  {
+   "text": "自動車",
+   "mp3": "audio/model/1ab53e75814378ae82.mp3",
+   "seconds": 1.41,
+   "sha256": "1f58c2263f065d6e07dc9bb48710f53c12173d9a492ba09101d1f285f9ebd1c9"
+  },
+  {
+   "text": "自転車",
+   "mp3": "audio/model/32be7a7d24c1b99342.mp3",
+   "seconds": 1.375,
+   "sha256": "94648607e72cbd01d443638df5962a9318715cd88852c11aba498555402c266a"
+  },
+  {
+   "text": "バス",
+   "mp3": "audio/model/2cc0af026c1155c76e.mp3",
+   "seconds": 1.1,
+   "sha256": "8c1100327b0b823bdcf048612eac944c07c7a82feffb5fc2352bad0fa688e0aa"
+  },
+  {
+   "text": "タクシー",
+   "mp3": "audio/model/88e568182d22511934.mp3",
+   "seconds": 1.32,
+   "sha256": "3c435fbdcde79a6e342918d693785e633fef2b2c6ba2a07853f2cde308c2245f"
+  },
+  {
+   "text": "電車",
+   "mp3": "audio/model/92e4d1d0c7a5087ac9.mp3",
+   "seconds": 1.205,
+   "sha256": "60c04a3bbc8f810574a3d0bf7c80d9cc73ad4d6665f2029966a35e6b5f8be9fe"
+  },
+  {
+   "text": "地下鉄",
+   "mp3": "audio/model/eb5f20728eccf5bd41.mp3",
+   "seconds": 1.395,
+   "sha256": "1c6ee3a14ebe984c5faaab4494581cc36d3fe89a6c8cbc162d83ebd23c27c656"
+  },
+  {
+   "text": "新幹線",
+   "mp3": "audio/model/1a728efa936f54dd66.mp3",
+   "seconds": 1.59,
+   "sha256": "c953ceb35331f8891f800ed0e131df9c48388f7e4e61759035bf11e4054a3e00"
+  },
+  {
+   "text": "飛行機",
+   "mp3": "audio/model/0677ae4d3d5fa6fc5a.mp3",
+   "seconds": 1.33,
+   "sha256": "9fdef0ee10cae4a3a61e995a0d9230c8b77464b394308ce9c9e58765d76d3c25"
+  },
+  {
+   "text": "船",
+   "mp3": "audio/model/15b7f7a95c1ccdcb5b.mp3",
+   "seconds": 1.115,
+   "sha256": "1d0d42ed9a227e406bd118fe24e15560629d88f053eee15edbadab1c2f02ca71"
+  },
+  {
+   "text": "バス停",
+   "mp3": "audio/model/8bc293bce38f17dc0a.mp3",
+   "seconds": 1.31,
+   "sha256": "0a68ae44d3f081df81b4d31f07c8502b73bc3f07a52db28e0d01fecc834d3db6"
+  },
+  {
+   "text": "切符",
+   "mp3": "audio/model/4acdff7ee037ab6fd4.mp3",
+   "seconds": 1.165,
+   "sha256": "ccfc2b3b7f0ec5fd9592188029875251add83d44151dca54d39981895fa01a80"
+  },
+  {
+   "text": "切手",
+   "mp3": "audio/model/e4180a9b7cb78f641b.mp3",
+   "seconds": 1.205,
+   "sha256": "d2901d663f4b23e4b86948d3ab4b41faf37b1580a1fd5730f979fb0952db5554"
+  },
+  {
+   "text": "改札",
+   "mp3": "audio/model/2f0ba088d763382b37.mp3",
+   "seconds": 1.355,
+   "sha256": "8a33b945728d9276d3a70ad0e0aa075cee06e2ca558eb125f044d9066ec7e0ac"
+  },
+  {
+   "text": "ホーム",
+   "mp3": "audio/model/49339890223b53e958.mp3",
+   "seconds": 1.155,
+   "sha256": "397c05555166d2d941652087bdc98c60a2f317ad6cef10fc076efa5e6b5e9df3"
+  },
+  {
+   "text": "駐車場",
+   "mp3": "audio/model/798fa88035fbd09807.mp3",
+   "seconds": 1.36,
+   "sha256": "5aa081ba3ce16c8f6cf6c5d3b96cfb37228a89e721c4ecb0b6efc5950c741e32"
+  },
+  {
+   "text": "運転",
+   "mp3": "audio/model/a17ce1fbb3ac713cdc.mp3",
+   "seconds": 1.13,
+   "sha256": "7997cccc7ed9e9040962522e603953bdaf94d4a378b5cddf770c34fe8f4b1dab"
+  },
+  {
+   "text": "運転手",
+   "mp3": "audio/model/e5150d0a0c03f7be69.mp3",
+   "seconds": 1.355,
+   "sha256": "17b9007ea29d3b2163dd1a82ccbb4bf6f6f91c265fa346d8fb621d2864de2b1b"
+  },
+  {
+   "text": "自動販売機",
+   "mp3": "audio/model/bf05078fb538c97dc0.mp3",
+   "seconds": 1.7,
+   "sha256": "afe57e4b015fb5ac796200193f00fad5fe43daf0c5386676e6ed269493a0f266"
+  },
+  {
+   "text": "パスポート",
+   "mp3": "audio/model/43addbf6ef76b412fa.mp3",
+   "seconds": 1.45,
+   "sha256": "2fb52abf2b411f033adb6bab2da0c5041a459cb1d5bee9931e2fba331f56a7e3"
+  },
+  {
+   "text": "外国",
+   "mp3": "audio/model/eef932646f02ed80b0.mp3",
+   "seconds": 1.37,
+   "sha256": "811b55b72f836636d1f6851edc252c8be27b276e3caff0a9755b44a9af284a3c"
+  },
+  {
+   "text": "外国人",
+   "mp3": "audio/model/ade62a1d41f917c26c.mp3",
+   "seconds": 1.37,
+   "sha256": "3ba95960273213517871d6cd2a011b8830b284c205c35d98cf49960694d16dee"
+  },
+  {
+   "text": "日本",
+   "mp3": "audio/model/cf2abf0c5be326cb92.mp3",
+   "seconds": 1.115,
+   "sha256": "7c59cd48e61d0e150af8000b5ff2e4fedbe792774fae7dcb3d77b50afe393bcb"
+  },
+  {
+   "text": "中国",
+   "mp3": "audio/model/f0e9521611bb290d7b.mp3",
+   "seconds": 1.355,
+   "sha256": "fbadefa59b99d9337323b724f11f3052c583cd4b9352734059e4b65b467106e0"
+  },
+  {
+   "text": "日本人",
+   "mp3": "audio/model/c903d688cd526e8b89.mp3",
+   "seconds": 1.36,
+   "sha256": "693bc1888efce67d92957fbe3703d8a11db5ea98064f9195fa1fcf42e00bbfce"
+  },
+  {
+   "text": "国",
+   "mp3": "audio/model/d1566afa505af0f03b.mp3",
+   "seconds": 1.055,
+   "sha256": "affb96da68d337972753c50240aefe731caa38f6ee4fe7a9909901abd1bf0d48"
+  },
+  {
+   "text": "フルサト",
+   "mp3": "audio/model/54f262de0568fd7c26.mp3",
+   "seconds": 1.31,
+   "sha256": "dc770a3d1390194c3b2290b04c4855eb2cec118749adb52fc64a02b3b56d88c8"
+  },
+  {
+   "text": "下",
+   "mp3": "audio/model/13c12b064b635e069c.mp3",
+   "seconds": 1.185,
+   "sha256": "0538d807108b6466fc3c6e35c3be2e1d48d75c265c69d4cd5e5621c294360598"
+  },
+  {
+   "text": "前",
+   "mp3": "audio/model/6044e9f095e0b5e4d6.mp3",
+   "seconds": 1.06,
+   "sha256": "550e3c38deef341c156e3c0a430388b98be4ab824261e78f5b7fc80fa6bec965"
+  },
+  {
+   "text": "後ろ",
+   "mp3": "audio/model/e9fa45a75ea13f9aee.mp3",
+   "seconds": 1.2,
+   "sha256": "fd027738948da9b905cab84bebf427b79a31d81a9ea720b7105a6b93399ff6b2"
+  },
+  {
+   "text": "左",
+   "mp3": "audio/model/e2e0c454e5d5318643.mp3",
+   "seconds": 1.14,
+   "sha256": "f359a67f97392d147fd59d00abbdb5607cdb328bdd4bc7aea0ec2a46f3af14ae"
+  },
+  {
+   "text": "右",
+   "mp3": "audio/model/14ab1f2bce0a87771f.mp3",
+   "seconds": 1.025,
+   "sha256": "a63c68b3c920697e2e8f9781aa7612c33fc0f416810b5b7c11d16f4a82f6e3b8"
+  },
+  {
+   "text": "中",
+   "mp3": "audio/model/a567bdaa11367f260f.mp3",
+   "seconds": 1.15,
+   "sha256": "4ef6839d604a4e0a425382c7d0f6f7f2596964fe1e8df6153091fec6b46dedf7"
+  },
+  {
+   "text": "外",
+   "mp3": "audio/model/0e826095b60ccf0394.mp3",
+   "seconds": 1.2,
+   "sha256": "d442b969ee7852457399efec05e2551868ea463c40cff32073d0002dced93a41"
+  },
+  {
+   "text": "隣",
+   "mp3": "audio/model/face8e8973e0f7944c.mp3",
+   "seconds": 1.135,
+   "sha256": "34ca97a09a807fa86b2c8dd67609077167aa0762c04e4fe0542eb74cc843286a"
+  },
+  {
+   "text": "横",
+   "mp3": "audio/model/f8c6e3e86baa0c2cec.mp3",
+   "seconds": 1.17,
+   "sha256": "01f5a144288a642d362cb1659d145a419be2331faab6998a413db6d555972fc7"
+  },
+  {
+   "text": "近く",
+   "mp3": "audio/model/fb70218c735320bbe2.mp3",
+   "seconds": 1.35,
+   "sha256": "66bead6bb9e462365e9cec0750bf34b36f723363674735785755015513ff57e1"
+  },
+  {
+   "text": "アイダ",
+   "mp3": "audio/model/a722c09e11d2067d3e.mp3",
+   "seconds": 1.16,
+   "sha256": "44e8901e5beaa96ad9d93b052298cfa29b257fdc105d48b9a44ad619b74874b1"
+  },
+  {
+   "text": "向こう",
+   "mp3": "audio/model/ac8530256f0a5d3948.mp3",
+   "seconds": 1.26,
+   "sha256": "d2a6801f4dd9d26b42576119f2eb077bdb6db59997b6ad4e2d0f047298b91d82"
+  },
+  {
+   "text": "東",
+   "mp3": "audio/model/469e009b15a00cf1b3.mp3",
+   "seconds": 1.255,
+   "sha256": "d230f1eb3086c18b11de5a7af9b8bc9306d936e206c07fe8f3f400c0016e179a"
+  },
+  {
+   "text": "西",
+   "mp3": "audio/model/b9f0c815459caa83d4.mp3",
+   "seconds": 1.115,
+   "sha256": "42fa8dc40015735c5d670a07ac0dcd36e359fa364ed5b8ea4da0471eb0ff0448"
+  },
+  {
+   "text": "南",
+   "mp3": "audio/model/b2f94b1034506f3716.mp3",
+   "seconds": 1.16,
+   "sha256": "3531143f82236426af07eb669c138c5188a504f407390a64068263a76cbbd9d8"
+  },
+  {
+   "text": "北",
+   "mp3": "audio/model/01bc01b32975b903cf.mp3",
+   "seconds": 1.075,
+   "sha256": "6a4df887185e5a64f5aa1d74d5296c302b9a15cc9e11ef771f027caaa88c9ebf"
+  },
+  {
+   "text": "ここ",
+   "mp3": "audio/model/ff267cf7f05cfe5afe.mp3",
+   "seconds": 1.18,
+   "sha256": "0f72249779a7ff423fcec01ee7764f10a1a0b3fd34e371649d4ad16e5c651bfe"
+  },
+  {
+   "text": "そこ",
+   "mp3": "audio/model/238106e11a311af6cb.mp3",
+   "seconds": 1.255,
+   "sha256": "de957bb14d6a376d2eb00dbdca2aa8f1885831a74489e6100adfad394524eead"
+  },
+  {
+   "text": "あそこ",
+   "mp3": "audio/model/0b97164bfc367f43f5.mp3",
+   "seconds": 1.275,
+   "sha256": "4d33ad7d8aa1f76e8862df4095eb58ed526c7827f61316bc0ddcfffe63072fbe"
+  },
+  {
+   "text": "どこ",
+   "mp3": "audio/model/90cd87d006829630f9.mp3",
+   "seconds": 1.135,
+   "sha256": "6ca4630962461e89848e947060a1d49c34e773a803d666a25130f6d0171e1e8b"
+  },
+  {
+   "text": "これ",
+   "mp3": "audio/model/f0b5ecd06b9a3cd147.mp3",
+   "seconds": 1.1,
+   "sha256": "fd30c713d3a1a72cf669bd2b773ecfe73d6d4871b5ac23e54d0f4d8ef745c9cd"
+  },
+  {
+   "text": "それ",
+   "mp3": "audio/model/b3de9c302b3aa57928.mp3",
+   "seconds": 1.175,
+   "sha256": "7ffd51dd30ebb269000a3c8eb924c1701051ccc3d270154302c58ba4d96ece79"
+  },
+  {
+   "text": "あれ",
+   "mp3": "audio/model/c3fc1fc547e5003078.mp3",
+   "seconds": 1.04,
+   "sha256": "b38e61edead58cfaf65c1ae1487a52de6ee264977d575edc0731290454051ba6"
+  },
+  {
+   "text": "どれ",
+   "mp3": "audio/model/009b9f874df5741c77.mp3",
+   "seconds": 1.055,
+   "sha256": "d57b49dde5e4df57e13a876a7908d05d4e1b03194f0ef39522c0783ffe8c8d39"
+  },
+  {
+   "text": "この",
+   "mp3": "audio/model/fad04fc93bda68d100.mp3",
+   "seconds": 1.115,
+   "sha256": "8b98e4ece1dea6c911161de95a82a45cfa69514312904e3cb3129512773bdae8"
+  },
+  {
+   "text": "その",
+   "mp3": "audio/model/3673ecbb67987ccd78.mp3",
+   "seconds": 1.185,
+   "sha256": "49de9082eb726acc5037ce3d489a05c419d95872b2c6c76034b966e40627e271"
+  },
+  {
+   "text": "あの",
+   "mp3": "audio/model/abadd06eea1e892807.mp3",
+   "seconds": 1.05,
+   "sha256": "b7a2772c977a5f1e8a06208a8ed12fc659738adaa045bbadb83924c8fad6c71f"
+  },
+  {
+   "text": "どの",
+   "mp3": "audio/model/b7c91ae811f7c8d66f.mp3",
+   "seconds": 1.065,
+   "sha256": "c540d3026557fc1264bcb79ac7c4f53417c31ea6d448231e6126d809c1a03c66"
+  },
+  {
+   "text": "こちら",
+   "mp3": "audio/model/1c956b12c2ad6690e4.mp3",
+   "seconds": 1.285,
+   "sha256": "eeb6df53eea01af841a116760c93c3000f24d6b9c9a65dd155e36ac8d68f9900"
+  },
+  {
+   "text": "そちら",
+   "mp3": "audio/model/9bacbfbdc47392123c.mp3",
+   "seconds": 1.355,
+   "sha256": "3c4507a411cbcb812268933bc1e9e0f6c15c1389fb42268a502efcc7e32e7fbb"
+  },
+  {
+   "text": "あちら",
+   "mp3": "audio/model/f82dbe9c83e7f8b236.mp3",
+   "seconds": 1.215,
+   "sha256": "17fc90d1d88c4f2f9d8e0573c939af9fd57523ac9220fc395315a7bf72549753"
+  },
+  {
+   "text": "どちら",
+   "mp3": "audio/model/6521c442ace13d7699.mp3",
+   "seconds": 1.235,
+   "sha256": "45096466e57f960b0cc294cc4f9d8af6907154d75c09f1a81b29e155f1355cb0"
+  },
+  {
+   "text": "誰",
+   "mp3": "audio/model/47c9a42683e927d525.mp3",
+   "seconds": 1.055,
+   "sha256": "7800c93c9df5f4c80a12cc25740f0b73732ef2b76d8e1446bd1889d9ea788f0e"
+  },
+  {
+   "text": "どなた",
+   "mp3": "audio/model/1a79e99ce2997ca511.mp3",
+   "seconds": 1.21,
+   "sha256": "065562fa084d7e08d346b2d44758d19034abbeec0d840acb31a0d096c861d9cc"
+  },
+  {
+   "text": "何",
+   "mp3": "audio/model/3265cdd08afe9532de.mp3",
+   "seconds": 1.025,
+   "sha256": "41dff94be9baffdf577b3729b4d28b26acf1de7e2b332c077711a3fa174e83ef"
+  },
+  {
+   "text": "いつ",
+   "mp3": "audio/model/bb855b2edb8fa2185f.mp3",
+   "seconds": 1.035,
+   "sha256": "c47de3bc8fa144a8c8ad78bd4f2242fd5c098b3e0ae62b18f0a4bf206fbd8115"
+  },
+  {
+   "text": "いくら",
+   "mp3": "audio/model/fdf2c44a8af6990671.mp3",
+   "seconds": 1.23,
+   "sha256": "a207013e70b1d040064d725adc5312936b0a297efc0f33bb404d7691fcd0b277"
+  },
+  {
+   "text": "いくつ",
+   "mp3": "audio/model/0de5e66a19853fd36a.mp3",
+   "seconds": 1.175,
+   "sha256": "a194fed3ba29f46db696e8298e07e46014f9ac98e108b41362ea5835e8cebe04"
+  },
+  {
+   "text": "どんな",
+   "mp3": "audio/model/2bed9c60a6094841aa.mp3",
+   "seconds": 1.14,
+   "sha256": "4a2b5429045b70ff5fc3fb98a91d5206c51ad47c2a9842f9deeb808d9507a6f5"
+  },
+  {
+   "text": "どう",
+   "mp3": "audio/model/d1a5f020535e98da1f.mp3",
+   "seconds": 1.045,
+   "sha256": "add98b07d13dedfa0bea2a90ca2cc25c4af23e1a86b1357a62c7e576e5cf3325"
+  },
+  {
+   "text": "どうして",
+   "mp3": "audio/model/92c867289afe1c0a53.mp3",
+   "seconds": 1.275,
+   "sha256": "75bb2fb5aa2831a0b61f3973e0ba6255a81f5fa66fcc9ede284fc93b27f69d97"
+  },
+  {
+   "text": "どうやって",
+   "mp3": "audio/model/d5f6d866ef1462a140.mp3",
+   "seconds": 1.25,
+   "sha256": "d6f80792ca750abd1729603a3a4c09e03bd8bf3d5ae5fd328b659715343a6f07"
+  },
+  {
+   "text": "服",
+   "mp3": "audio/model/4cf80999c7ff0af595.mp3",
+   "seconds": 1.04,
+   "sha256": "25c230ce4824dcea5ad268ec3930deccd3e47f3bb6d65b56b5a5610f86dea0ff"
+  },
+  {
+   "text": "洋服",
+   "mp3": "audio/model/a98c65934226a9f2d8.mp3",
+   "seconds": 1.285,
+   "sha256": "d20603de92e64a237f6f67ff0e16d1fadfbe962f4431a89d52b540e38e154a04"
+  },
+  {
+   "text": "着物",
+   "mp3": "audio/model/2666d1b9cf1c418216.mp3",
+   "seconds": 1.225,
+   "sha256": "25045261aa61572e901828bbdd0a80738ee7823bc798eac39ae927f3c436daeb"
+  },
+  {
+   "text": "上着",
+   "mp3": "audio/model/90c2f28eb1d34796c6.mp3",
+   "seconds": 1.12,
+   "sha256": "249b40bc6640b2e9a706f0f208b1a49257e078728221a7cf7142375a1b863a11"
+  },
+  {
+   "text": "コート",
+   "mp3": "audio/model/f5536ab4b93e05084a.mp3",
+   "seconds": 1.215,
+   "sha256": "4cd3266799a2cfd4c9926ce9dce7905bb3895791588c730430634f4c5f4a9309"
+  },
+  {
+   "text": "ジャケット",
+   "mp3": "audio/model/9473f8c11a819d6063.mp3",
+   "seconds": 1.4,
+   "sha256": "5c18fa3fb64d02edb6530570ac7d1394a91086f50c4194ca3b6150f4e40855f9"
+  },
+  {
+   "text": "シャツ",
+   "mp3": "audio/model/7743063061270e9aaa.mp3",
+   "seconds": 1.185,
+   "sha256": "0ab09184abefb3034abf5834de88db32238edea70e613241d234fb790a2d6776"
+  },
+  {
+   "text": "Tシャツ",
+   "mp3": "audio/model/a25b9d03455bab7d7b.mp3",
+   "seconds": 1.305,
+   "sha256": "2b2eca13d8ccc6d9b0c698980215140e5eb46154340e4e56648bb4974fc5846b"
+  },
+  {
+   "text": "セーター",
+   "mp3": "audio/model/c0759f1e6952647fab.mp3",
+   "seconds": 1.405,
+   "sha256": "705c856726c1c0cb232869b3214244c3c9c475bd4fe8483bb9594e22b51f9aec"
+  },
+  {
+   "text": "ズボン",
+   "mp3": "audio/model/ab03128193e6f72724.mp3",
+   "seconds": 1.1,
+   "sha256": "820af30ba542bbe758aea205bf255c883ff62563fa312ff92ac118ca7461425d"
+  },
+  {
+   "text": "スカート",
+   "mp3": "audio/model/1d0f55de951bfbf134.mp3",
+   "seconds": 1.4,
+   "sha256": "4ec2420029624da56b3a88c24a7f9514dd6c73970ace59a44689234afe805564"
+  },
+  {
+   "text": "ワンピース",
+   "mp3": "audio/model/532d19d45f49a9931f.mp3",
+   "seconds": 1.42,
+   "sha256": "4d2689a13d46b4e022d6af03b57c7cfc181ee78f67d083a3099b72ed4c941e63"
+  },
+  {
+   "text": "靴",
+   "mp3": "audio/model/40a2391a45d943bf50.mp3",
+   "seconds": 1.045,
+   "sha256": "010f839675430d1d7c4c05f457b0a213924c8b365d26f72aafe389a17fb93ad9"
+  },
+  {
+   "text": "靴下",
+   "mp3": "audio/model/8fa6a9ad072be3c5bf.mp3",
+   "seconds": 1.37,
+   "sha256": "0d4b6d28e7857a16dfca68bdc9157abf56bbb5f61e82eaeb6c35d4ce83984b95"
+  },
+  {
+   "text": "スリッパ",
+   "mp3": "audio/model/7067c8ba3c9abf82f4.mp3",
+   "seconds": 1.39,
+   "sha256": "7c80cd5c3e9b390a4368e56b5f578f16f64754d278b7eb2523e5f13d85c7585c"
+  },
+  {
+   "text": "帽子",
+   "mp3": "audio/model/f045b9ca8f63f35d8c.mp3",
+   "seconds": 1.18,
+   "sha256": "bfc0df2e28ec3bbf9f42eceedac5c0cc6fadb2c2a415cf5e249668ecd4fa2a90"
+  },
+  {
+   "text": "眼鏡",
+   "mp3": "audio/model/48aa98edfe4507c060.mp3",
+   "seconds": 1.215,
+   "sha256": "364a7ac0f44d403f13895e0740e3651146846c9ec9ca0e5f0d13f67c9d8d0d90"
+  },
+  {
+   "text": "ネクタイ",
+   "mp3": "audio/model/156bae824844fc6292.mp3",
+   "seconds": 1.3,
+   "sha256": "268d99fe9fc44607332b034dfcce38a59381d928fc379501f774512c1b6bd4d8"
+  },
+  {
+   "text": "サイズ",
+   "mp3": "audio/model/4c14fd476de3b66d18.mp3",
+   "seconds": 1.245,
+   "sha256": "27a9b89c41fd13db300c28245fcd18c77ba48f09e3943858a6dc21dbb2adb8a2"
+  },
+  {
+   "text": "色",
+   "mp3": "audio/model/2b3611f71ddd36fdfa.mp3",
+   "seconds": 1.04,
+   "sha256": "7c9eaa99f829b2790769be71244dbdecd689385d284167b5d69e1440f081d1f7"
+  },
+  {
+   "text": "赤",
+   "mp3": "audio/model/d6765296ee89e6a046.mp3",
+   "seconds": 1.115,
+   "sha256": "21f88ea267491a0bb05c1c4a4bc74789913f2d33a71d66267a2e60dca0ac3ef8"
+  },
+  {
+   "text": "白",
+   "mp3": "audio/model/3366645622a780903c.mp3",
+   "seconds": 1.185,
+   "sha256": "d0992ba8096e8215b531e66d6537b57e2a01d39c2bf4d2b2fbf903bb54cf2331"
+  },
+  {
+   "text": "黒",
+   "mp3": "audio/model/680105f7f1c8587dc6.mp3",
+   "seconds": 1.1,
+   "sha256": "6c8e9a64f970ce58551383b53ea33c97be88b9dead7b71027bc9925526ae9b29"
+  },
+  {
+   "text": "キイロ",
+   "mp3": "audio/model/9e22d18b270a8ce588.mp3",
+   "seconds": 1.08,
+   "sha256": "e57abbf54d82fa058f6020c513d4163b3457a055199f89b519a4d2b2bf49a94a"
+  },
+  {
+   "text": "緑",
+   "mp3": "audio/model/005c047dbb3dccbaeb.mp3",
+   "seconds": 1.135,
+   "sha256": "f8da0fa2bc5ba247732646a2cfaeb9dc8b08a8728f5f3a8ae872cf8730c6d015"
+  },
+  {
+   "text": "茶色",
+   "mp3": "audio/model/562810d8ec07a51ffd.mp3",
+   "seconds": 1.235,
+   "sha256": "469da86e7ad69b0a0a42a008dee31a301284937339f8a8586f24ffa25f9c75b3"
+  },
+  {
+   "text": "お金",
+   "mp3": "audio/model/90d5e37ab1e7632029.mp3",
+   "seconds": 1.245,
+   "sha256": "e8e45844ad055ec44b65da3af964f3abcf1fc966f6ded28b321055fa14fc4451"
+  },
+  {
+   "text": "円",
+   "mp3": "audio/model/08002c6675f7436cb3.mp3",
+   "seconds": 0.88,
+   "sha256": "67e162ce3f58908b5bb62f049f290ad93b0e457eeef7732663db2608a74fb26c"
+  },
+  {
+   "text": "お釣り",
+   "mp3": "audio/model/9e18b24236e4406564.mp3",
+   "seconds": 1.155,
+   "sha256": "2530d23ef3fb58b8a74a48ace8a0b425dec85fb69e88eb72891b36db7558dfef"
+  },
+  {
+   "text": "値段",
+   "mp3": "audio/model/801822e401214935d2.mp3",
+   "seconds": 1.06,
+   "sha256": "f5c09ca93ffe13709b038e2cc25befa141110a4d84982f5de9c92204438e3ce1"
+  },
+  {
+   "text": "買い物",
+   "mp3": "audio/model/1665c269b36376e0f4.mp3",
+   "seconds": 1.34,
+   "sha256": "86723fb0d3c409b690f87926cbeab535b3c3b5a99f3cb1708244c0bf6de0e987"
+  },
+  {
+   "text": "レジ",
+   "mp3": "audio/model/10ac27144ef7c4241d.mp3",
+   "seconds": 1.04,
+   "sha256": "a79108ce4b203d15e11d90837610a01f13cfd1b7d16f197d5888193c4247e867"
+  },
+  {
+   "text": "レシート",
+   "mp3": "audio/model/64cd5ccb6107a37287.mp3",
+   "seconds": 1.355,
+   "sha256": "ade9902e9fcf66e72c35634c65687ef705e6ec08f6dd61e8fdb9f94803812d9c"
+  },
+  {
+   "text": "天気",
+   "mp3": "audio/model/bc79d84d3df7763a5a.mp3",
+   "seconds": 1.18,
+   "sha256": "f446fe29f10bd13abd7c05142758319296b3da22240bed0dcea1506bd6a1930f"
+  },
+  {
+   "text": "晴れ",
+   "mp3": "audio/model/7551041af2511c50aa.mp3",
+   "seconds": 1.105,
+   "sha256": "42332c0940b482ae96570bd6ec5a8b8a435d9c17fc3ce24b79eef67913249f4c"
+  },
+  {
+   "text": "曇り",
+   "mp3": "audio/model/e7fab4605a71501b4c.mp3",
+   "seconds": 1.155,
+   "sha256": "0c09dbbfdde14139f7c2252cc09f2d95d13ec1dff558698e23952800209aa06a"
+  },
+  {
+   "text": "雨",
+   "mp3": "audio/model/124d60580dfa9072db.mp3",
+   "seconds": 1.06,
+   "sha256": "0a8822d41881aa8084366a02c2000f4b478b8acb6578bcb6fe2819c7e4ce8058"
+  },
+  {
+   "text": "雪",
+   "mp3": "audio/model/53058fe2e03c00d93c.mp3",
+   "seconds": 1.1,
+   "sha256": "083a56ffb1b65ee5f14c0ae6ffb16e3fa661704eaf1bd0a33f2e7949efef0b0d"
+  },
+  {
+   "text": "風",
+   "mp3": "audio/model/b4478e3308e0367270.mp3",
+   "seconds": 1.14,
+   "sha256": "1019fa151ba84347f67ff8c50b000e3e13b7705d2e981b412b3951d33a656100"
+  },
+  {
+   "text": "空",
+   "mp3": "audio/model/2f8267a89ad55e6b6c.mp3",
+   "seconds": 1.175,
+   "sha256": "c25ac81049589daa10aedb2362a896dc4854de782cc874168e3a6b7ad5442340"
+  },
+  {
+   "text": "雲",
+   "mp3": "audio/model/1d67795a2e073fcd16.mp3",
+   "seconds": 1.12,
+   "sha256": "eefb4b1f48fac4485400d7496d6efd2befe73a0d96fae645dbd06b2c47060279"
+  },
+  {
+   "text": "星",
+   "mp3": "audio/model/83e9c51b3d7ade97d5.mp3",
+   "seconds": 1.15,
+   "sha256": "268ae658ce4fa63aa154f551592aaadc8764ba297abe7abd2d1a484db7b7c73a"
+  },
+  {
+   "text": "月",
+   "mp3": "audio/model/1625179badc027f0d0.mp3",
+   "seconds": 1.06,
+   "sha256": "db5a3d0544127e93209b4a1d4816976623f5fadd44471ce2a76c1ad4db960df7"
+  },
+  {
+   "text": "太陽",
+   "mp3": "audio/model/c11aab85ea0369c2b5.mp3",
+   "seconds": 1.28,
+   "sha256": "909369e5bbfb8c64c43d677a3074a9d631d444618c4d365f00324781f8819156"
+  },
+  {
+   "text": "春",
+   "mp3": "audio/model/b3c33b7abaf01360a7.mp3",
+   "seconds": 1.04,
+   "sha256": "14ada8353efc60970e9a2b3638bc6ee76628f13912ab577a4b6bf3f0f3279c6c"
+  },
+  {
+   "text": "夏",
+   "mp3": "audio/model/8482432c0274b8eeff.mp3",
+   "seconds": 1.07,
+   "sha256": "461d6671351a2ea6a8f3541d51876ee976cb41589f437d6a9eaac8f1e2eef887"
+  },
+  {
+   "text": "秋",
+   "mp3": "audio/model/5a2e5e4b12a42eb015.mp3",
+   "seconds": 1.045,
+   "sha256": "8d778d9b651dc53d49214787b47e718538ebc029fcba1840258b47232f16d64a"
+  },
+  {
+   "text": "冬",
+   "mp3": "audio/model/0868fbc8c0bd7ea340.mp3",
+   "seconds": 1.045,
+   "sha256": "884d2bca100e791e45c682beec50fe1b5519d250a379ba4cc12efc5de00843a8"
+  },
+  {
+   "text": "季節",
+   "mp3": "audio/model/666d0207575180f162.mp3",
+   "seconds": 1.28,
+   "sha256": "80fc967fd9934270beae57841e2a869777ddade6698a64e3ea0995a9c4a35404"
+  },
+  {
+   "text": "花",
+   "mp3": "audio/model/b0a1eab5f902df0305.mp3",
+   "seconds": 1.115,
+   "sha256": "d14939869efce88a428905210abd9cc785f1be3bc7f9d3fcd889a3e97eb2333e"
+  },
+  {
+   "text": "木",
+   "mp3": "audio/model/9213ab05890bafa223.mp3",
+   "seconds": 0.915,
+   "sha256": "08798b76cfa20c68c2430a06935ed6e7941d22f34bcfade1f676f69223c7ddd1"
+  },
+  {
+   "text": "草",
+   "mp3": "audio/model/91b246b5dbc05480de.mp3",
+   "seconds": 1.14,
+   "sha256": "9f402a68bd367dbce15fa1ec49ca360f261ea241cf0082e9ba20290f20fa221d"
+  },
+  {
+   "text": "森",
+   "mp3": "audio/model/5f8e490558897efa49.mp3",
+   "seconds": 1.01,
+   "sha256": "62508039a930eaf94d74aa7465fef063a1708266153a2e04131930ce29965f2a"
+  },
+  {
+   "text": "池",
+   "mp3": "audio/model/3342f4fb437f82a886.mp3",
+   "seconds": 1.115,
+   "sha256": "3cfbb63e42276f8009afe353e1b7086676352489afe84d1614be96cfd6f0a4f1"
+  },
+  {
+   "text": "石",
+   "mp3": "audio/model/e6df66d46112600ca9.mp3",
+   "seconds": 1.06,
+   "sha256": "b2ff1ac79f461fbf37b415741234e77866a98db21c611b2e4edc189db029338f"
+  },
+  {
+   "text": "動物",
+   "mp3": "audio/model/76ec6b1487e7abe0c5.mp3",
+   "seconds": 1.275,
+   "sha256": "b8ee776cf9f8e03d841de17e78a05abc31508c3d6f220a074299480e5f61683a"
+  },
+  {
+   "text": "鳥",
+   "mp3": "audio/model/8754cc62cbb1bcee9e.mp3",
+   "seconds": 1.01,
+   "sha256": "9afb3b12e235c6a8e1da76f4436f96482148b89f1665db681e46b9dc3a7bfc83"
+  },
+  {
+   "text": "牛",
+   "mp3": "audio/model/a7bee35f18c1c78246.mp3",
+   "seconds": 1.06,
+   "sha256": "c9c353dc0d14a669835790a9cf897584c5a933653cec8ee4ec7ab82e7682006a"
+  },
+  {
+   "text": "馬",
+   "mp3": "audio/model/9113e4f37ce44ef6ac.mp3",
+   "seconds": 1.06,
+   "sha256": "e8c0ec44fe3895c3a087bda88e8bbfb5c5d82a0ec1ad29f170052f7a24c8b4c9"
+  },
+  {
+   "text": "虫",
+   "mp3": "audio/model/0897f429729130c43a.mp3",
+   "seconds": 1.115,
+   "sha256": "ba8ed9d026678b20bb027ddfa8e548e7aa2fbb9de283d183620a7b1613f42462"
+  },
+  {
+   "text": "桜",
+   "mp3": "audio/model/0399f14c7b5b792434.mp3",
+   "seconds": 1.37,
+   "sha256": "588040124ddc6fc50ffb6d3a68fdef0f69b821ddc418d3b14561290a18608171"
+  },
+  {
+   "text": "葉",
+   "mp3": "audio/model/bde3fe444e2e6accf0.mp3",
+   "seconds": 0.98,
+   "sha256": "4144739b74cda0dfed6de6c4cbd686c647503e63871f59e8a0b822755af72e0b"
+  },
+  {
+   "text": "体",
+   "mp3": "audio/model/d08d660b7de4e2314d.mp3",
+   "seconds": 1.22,
+   "sha256": "e2aea64af63d7ac282cc5bdc1a505e8e3bcd084d965ca4e1b47adca22e1c132a"
+  },
+  {
+   "text": "頭",
+   "mp3": "audio/model/917540c6475c944888.mp3",
+   "seconds": 1.205,
+   "sha256": "ce20d7c0a857d9e93d192159b9a9b6227624cee78eb56b7f48ccc1faf627f5f0"
+  },
+  {
+   "text": "顔",
+   "mp3": "audio/model/1021854feee3533822.mp3",
+   "seconds": 1.095,
+   "sha256": "1812453c3695eff65c1e29aa8dae13873ec22504fdfe42700e1227ad566f39f4"
+  },
+  {
+   "text": "鼻",
+   "mp3": "audio/model/531285b0b549554a70.mp3",
+   "seconds": 1.115,
+   "sha256": "d14939869efce88a428905210abd9cc785f1be3bc7f9d3fcd889a3e97eb2333e"
+  },
+  {
+   "text": "口",
+   "mp3": "audio/model/037bb71227fae84821.mp3",
+   "seconds": 1.045,
+   "sha256": "370e5be2695e51b74b55372bda82190767807f61da62cc809a10b070495f4be2"
+  },
+  {
+   "text": "歯",
+   "mp3": "audio/model/dc69a58645422d69be.mp3",
+   "seconds": 0.98,
+   "sha256": "4144739b74cda0dfed6de6c4cbd686c647503e63871f59e8a0b822755af72e0b"
+  },
+  {
+   "text": "首",
+   "mp3": "audio/model/6b648d7bd1e4fed968.mp3",
+   "seconds": 1.055,
+   "sha256": "ea3703b89e9d3403a4055649abddeb4a5a49e5b7b2a72d2b9d4d9e0a3805fd11"
+  },
+  {
+   "text": "肩",
+   "mp3": "audio/model/65c45a308b863f0149.mp3",
+   "seconds": 1.13,
+   "sha256": "2c45a3cc6e293fb4ba43a6a450418b503f2722adf328cdeaf1332ddb9301d4e4"
+  },
+  {
+   "text": "腕",
+   "mp3": "audio/model/9372daed0fd675389c.mp3",
+   "seconds": 1.045,
+   "sha256": "60c3d48b3e2747b3328d1b5d9bfb058422975981bf5101bcf25654a90affbea9"
+  },
+  {
+   "text": "指",
+   "mp3": "audio/model/0c806d3c7818c5a108.mp3",
+   "seconds": 1.045,
+   "sha256": "d4cb5a0ec5be5ccf7afbb6f3598dc40e55efb6b36bf3d61e567c62efa357914c"
+  },
+  {
+   "text": "胸",
+   "mp3": "audio/model/86d15422543b83879c.mp3",
+   "seconds": 1.085,
+   "sha256": "25610d65b09407b7874520d49c376a49cd01a4f7cfe5cec385bc920bb2b67a23"
+  },
+  {
+   "text": "背中",
+   "mp3": "audio/model/86d306ae2b388974a3.mp3",
+   "seconds": 1.38,
+   "sha256": "48a9e29f54b3008ec5056e2554c7060a7acb9765ae58e97ea1e0d7e2c918b4d2"
+  },
+  {
+   "text": "お腹",
+   "mp3": "audio/model/4d6345aaf589779570.mp3",
+   "seconds": 1.26,
+   "sha256": "3bf87c799ceff06ab574a1237413356d588cff5f2c22550ecaecb55a863d1782"
+  },
+  {
+   "text": "膝",
+   "mp3": "audio/model/8bd399afbac971b93d.mp3",
+   "seconds": 1.14,
+   "sha256": "fc496448f055bacc1e2acbb7eb08cc22c1a79e086fb5692e704212d51cd24adf"
+  },
+  {
+   "text": "髪",
+   "mp3": "audio/model/ec235ef81f73362dcc.mp3",
+   "seconds": 1.065,
+   "sha256": "229b2024b24a202be177e4aab97b1328bcab6502688bf14894b327540401a29f"
+  },
+  {
+   "text": "声",
+   "mp3": "audio/model/693e132f27eb39e775.mp3",
+   "seconds": 1.09,
+   "sha256": "0f9b28e7a313063585f45ec5ad2aeb4dd53961899e5acb2fba6cc2822422455e"
+  },
+  {
+   "text": "音",
+   "mp3": "audio/model/bec69dd92eb8382337.mp3",
+   "seconds": 1.06,
+   "sha256": "4612db53e95a2676663916384a4b074e545f9a8879237dc0f0f2d93b180cfb69"
+  },
+  {
+   "text": "病気",
+   "mp3": "audio/model/a67e19650326efd857.mp3",
+   "seconds": 1.16,
+   "sha256": "573c1aed7979895b50e6ed559f69ddd40cc996e42e63339056d509de5a6cb9e4"
+  },
+  {
+   "text": "風邪",
+   "mp3": "audio/model/0158708671567dffc4.mp3",
+   "seconds": 1.14,
+   "sha256": "1019fa151ba84347f67ff8c50b000e3e13b7705d2e981b412b3951d33a656100"
+  },
+  {
+   "text": "熱",
+   "mp3": "audio/model/34ceaffd8849892915.mp3",
+   "seconds": 1.07,
+   "sha256": "05079e830d44be03a7ccb268f22576029f4a04692797ee394a23f37d05a821b3"
+  },
+  {
+   "text": "薬",
+   "mp3": "audio/model/bcff2c6f93b451c059.mp3",
+   "seconds": 1.165,
+   "sha256": "b61b570121b195abe3a71646d281420c058cbdf6ca13bd0a315aeeb7bce1a7a9"
+  },
+  {
+   "text": "元気",
+   "mp3": "audio/model/7fc6e83611c67ab496.mp3",
+   "seconds": 1.175,
+   "sha256": "999fc5a4a47aabfac86aa46d909e700e52f1debd1223573852aea060f5329e21"
+  },
+  {
+   "text": "大丈夫",
+   "mp3": "audio/model/569f2d21da61db3053.mp3",
+   "seconds": 1.35,
+   "sha256": "c57bbb2148ab28fad0e32b97a39298cec9f4893a7acb666cbf7f0e33ea38e255"
+  },
+  {
+   "text": "痛い",
+   "mp3": "audio/model/3460ae1de30fe20f16.mp3",
+   "seconds": 1.115,
+   "sha256": "2c28836b7a33ddb9cc9141c99737a5504ab82a76978385fa9f97cf99fa342bbd"
+  },
+  {
+   "text": "忙しい",
+   "mp3": "audio/model/20c0b1fea4e0e453dc.mp3",
+   "seconds": 1.45,
+   "sha256": "f3652169fb94acbcf086ee2ec8b53b1dff859d89b42bd80b30254f4cc912dcf1"
+  },
+  {
+   "text": "眠い",
+   "mp3": "audio/model/6eff6abc9f08c8a7f1.mp3",
+   "seconds": 1.14,
+   "sha256": "63e3e766ab6eeb9d24dda5c8307fee1573f918d43a284457bd5325ce048ff531"
+  },
+  {
+   "text": "気持ち",
+   "mp3": "audio/model/6f6dff13602aaf26df.mp3",
+   "seconds": 1.215,
+   "sha256": "51196f180d4293a6c1f4b53f8ee68e553d198b5c96878452194fd163e01a90cc"
+  },
+  {
+   "text": "起きる",
+   "mp3": "audio/model/13b5cd292d16bcbefe.mp3",
+   "seconds": 1.17,
+   "sha256": "68c54d6403bfeab8abf15304267a823fb2914989d00828ff5f51d875ee254d32"
+  },
+  {
+   "text": "寝る",
+   "mp3": "audio/model/40f9dfc77994df9123.mp3",
+   "seconds": 1.01,
+   "sha256": "23d96bdb2b44f9e40e02363652763023e5b501e18f68b06b9e111c72f2823d04"
+  },
+  {
+   "text": "洗う",
+   "mp3": "audio/model/bbe0499c0e910f0ecd.mp3",
+   "seconds": 1.095,
+   "sha256": "1a8372344d7b6b6e9f18c63011a69ef38427470e065e3c55295b7b2a0e0fc6b5"
+  },
+  {
+   "text": "磨く",
+   "mp3": "audio/model/b55da9d3e772721c73.mp3",
+   "seconds": 1.215,
+   "sha256": "7256c353849d2e0d8d2aa8a003769805dccbf5e697834bc2ba101268720a1d65"
+  },
+  {
+   "text": "食べる",
+   "mp3": "audio/model/2b7ce3887f50f5f184.mp3",
+   "seconds": 1.135,
+   "sha256": "bad0834f0624af199449ccaa7a323f0ea5e56b6c8c3ef74930bd084f955555ec"
+  },
+  {
+   "text": "飲む",
+   "mp3": "audio/model/5706ea39cdd0272c46.mp3",
+   "seconds": 1.03,
+   "sha256": "52880fde9be1758eda87ca3bf6aa6dc4ea3f13593b145d34795da069ba22039c"
+  },
+  {
+   "text": "着る",
+   "mp3": "audio/model/63f5f9f7dc226ad94a.mp3",
+   "seconds": 1.04,
+   "sha256": "f4dde2adff680dcbde70c0d4f0029066da35266077e5c014414e0f0e79291ec6"
+  },
+  {
+   "text": "脱ぐ",
+   "mp3": "audio/model/3edfbddc42a0d2d514.mp3",
+   "seconds": 1.025,
+   "sha256": "189c04b0ae0f5a8bffe69ec7ae0d676c6a78261c7ccb70b93b450971c080e221"
+  },
+  {
+   "text": "履く",
+   "mp3": "audio/model/29e6ad04e6cb9768ac.mp3",
+   "seconds": 1.115,
+   "sha256": "72ad23c9d5d5d9454050d15957b346a5219d0c38cce4b92f37f3fe0e957e7677"
+  },
+  {
+   "text": "かぶる",
+   "mp3": "audio/model/3da0ec3ca299c8651c.mp3",
+   "seconds": 1.17,
+   "sha256": "3d3913693a58e09e558e0c68b6deb571c9821b98c95f1a2194c1e857a2b2496e"
+  },
+  {
+   "text": "出かける",
+   "mp3": "audio/model/6fffaff012d15f54e2.mp3",
+   "seconds": 1.385,
+   "sha256": "dd04fef357f7980aa6ebc821f70d440b894bf03ffedc535d07c8cc9d4f3e456f"
+  },
+  {
+   "text": "行く",
+   "mp3": "audio/model/d74a571ffab4df17d5.mp3",
+   "seconds": 1.045,
+   "sha256": "2d7b1bfe5e61ac9b6ae4c4f8f3b6fb6b6180c9c4b85ffeaf1b09ee2483d6ffc5"
+  },
+  {
+   "text": "来る",
+   "mp3": "audio/model/792ec616b4c0fa018b.mp3",
+   "seconds": 1.04,
+   "sha256": "0cb573b2c5221b5cc4a3cde1dc68ce92aacc5c1ce01138ae0c71be0608fe156d"
+  },
+  {
+   "text": "帰る",
+   "mp3": "audio/model/1b8a0294850ce43832.mp3",
+   "seconds": 1.14,
+   "sha256": "109d2f5b5f898922a9222e0d56ab56c8d7350e8d61a9b270c5aee444b2397b41"
+  },
+  {
+   "text": "歩く",
+   "mp3": "audio/model/58a8e165ae06343a63.mp3",
+   "seconds": 1.175,
+   "sha256": "d97b1b834e9d832a29705a17e01fed9d852eac84405d455cbdd26caed3fe3f89"
+  },
+  {
+   "text": "走る",
+   "mp3": "audio/model/d3e9afc7dbf412bd69.mp3",
+   "seconds": 1.23,
+   "sha256": "102eee9af5228590196ce7456f8b4da00eb5eb9c4fb01735770de1cdd6b9cae0"
+  },
+  {
+   "text": "乗る",
+   "mp3": "audio/model/612fd30f3066591421.mp3",
+   "seconds": 1.01,
+   "sha256": "251cef426172435573fc679086298d48706f45c4cd228f1d75d4a835c338c552"
+  },
+  {
+   "text": "降りる",
+   "mp3": "audio/model/f79e924f15a77cb3e3.mp3",
+   "seconds": 1.1,
+   "sha256": "f2985a69ceae4abe8eb0d1fdbcf5dc05ae59cb9dc6b409459933d2fd491ea9e4"
+  },
+  {
+   "text": "入る",
+   "mp3": "audio/model/29304473e83fd87d47.mp3",
+   "seconds": 1.14,
+   "sha256": "9abeddbc8c0e906f99d94c965d0842ddd0c97b4f075aa098637381ca4af1a0fc"
+  },
+  {
+   "text": "出る",
+   "mp3": "audio/model/a7b8f4b31985e053fb.mp3",
+   "seconds": 0.99,
+   "sha256": "f23f7d4aee478f9dbf9fa5924ca3797c8d95453575c5eb2de667ba73aef0a604"
+  },
+  {
+   "text": "通う",
+   "mp3": "audio/model/39bf7e071782fa3a9d.mp3",
+   "seconds": 1.15,
+   "sha256": "09a336282ac463bb9961fabd895dd104e849916d21c1145464aa9da5e69069cb"
+  },
+  {
+   "text": "働く",
+   "mp3": "audio/model/3fb88915d4c8d74943.mp3",
+   "seconds": 1.375,
+   "sha256": "1a10da7b7f9e85a84e31fea60772a44115643ec0243f223b066ca8c80799efef"
+  },
+  {
+   "text": "休む",
+   "mp3": "audio/model/83bbb091293247ac6a.mp3",
+   "seconds": 1.24,
+   "sha256": "dc3ca3dfe1ea53113798588a24fd3236332579d487e4de3e4af155c955431739"
+  },
+  {
+   "text": "立つ",
+   "mp3": "audio/model/80f3b5dd02da438b67.mp3",
+   "seconds": 1.07,
+   "sha256": "d1884f60739be3f91ea06355fc34220c5d070fbe89d82becde67227b0d080b8a"
+  },
+  {
+   "text": "座る",
+   "mp3": "audio/model/bbb6f439a1438cd9bf.mp3",
+   "seconds": 1.195,
+   "sha256": "9ff169a104d991b6a12543dcc48635ba3a6644b08cca193bd1c44b5e2bb6b015"
+  },
+  {
+   "text": "待つ",
+   "mp3": "audio/model/522bf697a5f81f403a.mp3",
+   "seconds": 1.07,
+   "sha256": "540ca1321ae78780b420476e9218d4fecb603d91d6874bbcf25e623ff698638c"
+  },
+  {
+   "text": "会う",
+   "mp3": "audio/model/edd39040783426efa7.mp3",
+   "seconds": 0.94,
+   "sha256": "c8c6361060980c28b71dba848ffb2de50b04963396cdeb3023b5502f47fa9448"
+  },
+  {
+   "text": "住む",
+   "mp3": "audio/model/588a430883d616df59.mp3",
+   "seconds": 1.135,
+   "sha256": "5eb7bd799cecabab145e8161865d415192d42028ad46ec0cf82f0ec6547d37e7"
+  },
+  {
+   "text": "掃除する",
+   "mp3": "audio/model/b5fb6634b41982c006.mp3",
+   "seconds": 1.38,
+   "sha256": "243536952a92ae98ee91236ddd23ac5d4f55b3aad968a93cc1f3b5aad05a9944"
+  },
+  {
+   "text": "洗濯する",
+   "mp3": "audio/model/a1bc72157a97c0a0ff.mp3",
+   "seconds": 1.515,
+   "sha256": "ad04867bf3aefee2af5b426d105a8df17045673467d11efdcb92e5a608133f16"
+  },
+  {
+   "text": "浴びる",
+   "mp3": "audio/model/39e1efc129f5a5be0d.mp3",
+   "seconds": 1.12,
+   "sha256": "b953cb7287606e474a9de8a7b40a453842ed4d00edad554f169a427759c04f33"
+  },
+  {
+   "text": "読む",
+   "mp3": "audio/model/818417a13955f3a116.mp3",
+   "seconds": 1.05,
+   "sha256": "e0680995f0f4b9f6ba29ce676a69e9c3248a537950197b4631e572655cbea868"
+  },
+  {
+   "text": "書く",
+   "mp3": "audio/model/9eee51e1e354944978.mp3",
+   "seconds": 1.115,
+   "sha256": "6fdfd4b5aebe078632713bee5ca2686034b7177051d7bd79bfe0973881b51029"
+  },
+  {
+   "text": "聞く",
+   "mp3": "audio/model/d9291ccba400db30a7.mp3",
+   "seconds": 1.035,
+   "sha256": "5848330b0d15a3d5c0bded3cbd60d7ee459710ed64f9b9bd6a954b126bb4185e"
+  },
+  {
+   "text": "話す",
+   "mp3": "audio/model/ef622501f5942f95c4.mp3",
+   "seconds": 1.275,
+   "sha256": "237d30587e8bcb03e8e16c5d0a7f4f1fa752f1f238d6a407913051091d9fc09c"
+  },
+  {
+   "text": "言う",
+   "mp3": "audio/model/969e48c732cbc1c7a3.mp3",
+   "seconds": 0.94,
+   "sha256": "b7ea16652c06aa831123429a1457c824c9c0270160ddb08ddc30fb26ae97a299"
+  },
+  {
+   "text": "言葉",
+   "mp3": "audio/model/e88845352db979c346.mp3",
+   "seconds": 1.265,
+   "sha256": "0345d090ab262c7102ff75b5b89ed97b039bd79a283646f7e5caff46cb6dca7d"
+  },
+  {
+   "text": "日本語",
+   "mp3": "audio/model/77710aedc74ecfa336.mp3",
+   "seconds": 1.355,
+   "sha256": "617aec2d2193a1c133931c2a57eed0f460d92fda8a57d233ea174e94b1f2203e"
+  },
+  {
+   "text": "英語",
+   "mp3": "audio/model/57b8fc274f106bc64a.mp3",
+   "seconds": 1.165,
+   "sha256": "5a8e311e22a1e41d54f0306823127e68899461cd02c2ac63beaac64cd48368e9"
+  },
+  {
+   "text": "中国語",
+   "mp3": "audio/model/01e048ed6dc12bdb17.mp3",
+   "seconds": 1.55,
+   "sha256": "bb48d162bbfee89f3ba463cea476590326d773e3e70a7d4fe732d0c0d8277ea2"
+  },
+  {
+   "text": "漢字",
+   "mp3": "audio/model/c6d297713595d2f512.mp3",
+   "seconds": 1.165,
+   "sha256": "a92aca7b22a7335e89062c68e6b9fd344b4348362d6dbe2c291a57c75b211347"
+  },
+  {
+   "text": "ひらがな",
+   "mp3": "audio/model/3d595f223c93d76186.mp3",
+   "seconds": 1.34,
+   "sha256": "22f58119339f543b03b1c08f48dc6960538a67a95e329c5b27e6cadaf8b72a61"
+  },
+  {
+   "text": "カタカナ",
+   "mp3": "audio/model/82c79cbaee7ce41601.mp3",
+   "seconds": 1.46,
+   "sha256": "ffb0c36373f3bc6231057f791b3649e836e0b22c7602501baf8f83e3412b8cda"
+  },
+  {
+   "text": "字",
+   "mp3": "audio/model/c55038b272b109b8bf.mp3",
+   "seconds": 0.915,
+   "sha256": "aeac45972598c9b3cde7bb06c6f04037047e42fc433f9ba4d3328e5e64e8cfbe"
+  },
+  {
+   "text": "意味",
+   "mp3": "audio/model/80c9b3e4254a98136a.mp3",
+   "seconds": 1.0,
+   "sha256": "94e6c5930639760e973a70092caaa4c6e85fcdafd708ad84676702df4bec5de4"
+  },
+  {
+   "text": "読み方",
+   "mp3": "audio/model/8216ec1e59d3a0d044.mp3",
+   "seconds": 1.45,
+   "sha256": "8f9ffc567cbb58ab7f38093f0eaea3cf3ad39c6f617fc55d8b018c0fcaf84756"
+  },
+  {
+   "text": "使う",
+   "mp3": "audio/model/12413235d333fe1101.mp3",
+   "seconds": 1.175,
+   "sha256": "c6bb4657fc58253362ed1a45486bde7073506110705c06ad083bc6e15c37bc89"
+  },
+  {
+   "text": "習う",
+   "mp3": "audio/model/15af2eef02804a6484.mp3",
+   "seconds": 1.115,
+   "sha256": "8eb443574eac4d0e300192eda9cbe0bb8e1c5d285df2567e4f13c954762bfe61"
+  },
+  {
+   "text": "教える",
+   "mp3": "audio/model/b6a3c3ae077530dd33.mp3",
+   "seconds": 1.205,
+   "sha256": "52979b5e6247335d8762d0a2d3b54ebc05ff16f7160f2779877e6042c97facb9"
+  },
+  {
+   "text": "覚える",
+   "mp3": "audio/model/cefca9281425300f20.mp3",
+   "seconds": 1.22,
+   "sha256": "047dff5c4f0182edd08ff5bf2e030ac0092654be6b048296a8455bf09ec874ac"
+  },
+  {
+   "text": "忘れる",
+   "mp3": "audio/model/2a438695d5f52d1043.mp3",
+   "seconds": 1.275,
+   "sha256": "1e5947ce24167d36f54ce62983c84805693ad7260a1dfb8a545fd2aa8bab70f2"
+  },
+  {
+   "text": "分かる",
+   "mp3": "audio/model/999e8c0f861081c9f7.mp3",
+   "seconds": 1.205,
+   "sha256": "ff0e9df6c906cdfd28392bb14aa44f3e6c4958bac8b7eec30423e85fce41a6e5"
+  },
+  {
+   "text": "知る",
+   "mp3": "audio/model/fea633f00f6f941dca.mp3",
+   "seconds": 1.125,
+   "sha256": "010b945bdc7ab78876ffe6718cfaacacae342fec25f61392958b532f50abaa3a"
+  },
+  {
+   "text": "考える",
+   "mp3": "audio/model/6ac7913ed4f0431751.mp3",
+   "seconds": 1.375,
+   "sha256": "f48deb634eb28117e6a902ab0ba299dda9ea636d5ceb75150c58a362456284d8"
+  },
+  {
+   "text": "答える",
+   "mp3": "audio/model/6d22e1481235479d33.mp3",
+   "seconds": 1.285,
+   "sha256": "953150b2fa068c2311c342a9f20e91efda1b0588d47e1cebf1ab24a6e5cd3074"
+  },
+  {
+   "text": "見る",
+   "mp3": "audio/model/c1ee2c0cd4e9e38c42.mp3",
+   "seconds": 1.01,
+   "sha256": "a8f5587e7e5b4a495d57d06253e036974a21d85f74b8ca8ecbfbf345c86dd0dd"
+  },
+  {
+   "text": "見せる",
+   "mp3": "audio/model/a6ca488216f0d0bb7a.mp3",
+   "seconds": 1.195,
+   "sha256": "98e3b9b371856cb5e7d274052d7b566463770a1cc7efde82b1dd901b746feb15"
+  },
+  {
+   "text": "呼ぶ",
+   "mp3": "audio/model/695a35243b790d8809.mp3",
+   "seconds": 1.045,
+   "sha256": "6606e94fe084ae716dc375dfe49f5dd505b517fc95722d1385d23cc3d2b86941"
+  },
+  {
+   "text": "会話",
+   "mp3": "audio/model/098eb2e3728cd354d9.mp3",
+   "seconds": 1.2,
+   "sha256": "970e4828779f618edae0c89bb2570e217a28bbdedae72cf833dd74b24bc8372f"
+  },
+  {
+   "text": "手紙",
+   "mp3": "audio/model/417294942007ffc890.mp3",
+   "seconds": 1.16,
+   "sha256": "c786f6709ed05461a91806216e951508f9d1fe109886219b2a35e07e9669a4be"
+  },
+  {
+   "text": "葉書",
+   "mp3": "audio/model/fde453806638ffcf78.mp3",
+   "seconds": 1.245,
+   "sha256": "15967e6d0a30a4e8989a3b442d9d8cd28d3a9cbaab79cc3037d2a320bb45253e"
+  },
+  {
+   "text": "メール",
+   "mp3": "audio/model/e547903f387947397b.mp3",
+   "seconds": 1.11,
+   "sha256": "3b9b9a7310dd11248deff007969c02d51467d4d7c6a88784b1b08624420128ce"
+  },
+  {
+   "text": "ニュース",
+   "mp3": "audio/model/71bdfa9821cbca1b9a.mp3",
+   "seconds": 1.195,
+   "sha256": "4fc44c30ed861faf1caf45aa44e1d6a7460c5e1a1d57fac411e38b7030077dff"
+  },
+  {
+   "text": "新聞",
+   "mp3": "audio/model/9c200fe1150dc4b150.mp3",
+   "seconds": 1.285,
+   "sha256": "79e57ef616a6923e0c6643ef563cac26b558f63105dd65728de0463b11868c88"
+  },
+  {
+   "text": "雑誌",
+   "mp3": "audio/model/3bb85e0ae5a7b2a57c.mp3",
+   "seconds": 1.17,
+   "sha256": "5d659b4d750e392745982f6adee292c87364c6af2e5f095de6b36ee011845b0b"
+  },
+  {
+   "text": "読書",
+   "mp3": "audio/model/c71b9c3efaaa0235c1.mp3",
+   "seconds": 1.295,
+   "sha256": "ad13c536fb67c3489d45269b7880b207a4bfce3e2bd5752734335d592b4c5b9f"
+  },
+  {
+   "text": "開ける",
+   "mp3": "audio/model/ced972c22ac8fd2d87.mp3",
+   "seconds": 1.17,
+   "sha256": "9c52f857e6bbaa9be2178c8b6a552e7399788945478cb0430b9e3f0e45b9d441"
+  },
+  {
+   "text": "アク",
+   "mp3": "audio/model/764ee84b64eb993fd6.mp3",
+   "seconds": 1.045,
+   "sha256": "9d6285d95b94f764ec0ad47bb32be214d7a822e958577760606978c8ea961b94"
+  },
+  {
+   "text": "閉める",
+   "mp3": "audio/model/d955146f61c29c822a.mp3",
+   "seconds": 1.23,
+   "sha256": "7ee255277e3c9240066fa07e27b7a12b555911d8842b70b054d7815fb3f7100b"
+  },
+  {
+   "text": "閉まる",
+   "mp3": "audio/model/c9f05bac03ac5334d9.mp3",
+   "seconds": 1.23,
+   "sha256": "82c324fb1669dec621b670d3cde4791a658f5c097f94b6c75831f23b67aa500f"
+  },
+  {
+   "text": "入れる",
+   "mp3": "audio/model/8f80377dddd15c1255.mp3",
+   "seconds": 1.1,
+   "sha256": "5dc8b9b676fe99d28735e8f3d4e009766745a44719d9f75af4c578bc46797d0f"
+  },
+  {
+   "text": "出す",
+   "mp3": "audio/model/d593929bac8892afeb.mp3",
+   "seconds": 1.1,
+   "sha256": "489ad9497846e867afe3d0b5d15b63e15a1ef5364d1fca0f710b7cc8d146ec4b"
+  },
+  {
+   "text": "持つ",
+   "mp3": "audio/model/eb6fe68a64d333c535.mp3",
+   "seconds": 1.07,
+   "sha256": "79f936443fc628a0006699ff87e9b23a0c888f03b7063a81c58661df4bbbb417"
+  },
+  {
+   "text": "置く",
+   "mp3": "audio/model/6cf70b3735799b775f.mp3",
+   "seconds": 1.045,
+   "sha256": "9af95b10365547bcfe74e1ef57d3cab1c795a479e16618a92bda1074328a3ff3"
+  },
+  {
+   "text": "取る",
+   "mp3": "audio/model/36ae592cce2f4774e3.mp3",
+   "seconds": 1.01,
+   "sha256": "6bfc8617db55236e3e06d6e3a0a7b5700dc243ac50e98081fa1971bcce81aeb0"
+  },
+  {
+   "text": "撮る",
+   "mp3": "audio/model/cac5d7afd78a06554d.mp3",
+   "seconds": 1.01,
+   "sha256": "6bfc8617db55236e3e06d6e3a0a7b5700dc243ac50e98081fa1971bcce81aeb0"
+  },
+  {
+   "text": "作る",
+   "mp3": "audio/model/77cf242975b0ba4e7e.mp3",
+   "seconds": 1.185,
+   "sha256": "4f6d113d2066341bb5cd67e2f67ec20f1d86cf76221056bfbf0cb1f9698fcf44"
+  },
+  {
+   "text": "切る",
+   "mp3": "audio/model/1ec826088caeecf47b.mp3",
+   "seconds": 1.04,
+   "sha256": "57f366e74a61df7fe05d95e8f8c0c71e6d029494ab5f5866247eefc4cbabb485"
+  },
+  {
+   "text": "消す",
+   "mp3": "audio/model/c7d8a66e26f4e7b60f.mp3",
+   "seconds": 1.145,
+   "sha256": "f9d7c08f504da4fe38947b958961e2e987ce187d3d9e9fbae249371d0e863ac5"
+  },
+  {
+   "text": "つける",
+   "mp3": "audio/model/664974e1f81c278c52.mp3",
+   "seconds": 1.185,
+   "sha256": "69a03a65027b25d71015dc308fe84bc2fd7f032883d052fc89807d294e2ce2ed"
+  },
+  {
+   "text": "買う",
+   "mp3": "audio/model/2952009576e0dad827.mp3",
+   "seconds": 1.035,
+   "sha256": "9fe19f49ac81fb9b9a046d8ecb3c440420067b275f7c2e9c1516893f24ddd63f"
+  },
+  {
+   "text": "売る",
+   "mp3": "audio/model/e6ad56414e089db35d.mp3",
+   "seconds": 0.98,
+   "sha256": "3dc697762109b3616faffb91ad04d2702548b6e1c2ccdf00792430557564f1f0"
+  },
+  {
+   "text": "払う",
+   "mp3": "audio/model/45988c6cec92ba819b.mp3",
+   "seconds": 1.145,
+   "sha256": "bbe437be83bc8834d34c38bcefd11bc13b709f1bf1bd6a23b155ead812394bee"
+  },
+  {
+   "text": "借りる",
+   "mp3": "audio/model/d43277c7b030437c35.mp3",
+   "seconds": 1.155,
+   "sha256": "5ccfc9016fcda8ac91c7e3463873dc61808a64134770a515e242ae51997d0a05"
+  },
+  {
+   "text": "貸す",
+   "mp3": "audio/model/804f06b94f4ca3aefa.mp3",
+   "seconds": 1.15,
+   "sha256": "8e7e107b84ed8839e02682c8a9ab372c48db4d44fd0addc348af94571d61acce"
+  },
+  {
+   "text": "返す",
+   "mp3": "audio/model/b44ca32c4d5d6c34f4.mp3",
+   "seconds": 1.225,
+   "sha256": "1a00113d386fbe65e894732c25853c0430c9a2230f923f6606df7ff85effb5e5"
+  },
+  {
+   "text": "渡す",
+   "mp3": "audio/model/2b2da72322ae115bba.mp3",
+   "seconds": 1.265,
+   "sha256": "5fcb695604d9cc50229967d155140b7297576e2d441a6e862a5cb19ffe79a260"
+  },
+  {
+   "text": "送る",
+   "mp3": "audio/model/d4cd95d9b9a56dcee5.mp3",
+   "seconds": 1.17,
+   "sha256": "1fffacb51b2a138a69e3d887f1a4523c31bbd048569738ab71d3378b2e81bf0c"
+  },
+  {
+   "text": "あげる",
+   "mp3": "audio/model/eee8b9c95721fc7843.mp3",
+   "seconds": 1.12,
+   "sha256": "dd634d0bfc1c7144152c8601d6fab2f6b23d583c7978b2668bcf503404783a1a"
+  },
+  {
+   "text": "もらう",
+   "mp3": "audio/model/9d61f61976279efb78.mp3",
+   "seconds": 1.115,
+   "sha256": "a399dfb9e27a94876fa3f5dc730b6690bd03d1bc15ef56e183fe180118dfbd14"
+  },
+  {
+   "text": "くれる",
+   "mp3": "audio/model/24fa68d81123077475.mp3",
+   "seconds": 1.12,
+   "sha256": "d7d2251e01ae0b64e8b343d76384cb86638e7080e6308a339ff520d3c1dc8b3a"
+  },
+  {
+   "text": "洗い物",
+   "mp3": "audio/model/8fc804965d82e15094.mp3",
+   "seconds": 1.405,
+   "sha256": "2ad369084a4538491117187cb96962872778d46efa1a29110ef3346e0c254ba9"
+  },
+  {
+   "text": "直す",
+   "mp3": "audio/model/4bdca1a16b50f5a0b3.mp3",
+   "seconds": 1.195,
+   "sha256": "0f3673e3dd9bd092dd0650c720cd778a6b67441b13e8087ca2d47bc528e69224"
+  },
+  {
+   "text": "並べる",
+   "mp3": "audio/model/7eef5298426d3be3e8.mp3",
+   "seconds": 1.255,
+   "sha256": "cbea1782c93fdf0fb405db8b01060e3a3943b51355cb4fe954d1457746ed2272"
+  },
+  {
+   "text": "並ぶ",
+   "mp3": "audio/model/ae75ffe88b1c7a58cb.mp3",
+   "seconds": 1.14,
+   "sha256": "dffc0f7073af3d6f593a26baeb0417ccb310234b27079921ed5be7b2ab6038f0"
+  },
+  {
+   "text": "なくす",
+   "mp3": "audio/model/db38ac1f9a37c74b27.mp3",
+   "seconds": 1.25,
+   "sha256": "064824b96176a0448fef7a039368c5498853d67bbd86c32a5e38f39667fc2e6e"
+  },
+  {
+   "text": "押す",
+   "mp3": "audio/model/8156a0974f0fdf44c8.mp3",
+   "seconds": 1.06,
+   "sha256": "8aae9d85b76b6b06e39b5334a332a2a0c1980e5297aff39edff9df65e8ca3b3f"
+  },
+  {
+   "text": "引く",
+   "mp3": "audio/model/5bcf58d71ccbaea522.mp3",
+   "seconds": 1.04,
+   "sha256": "45a1f45ffa95668512b846a1ffee375770c1dfdc8f22bf35cd04bb37424bddb4"
+  },
+  {
+   "text": "遊ぶ",
+   "mp3": "audio/model/6cbc3cac32b9bcbae0.mp3",
+   "seconds": 1.155,
+   "sha256": "7de04e33079b95968d316dc8689820089fe991da69dead5e3d665eba960b8f5a"
+  },
+  {
+   "text": "泳ぐ",
+   "mp3": "audio/model/e199002d2456de8e24.mp3",
+   "seconds": 1.12,
+   "sha256": "3b3b48133c523dabb16822dc76e81c68e6dfcbdc8fd0b753c7b3cc9dca58ee6e"
+  },
+  {
+   "text": "登る",
+   "mp3": "audio/model/b68f51280ce7e9dc21.mp3",
+   "seconds": 1.14,
+   "sha256": "3bdbe86e71e93329dc13d5aae54370363b9c224fae846754a41bbe86ef549e99"
+  },
+  {
+   "text": "渡る",
+   "mp3": "audio/model/8be72d94447e613f85.mp3",
+   "seconds": 1.155,
+   "sha256": "af584561911d56529f5a42cd5d197bcff753e594cb877f3ce893ce1e07e5c275"
+  },
+  {
+   "text": "曲がる",
+   "mp3": "audio/model/6e756a157443c33429.mp3",
+   "seconds": 1.14,
+   "sha256": "044060fb43b96259b71d9abad4648b4c77263d31a7484bb7a0c0772377c60060"
+  },
+  {
+   "text": "止まる",
+   "mp3": "audio/model/3efa9672887b078b34.mp3",
+   "seconds": 1.14,
+   "sha256": "ff627bce225b4df19bbf60df1ff37d64b22573126081fa996b8e21eda624d7a0"
+  },
+  {
+   "text": "始まる",
+   "mp3": "audio/model/7e64da2bbd16653e23.mp3",
+   "seconds": 1.325,
+   "sha256": "f765da1e49f2a20deff57d9e80f7636f76eadd2b71956262807e3f70064819d0"
+  },
+  {
+   "text": "始める",
+   "mp3": "audio/model/3de40840c0079d3e17.mp3",
+   "seconds": 1.325,
+   "sha256": "76c20173b73cc0eddb3a60b32dccdaae2db79455637216265f0fcf2465234f6c"
+  },
+  {
+   "text": "終わる",
+   "mp3": "audio/model/94099f00ce8e156331.mp3",
+   "seconds": 1.105,
+   "sha256": "f6ead8434c0091572752955f63147fed2230fe36e2884242b277d211319462ad"
+  },
+  {
+   "text": "急ぐ",
+   "mp3": "audio/model/2a5e3adc5cfcb100af.mp3",
+   "seconds": 1.155,
+   "sha256": "c53dfe61ad5b811968268e3659fd80f3bdb765cd8594d98572aed4ccfc8afee8"
+  },
+  {
+   "text": "できる",
+   "mp3": "audio/model/1c032dabc658d3110f.mp3",
+   "seconds": 1.19,
+   "sha256": "b982c9c6f08695d634abcabd4c8ace029802b4331c29af47285d57772ef686e7"
+  },
+  {
+   "text": "する",
+   "mp3": "audio/model/67003f878dd9e2aeab.mp3",
+   "seconds": 1.11,
+   "sha256": "ae85cf9afee7c9a54a1fda55f22a66fca2e47f65db45165fc70190a5f8256475"
+  },
+  {
+   "text": "ある",
+   "mp3": "audio/model/82b6cc40ee9a47a969.mp3",
+   "seconds": 0.98,
+   "sha256": "1c8835c9a42c034d382849edff1b79ec862e559b9707bbbfc9d1a9888f8f6836"
+  },
+  {
+   "text": "いる",
+   "mp3": "audio/model/da884372835a4ef5b0.mp3",
+   "seconds": 0.98,
+   "sha256": "918a75b29135f819ee7ec64adc287222fe4a336214d1cee5d5242544273a5486"
+  },
+  {
+   "text": "要る",
+   "mp3": "audio/model/769311db445376e3fe.mp3",
+   "seconds": 0.98,
+   "sha256": "918a75b29135f819ee7ec64adc287222fe4a336214d1cee5d5242544273a5486"
+  },
+  {
+   "text": "なる",
+   "mp3": "audio/model/3288e92ff0e46c2b9a.mp3",
+   "seconds": 1.01,
+   "sha256": "1321707b220e3b00c3b971133b8282cdfa22e6f8bd334262e0006fdfe2715b96"
+  },
+  {
+   "text": "疲れる",
+   "mp3": "audio/model/4ef562580a2e69ffe8.mp3",
+   "seconds": 1.295,
+   "sha256": "dc347ddea9995b12856e80235d00bc7a0864165fb2ec9550e99dfa0ac58060f8"
+  },
+  {
+   "text": "困る",
+   "mp3": "audio/model/c4f7c8639a3e5812eb.mp3",
+   "seconds": 1.175,
+   "sha256": "b6c4889de255b3c2ba6f0ed78c6d1770a7bcadcb77d171fe1b73a6da45e2cd47"
+  },
+  {
+   "text": "楽しむ",
+   "mp3": "audio/model/473504c08375dbfccc.mp3",
+   "seconds": 1.345,
+   "sha256": "34b52df62c6e74e5c9f0e1d44ce9a80d73c4a55002c56dc97feb0342438828b8"
+  },
+  {
+   "text": "歌う",
+   "mp3": "audio/model/dabb61ecad93d60513.mp3",
+   "seconds": 1.115,
+   "sha256": "5b7bee5ff9d0ea87ceb8a2253a51aa30a31f22ccf3f562763d94b946c8436226"
+  },
+  {
+   "text": "歌",
+   "mp3": "audio/model/602c513e5ff73db8b7.mp3",
+   "seconds": 1.06,
+   "sha256": "51bfc3053a363983c1903905b6563b1595024353bbf93a291f6b5ac9aa76466b"
+  },
+  {
+   "text": "音楽",
+   "mp3": "audio/model/14b31fd94b35c41179.mp3",
+   "seconds": 1.26,
+   "sha256": "a284c6594c5ddccc4904420dda9e551a3da231b29707e156e72b88d72d96826a"
+  },
+  {
+   "text": "映画",
+   "mp3": "audio/model/d626ecafe6c45ab66b.mp3",
+   "seconds": 1.165,
+   "sha256": "6a056c43fa88d71ea034900becfd7d67af3ddee2a77009e373cb1226bdc0fd2c"
+  },
+  {
+   "text": "趣味",
+   "mp3": "audio/model/681804a18cf8497b79.mp3",
+   "seconds": 1.15,
+   "sha256": "9e1854fdb6934577de37f2642f22613771bc89a50f42f55febe16d17007aa211"
+  },
+  {
+   "text": "スポーツ",
+   "mp3": "audio/model/2a57111faca2f6f9b8.mp3",
+   "seconds": 1.35,
+   "sha256": "831edb46954a29f2aa11ee9773962b3a9ead0eb4b93dc45d77691404bb6e0cfa"
+  },
+  {
+   "text": "サッカー",
+   "mp3": "audio/model/f2608a0f987215db72.mp3",
+   "seconds": 1.415,
+   "sha256": "f9e33ce3253a1abf6470b088fdcc91e5a0c6197934e4639b6ff670e3cdf59391"
+  },
+  {
+   "text": "テニス",
+   "mp3": "audio/model/77a465374f9e85f1ca.mp3",
+   "seconds": 1.24,
+   "sha256": "db0d98488fe63425bb473fbbb8d931f629e4652e169ffe90b58ffcebc4e1aeab"
+  },
+  {
+   "text": "野球",
+   "mp3": "audio/model/6ac2fee5fc9724a9b8.mp3",
+   "seconds": 1.215,
+   "sha256": "9399551ad71630341bb986ce3c0ba5fb159ca5f1eefd6f604ff2d0ad233f3e5d"
+  },
+  {
+   "text": "水泳",
+   "mp3": "audio/model/9e75921955f65aea34.mp3",
+   "seconds": 1.31,
+   "sha256": "a94638c82542fa5c928f5e944dcd12ef23cbd8f9cd64a6afcb67449edcb2598f"
+  },
+  {
+   "text": "ピアノ",
+   "mp3": "audio/model/7a5afb2c9a3f6d328a.mp3",
+   "seconds": 1.155,
+   "sha256": "41aabb38e50e006d67468b0072aefd51404164d421235aca1839e53397e343ee"
+  },
+  {
+   "text": "ギター",
+   "mp3": "audio/model/ed8e01f621c2ea7210.mp3",
+   "seconds": 1.205,
+   "sha256": "2fdebcea5b36f8e5a1614a6eb7614236173e0e210cd200488147ed9d1200cc4c"
+  },
+  {
+   "text": "弾く",
+   "mp3": "audio/model/1d166b465fa55e015b.mp3",
+   "seconds": 1.04,
+   "sha256": "45a1f45ffa95668512b846a1ffee375770c1dfdc8f22bf35cd04bb37424bddb4"
+  },
+  {
+   "text": "大きい",
+   "mp3": "audio/model/f4d626e791cd93058d.mp3",
+   "seconds": 1.27,
+   "sha256": "437168ad72073151e5b3b8859514deeb00b5440760224c42017643ec37901872"
+  },
+  {
+   "text": "小さい",
+   "mp3": "audio/model/6c458331fdb8b1a127.mp3",
+   "seconds": 1.315,
+   "sha256": "6717d251f2cd26cf0459c3b98aa63271723aae3af456c7077398d5b3ed699f9f"
+  },
+  {
+   "text": "長い",
+   "mp3": "audio/model/e0d1f089aa4c1ead51.mp3",
+   "seconds": 1.135,
+   "sha256": "5e0588fa71e77efb982cab3494660bd0e1ebb53b16b4f95c887c1d36625950f1"
+  },
+  {
+   "text": "短い",
+   "mp3": "audio/model/5e2657eef6e96656bc.mp3",
+   "seconds": 1.315,
+   "sha256": "c164407997a5e0788d3bfd7902a2a86165d9c091392ca4a70a0f8d0181f452f1"
+  },
+  {
+   "text": "高い",
+   "mp3": "audio/model/c0f56aca3eafa13e11.mp3",
+   "seconds": 1.2,
+   "sha256": "a56e5e762d2be83f3018fdae219b653f25d6647a7d2aa733a91c8c07fca27df5"
+  },
+  {
+   "text": "安い",
+   "mp3": "audio/model/685cf10081c8b3f7b3.mp3",
+   "seconds": 1.21,
+   "sha256": "d6c7ebb4edb9af8961251bd95632270a6d7c87ed5f8d28040911674640997b10"
+  },
+  {
+   "text": "低い",
+   "mp3": "audio/model/362634d579bf8ab4b7.mp3",
+   "seconds": 1.155,
+   "sha256": "42815979ed7e3c51ef3cf82eb8b0e3cf9cccf63f256ebe9ccdcfd2df946bd3c6"
+  },
+  {
+   "text": "新しい",
+   "mp3": "audio/model/08468ea02e6f50380c.mp3",
+   "seconds": 1.41,
+   "sha256": "5ead12b1c86a759790ac1c5e8d9e76422842a1c7d5f62a3e18eb6615bf28dfab"
+  },
+  {
+   "text": "古い",
+   "mp3": "audio/model/4f0311747e234574a6.mp3",
+   "seconds": 1.125,
+   "sha256": "6785760f383d0e4fc519d1cabc369a3aa996ee266ec42dbdca62e30c318d8e59"
+  },
+  {
+   "text": "暑い",
+   "mp3": "audio/model/6236e6c9aee4735d80.mp3",
+   "seconds": 1.15,
+   "sha256": "f369f99538704aaa75584b1ea43b41fb829647a6f35911d2a5536c6e06a29768"
+  },
+  {
+   "text": "寒い",
+   "mp3": "audio/model/de5aa095ecbe99a07d.mp3",
+   "seconds": 1.24,
+   "sha256": "6991c15a30e3f4828410dd1b43e275a495a34c0c2c7c26492e1985e88436596b"
+  },
+  {
+   "text": "熱い",
+   "mp3": "audio/model/a03abe89c54e354e96.mp3",
+   "seconds": 1.15,
+   "sha256": "f369f99538704aaa75584b1ea43b41fb829647a6f35911d2a5536c6e06a29768"
+  },
+  {
+   "text": "冷たい",
+   "mp3": "audio/model/391c95870cee25f6c6.mp3",
+   "seconds": 1.335,
+   "sha256": "6bf456ef5e66604f3cbf8dbf9dfbd9a59b60c0b518d3eda1fc5be8e6af45f9a1"
+  },
+  {
+   "text": "暖かい",
+   "mp3": "audio/model/cb58fce40aa8356971.mp3",
+   "seconds": 1.46,
+   "sha256": "670c9f59b437e4516e73f1b4796d96af361dacd4ceec39f5394815ee2b66c5d2"
+  },
+  {
+   "text": "涼しい",
+   "mp3": "audio/model/8a6dad656b98ade53c.mp3",
+   "seconds": 1.42,
+   "sha256": "d649854d689880beda77f74751e3e052725e9813c7522f33e37cfbe3666c44c8"
+  },
+  {
+   "text": "明るい",
+   "mp3": "audio/model/53b4a762f917cedf1c.mp3",
+   "seconds": 1.275,
+   "sha256": "394f6654453122719e1780701a1bd4a814c51aec19209c8b75fa3a7e00ec9f4d"
+  },
+  {
+   "text": "暗い",
+   "mp3": "audio/model/89d3be2b2e1c99075b.mp3",
+   "seconds": 1.12,
+   "sha256": "890771e11ba5ba9e6b7b487b7d6f67c041b8d7b65daf94346d968365653c1e9d"
+  },
+  {
+   "text": "重い",
+   "mp3": "audio/model/9d8151ec3b9a5eabae.mp3",
+   "seconds": 1.115,
+   "sha256": "49121fcd37a42c00a59319a9ff4d2d9a88f9077983d0f22f0fadd7a6577641bf"
+  },
+  {
+   "text": "軽い",
+   "mp3": "audio/model/08cbe22167b8f137f8.mp3",
+   "seconds": 1.145,
+   "sha256": "7128bfe061c5ded66e0a8f9bf577cb24318787ba6c0587c0c01533cc06b83d48"
+  },
+  {
+   "text": "広い",
+   "mp3": "audio/model/b3d8fcc4cc54d444bb.mp3",
+   "seconds": 1.125,
+   "sha256": "762a874931f08b12add71fe17e4b2d2c6ba0b48333fa18c0ceda9c2a0b858b61"
+  },
+  {
+   "text": "狭い",
+   "mp3": "audio/model/ed4aaa5c0f825c5459.mp3",
+   "seconds": 1.24,
+   "sha256": "f1bf6d9c73afef4d5bbad7996d8cbd6ff977448138d0d199dca82bbc79323bc3"
+  },
+  {
+   "text": "遠い",
+   "mp3": "audio/model/2bf6aee5a4b2776eb7.mp3",
+   "seconds": 1.075,
+   "sha256": "0f22fe152dce6d61488e61c95ded65146ae47c070bbace07912cddeb78ea43c6"
+  },
+  {
+   "text": "近い",
+   "mp3": "audio/model/5e14ecb276b29e0c1e.mp3",
+   "seconds": 1.175,
+   "sha256": "f264610bb9c0c2b439dff4a6eb6a31f72b3e033041149a83773cbac900a8e815"
+  },
+  {
+   "text": "早い",
+   "mp3": "audio/model/78fe8aac2ad58ad6ad.mp3",
+   "seconds": 1.15,
+   "sha256": "bb6e59e86d53e97f0e65f946b9412feefa97cd3ae3422c65b9e0929cc7e01d75"
+  },
+  {
+   "text": "速い",
+   "mp3": "audio/model/d84aa5fe4b1a2decb6.mp3",
+   "seconds": 1.15,
+   "sha256": "bb6e59e86d53e97f0e65f946b9412feefa97cd3ae3422c65b9e0929cc7e01d75"
+  },
+  {
+   "text": "遅い",
+   "mp3": "audio/model/ea81ed0bd98557fd4c.mp3",
+   "seconds": 1.135,
+   "sha256": "76280511d9642d94cb438235798d2f45e1135b6393ae7cdd58cff23b2b317391"
+  },
+  {
+   "text": "多い",
+   "mp3": "audio/model/a50e59f52d2f00c08a.mp3",
+   "seconds": 1.06,
+   "sha256": "53810a366680d05f6c5969154dbca295c506aad3fe6cffb4be4eb6f552b5b5b0"
+  },
+  {
+   "text": "少ない",
+   "mp3": "audio/model/9ef3f345dbc4232fc2.mp3",
+   "seconds": 1.315,
+   "sha256": "46f9c85398c143cf0cd0c767f6390f7458e16e63daba6080351d63ed02113a34"
+  },
+  {
+   "text": "強い",
+   "mp3": "audio/model/165551d7f28e4e73b6.mp3",
+   "seconds": 1.165,
+   "sha256": "60619929f70ebd7db87f096cc619bf46c26b2cdca0f045f42f412c6bf5330a91"
+  },
+  {
+   "text": "弱い",
+   "mp3": "audio/model/8cea5557726ee98b94.mp3",
+   "seconds": 1.135,
+   "sha256": "7832251d08ee951cea5b6a622674689afaf4352b43be476a3205b16c7064ca1b"
+  },
+  {
+   "text": "太い",
+   "mp3": "audio/model/cd2232cea7efbd874b.mp3",
+   "seconds": 1.135,
+   "sha256": "732b8a1e09c115647e83be642ea474a2d15feb724ef398bd9c1959751c3108a8"
+  },
+  {
+   "text": "細い",
+   "mp3": "audio/model/935744ee16571f0c68.mp3",
+   "seconds": 1.225,
+   "sha256": "5cc1604100be707ab275c89dd1232a6c8e49fb56b651aa53988069bef4b7e59b"
+  },
+  {
+   "text": "厚い",
+   "mp3": "audio/model/47a54f64b51b7dc505.mp3",
+   "seconds": 1.15,
+   "sha256": "65cb3d4cb8ea8de591d3c636999f66b05e85203a6fbca68cf2245d3855b564fc"
+  },
+  {
+   "text": "薄い",
+   "mp3": "audio/model/370c4a00af15f0b9b3.mp3",
+   "seconds": 1.135,
+   "sha256": "7a52189d397e85636425049eb033f349ff73d0e79d5b8592c0837774e6aff87d"
+  },
+  {
+   "text": "いい",
+   "mp3": "audio/model/c8e79cdc2985a3ddd7.mp3",
+   "seconds": 0.945,
+   "sha256": "90e7eccf798ff24f689f9177ab9cb360c7c160ed48100cba3992e73069cb96cc"
+  },
+  {
+   "text": "悪い",
+   "mp3": "audio/model/1290c20bc70533ef03.mp3",
+   "seconds": 1.115,
+   "sha256": "85f4be3cc3c2bfd3d1792fcd78065f00ef587bb966fd78009fe7e6ddae7142fa"
+  },
+  {
+   "text": "面白い",
+   "mp3": "audio/model/599c4bf469c878eaba.mp3",
+   "seconds": 1.395,
+   "sha256": "940ce3ff3796cdf1a89414476023e7efc47468fa3c88e78fdeeed78f7b0a872c"
+  },
+  {
+   "text": "つまらない",
+   "mp3": "audio/model/c0664b2bb91bd1d772.mp3",
+   "seconds": 1.425,
+   "sha256": "c794ef9d4357aa26806fb02c72197996ffa945ce97921443de9854654063ddf2"
+  },
+  {
+   "text": "楽しい",
+   "mp3": "audio/model/49ae4933e3525ae874.mp3",
+   "seconds": 1.315,
+   "sha256": "28f159a8af5e71e968dffcbdecdcc6c64605855caa785d2822233340df2ac0f9"
+  },
+  {
+   "text": "難しい",
+   "mp3": "audio/model/edfd15ad8ea7c92bfa.mp3",
+   "seconds": 1.51,
+   "sha256": "9fa84f748ce37e926cd3951d955e0fcfcf65a9dfe46525fb792ad000209f3123"
+  },
+  {
+   "text": "易しい",
+   "mp3": "audio/model/6d7376e4a550aca1ed.mp3",
+   "seconds": 1.385,
+   "sha256": "0725702f6130259ef1bde13f80c6fd3cc6ed704aff6b3be035812a7c9045d149"
+  },
+  {
+   "text": "優しい",
+   "mp3": "audio/model/ca26432b9f048e31b8.mp3",
+   "seconds": 1.385,
+   "sha256": "0725702f6130259ef1bde13f80c6fd3cc6ed704aff6b3be035812a7c9045d149"
+  },
+  {
+   "text": "可愛い",
+   "mp3": "audio/model/8b1a9a533bdfdca562.mp3",
+   "seconds": 1.225,
+   "sha256": "b133f4163c7e2cbf43aa9f0256babddcca09e265de2024c8d42c7cf76828f27c"
+  },
+  {
+   "text": "甘い",
+   "mp3": "audio/model/ed03298264df802dbd.mp3",
+   "seconds": 1.115,
+   "sha256": "0e89a655887a6202175c1c293a1b1fdce82f71b332986fe60645189e635cc6ee"
+  },
+  {
+   "text": "カライ",
+   "mp3": "audio/model/3b1cfdcafe506eb8fa.mp3",
+   "seconds": 1.145,
+   "sha256": "89ec325aa1dd3323cbee804d62291cf5118d4f617049a661e7eab63d876ac010"
+  },
+  {
+   "text": "おいしい",
+   "mp3": "audio/model/55094920afddde4961.mp3",
+   "seconds": 1.25,
+   "sha256": "9202dc992c6a7fcdbde258f72c3acee510e133fff17f091cdda5dd88263946be"
+  },
+  {
+   "text": "まずい",
+   "mp3": "audio/model/5dce6d93a8d353b8ab.mp3",
+   "seconds": 1.155,
+   "sha256": "09006cf366b253acb10c5268fa9ebb19c19f53b389620155d45eede85bc9157f"
+  },
+  {
+   "text": "丸い",
+   "mp3": "audio/model/c1e47128efcf466b7b.mp3",
+   "seconds": 1.115,
+   "sha256": "3ce6c5680741ad8004878ba8c284365b6ad8977c2931a8f4fc22f1c5cbddee0c"
+  },
+  {
+   "text": "汚い",
+   "mp3": "audio/model/1923b3a2b6db05a46c.mp3",
+   "seconds": 1.255,
+   "sha256": "3ff3cf58d5b51005f50f6d1f763e49331431ed2d2013bef6ac471c77e1c8088d"
+  },
+  {
+   "text": "きれい",
+   "mp3": "audio/model/dcb5ff87f34a008bc5.mp3",
+   "seconds": 1.12,
+   "sha256": "14d38db01f9a88247ae7ff7b3962b19b13a2577cb9b7c76b63eae5c34734375d"
+  },
+  {
+   "text": "静か",
+   "mp3": "audio/model/ef9afc92783fbb4426.mp3",
+   "seconds": 1.37,
+   "sha256": "087a8b31b1b5c41ddf826d5df31857767641045f79a2d9fa303b08b78d6f23ce"
+  },
+  {
+   "text": "にぎやか",
+   "mp3": "audio/model/654f551155104e51c1.mp3",
+   "seconds": 1.405,
+   "sha256": "17355a5f4025e5e90d49c2a14f0ec3011849ee04f12c99935f1c95dedced4b86"
+  },
+  {
+   "text": "有名",
+   "mp3": "audio/model/0e555b079db112f4da.mp3",
+   "seconds": 1.31,
+   "sha256": "74f823b8d5dfb1de9a2a3c2510e58661cd8a37b0c2800260160a34ce242cf289"
+  },
+  {
+   "text": "親切",
+   "mp3": "audio/model/67e0942422f8935406.mp3",
+   "seconds": 1.41,
+   "sha256": "ab1f7376435de3a811d59796e4c6e3ca84c1be302dfc199d1c38913be5d6303c"
+  },
+  {
+   "text": "便利",
+   "mp3": "audio/model/2c91cda1fa7deb29d8.mp3",
+   "seconds": 1.085,
+   "sha256": "3f31dcbd38deac62927f4298e9fb142b5aff5fd069c48c0d198a4e2368cbd54d"
+  },
+  {
+   "text": "不便",
+   "mp3": "audio/model/3037bacda164e838db.mp3",
+   "seconds": 1.08,
+   "sha256": "32c348e30e9b3e9acd0e64170b523a93b8c58b25490edc5bea5d520ef42d9102"
+  },
+  {
+   "text": "簡単",
+   "mp3": "audio/model/a80b8051b166132981.mp3",
+   "seconds": 1.22,
+   "sha256": "9eb59a39b2382b13f23f9229d03e14615b3a2dfbf2e3446e7f25922653ed32be"
+  },
+  {
+   "text": "好き",
+   "mp3": "audio/model/226fdde70280381331.mp3",
+   "seconds": 1.095,
+   "sha256": "deedf0561567b8bb29a28c54761c625fd76e3a1cadb119645eec0a997fda8c7c"
+  },
+  {
+   "text": "嫌い",
+   "mp3": "audio/model/896d585d9029faebdc.mp3",
+   "seconds": 1.11,
+   "sha256": "47a712010775df0129475b18ce9c7e709c0e7e12c208600862633dd08b01c021"
+  },
+  {
+   "text": "上手",
+   "mp3": "audio/model/e204bed9649b757e70.mp3",
+   "seconds": 1.175,
+   "sha256": "66a82e2b553cb48685723df386889db7e83eb6dd10c809c744df8cee760c44c9"
+  },
+  {
+   "text": "下手",
+   "mp3": "audio/model/014fceec4da5b3d02f.mp3",
+   "seconds": 1.13,
+   "sha256": "08f12edebbbffbeb8b512cae49cd9905a991463fbb182fe5f0f79cc23cd1d166"
+  },
+  {
+   "text": "暇",
+   "mp3": "audio/model/69817082b61ca98cc9.mp3",
+   "seconds": 1.125,
+   "sha256": "c2dedd084a5676cbf89a7949c7ebff3a5c753f2c920ae52aba32c896600ee117"
+  },
+  {
+   "text": "大切",
+   "mp3": "audio/model/bec6d2630605d200e4.mp3",
+   "seconds": 1.325,
+   "sha256": "45ccabd948d3f6666f56fa32e6f6a47e93760e94668f90d93961c5ffd89a7963"
+  },
+  {
+   "text": "ジョーブ",
+   "mp3": "audio/model/275d9f3a278d751f6c.mp3",
+   "seconds": 1.155,
+   "sha256": "42f1b2f1018c24dee7d9c6ec007b40a6da77761f92a173f12f859659ff7a84d6"
+  },
+  {
+   "text": "同じ",
+   "mp3": "audio/model/e6f3a3ce6a81ad83e4.mp3",
+   "seconds": 1.15,
+   "sha256": "e7b61f914f8eb3ad2dc1406f56471d683a685920f6b217793048969a7c0d771e"
+  },
+  {
+   "text": "違う",
+   "mp3": "audio/model/98dd58dfdeb154c523.mp3",
+   "seconds": 1.165,
+   "sha256": "b2687459fed695c74cfee5729e8de25bb0f05c31b00ab0f8c93f348e3e6f290b"
+  },
+  {
+   "text": "欲しい",
+   "mp3": "audio/model/7bfe7863d351e8662b.mp3",
+   "seconds": 1.225,
+   "sha256": "213395b0feac984dfab4af61795b4514cb017ac4975e02948722a9ed97405319"
+  },
+  {
+   "text": "白い",
+   "mp3": "audio/model/79222b578b29f2393d.mp3",
+   "seconds": 1.21,
+   "sha256": "ab1f1a7de198b36e2a043494fe1f977282f228d2aa9c2c65e192ea897e3ad9f2"
+  },
+  {
+   "text": "黒い",
+   "mp3": "audio/model/d75c4a717b1c98d4cb.mp3",
+   "seconds": 1.12,
+   "sha256": "e842b5c7658390ef72bdb7cdec3435e197d5b5f5847cb3839cce131002b92ede"
+  },
+  {
+   "text": "赤い",
+   "mp3": "audio/model/8e4b46ee410645f4df.mp3",
+   "seconds": 1.16,
+   "sha256": "c1e339c003130e03a191f5ac729087bb365ca17b7fafec4296f592f130bf8623"
+  },
+  {
+   "text": "青い",
+   "mp3": "audio/model/35bff7c363db575ffc.mp3",
+   "seconds": 1.06,
+   "sha256": "626212a81ac131acdf263289393d1ef42aa2225fbebdb7a22b900f2961043fc3"
+  },
+  {
+   "text": "よく",
+   "mp3": "audio/model/d3835cc7f63a98614b.mp3",
+   "seconds": 1.1,
+   "sha256": "a49144b421a5895c8066a3ea5dc3a1e17a681c390f057c6706a09f9386a65024"
+  },
+  {
+   "text": "いつも",
+   "mp3": "audio/model/0b6cdab74e3489002d.mp3",
+   "seconds": 1.235,
+   "sha256": "d84001088aaf5edc4991bbbf921dc827cdcd3f091aac2d0d38e24f0595c211b7"
+  },
+  {
+   "text": "時々",
+   "mp3": "audio/model/ad44f001156a712186.mp3",
+   "seconds": 1.38,
+   "sha256": "7a1222691f00dec8664d5438d99062020c913fbd85c98c2ed9b9ff5fe272becc"
+  },
+  {
+   "text": "たまに",
+   "mp3": "audio/model/1a75c04b1c7da63548.mp3",
+   "seconds": 1.155,
+   "sha256": "5ae1745cab9497654d29b042b4c41079da7a27d9ec3e7b1b708e5765440bb272"
+  },
+  {
+   "text": "あまり",
+   "mp3": "audio/model/3aa6f3040273db9e70.mp3",
+   "seconds": 1.125,
+   "sha256": "6582b04f754b34c3d42c82cb736245ec7ea7384a24a0046a6cdba868d1c4e822"
+  },
+  {
+   "text": "全然",
+   "mp3": "audio/model/5051b6083e95dc0dbf.mp3",
+   "seconds": 1.22,
+   "sha256": "27bcad9db4887b6d62d0adce1568b3c1ebdb5404ad32bb427c89f29847e5dde7"
+  },
+  {
+   "text": "もう",
+   "mp3": "audio/model/325983163ae7cae745.mp3",
+   "seconds": 1.06,
+   "sha256": "edaa32286c1e45ea09a85db69b08af2bef9bda1239704043d3b24ca4838a5122"
+  },
+  {
+   "text": "まだ",
+   "mp3": "audio/model/319df777c4a488b276.mp3",
+   "seconds": 1.08,
+   "sha256": "df5bb3e2d486b03f3a9933f9d3776ee15b1f7c94f32658ca602f021db1f87bd0"
+  },
+  {
+   "text": "すぐ",
+   "mp3": "audio/model/d05c91f864ef6c9386.mp3",
+   "seconds": 1.13,
+   "sha256": "1038bfff5c578fd91f884f497f8b7349bb63fd59848f1baddf1b40b5d6da03de"
+  },
+  {
+   "text": "ゆっくり",
+   "mp3": "audio/model/da12b4a6e0d926ff22.mp3",
+   "seconds": 1.28,
+   "sha256": "f079734541119e328b4d174b01ff1e882f278a7e650f753f30350408e4deab6c"
+  },
+  {
+   "text": "ちょっと",
+   "mp3": "audio/model/35c96e698019be4dbf.mp3",
+   "seconds": 1.245,
+   "sha256": "404aec4cafd6622e1e62792e993ebf20b3fd4e1797396c6563d522a0b19fc207"
+  },
+  {
+   "text": "たくさん",
+   "mp3": "audio/model/b169f0eb5e4307cd7f.mp3",
+   "seconds": 1.26,
+   "sha256": "6122db9c1b57c1b98a04ecb5cce90a8fc93f1c747c0dc47ed60926b9cca64c92"
+  },
+  {
+   "text": "少し",
+   "mp3": "audio/model/7b6eba65f98736bdbf.mp3",
+   "seconds": 1.325,
+   "sha256": "c00a17dcf9803888ee3cd2f923c3dd8d42010e0f9b7c6b1ba873d1e15e80252c"
+  },
+  {
+   "text": "とても",
+   "mp3": "audio/model/557c009a0577cf90a1.mp3",
+   "seconds": 1.24,
+   "sha256": "e332d3b0165444f67bf8a0422792516822a2cb3f114c1f5cf1dc717f682a1f4e"
+  },
+  {
+   "text": "一番",
+   "mp3": "audio/model/aaf4583eb69a77cb00.mp3",
+   "seconds": 1.19,
+   "sha256": "4d3ad193ee5fb1136e1ce1eb649886d6fc8413a70ada1bd9844865b01f486805"
+  },
+  {
+   "text": "もっと",
+   "mp3": "audio/model/77e1f59c6a7c1730e3.mp3",
+   "seconds": 1.175,
+   "sha256": "cd29f58fad58045ef05ce05a61d7d7664acbc9d4b34bd5367c8aeac7262a12bd"
+  },
+  {
+   "text": "一緒に",
+   "mp3": "audio/model/e912796943eaec8c97.mp3",
+   "seconds": 1.07,
+   "sha256": "3e566d31e690678b2c9b2f358cd747efacb41faab12cbefe2203e1b142d5f242"
+  },
+  {
+   "text": "初めて",
+   "mp3": "audio/model/25e40ba12072b0c751.mp3",
+   "seconds": 1.41,
+   "sha256": "8850e5787c852c9cb3ac6e67a6518870e8cdcd12c305653e9ce598b34d2529e3"
+  },
+  {
+   "text": "本当に",
+   "mp3": "audio/model/9bcb3cc7459693e6a0.mp3",
+   "seconds": 1.4,
+   "sha256": "91ce5488b2f97b9e81a5f49734e4338787ae411a2f26a99723dd3ea95390e491"
+  },
+  {
+   "text": "たぶん",
+   "mp3": "audio/model/a273c25c9d9df710c6.mp3",
+   "seconds": 1.065,
+   "sha256": "46473f5150566f979bcfb48f8f283d63a649ff902fad06e5e536a513012163f8"
+  },
+  {
+   "text": "ちょうど",
+   "mp3": "audio/model/20138dc82060fe6c9d.mp3",
+   "seconds": 1.24,
+   "sha256": "46364aadd01beea2a7f16043dd41f9046e5f6fbc562388fc74156e50a6f95da3"
+  },
+  {
+   "text": "だいたい",
+   "mp3": "audio/model/a810af8086dd16e1b2.mp3",
+   "seconds": 1.23,
+   "sha256": "084d90299508afca1935a79b5688b0abc169f60d04771a2a885b7c3fd58cb8c8"
+  },
+  {
+   "text": "先に",
+   "mp3": "audio/model/193c8fc83ac28f8d36.mp3",
+   "seconds": 1.195,
+   "sha256": "1882d3f0b256a2dc43f5f1c1d8a7c7cc049c9baf0e92349f1d0e6fa43d793629"
+  },
+  {
+   "text": "後で",
+   "mp3": "audio/model/184c1a3ae90a8bf665.mp3",
+   "seconds": 1.09,
+   "sha256": "6e50f3654584e22821bf764e81619828872ba57c1a9df17ab68a80bf374cf21a"
+  },
+  {
+   "text": "それから",
+   "mp3": "audio/model/f791d1edc8db5d2c17.mp3",
+   "seconds": 1.48,
+   "sha256": "7691d71055fae8e26413d4ac73b6ca2577f28826507427f94c36c9211cd5cb3c"
+  },
+  {
+   "text": "そして",
+   "mp3": "audio/model/b4d8abea051405efed.mp3",
+   "seconds": 1.315,
+   "sha256": "e05cfaabc4eae53c3e883ec55c5dd06ed9aa8f05e650c94015bc1e7b13aa1278"
+  },
+  {
+   "text": "でも",
+   "mp3": "audio/model/870b8730ba39c8f11f.mp3",
+   "seconds": 1.075,
+   "sha256": "dd71df81cb1df04a473b99a10515bdefa613bb908df6892ad93d4f385d3ab1f2"
+  },
+  {
+   "text": "だから",
+   "mp3": "audio/model/7ff97b2f65b6ae3f7b.mp3",
+   "seconds": 1.25,
+   "sha256": "a78ac5879af10274dcdddee584a47842dc2eaf5dbfe1fb5a8d08eba8bfc2d63f"
+  },
+  {
+   "text": "また",
+   "mp3": "audio/model/35a08bff92ef5b1fbc.mp3",
+   "seconds": 1.095,
+   "sha256": "595674e62cf8a288d167b5ecce2c17c43e44416efdf26eead6aad733790bcad2"
+  },
+  {
+   "text": "例えば",
+   "mp3": "audio/model/91a3c41d8025832759.mp3",
+   "seconds": 1.33,
+   "sha256": "021b3df8d5868fa84d02b3b441708af6f357560f6a20e3ec446a1fa66f7909d3"
+  },
+  {
+   "text": "もう一度",
+   "mp3": "audio/model/caee485482e929eace.mp3",
+   "seconds": 1.45,
+   "sha256": "f48dd32e30bb23b254d0964ab8267dafede35cfee159296a6d94e181c599e30c"
+  },
+  {
+   "text": "アイス",
+   "mp3": "audio/model/4fe629d7bc82344a3e.mp3",
+   "seconds": 1.175,
+   "sha256": "65741a65b8a69529fe40292ae3b9532271e68d3bf007ff4a875899c17ee95027"
+  },
+  {
+   "text": "ガ",
+   "mp3": "audio/model/0ce4a3ddbd00020fc8.mp3",
+   "seconds": 0.94,
+   "sha256": "02eaa2d510e2780e3c1e211bd720bcd46afd6f12e7a01513c63102c55a9e5771"
+  },
+  {
+   "text": "ギ",
+   "mp3": "audio/model/1ede47e1681e96caa6.mp3",
+   "seconds": 0.88,
+   "sha256": "7bd494c844b8fc9d300cd5738724f5bc824598f227882123ea8958bec24c4cb2"
+  },
+  {
+   "text": "グ",
+   "mp3": "audio/model/64a67eee96655af852.mp3",
+   "seconds": 0.88,
+   "sha256": "31d3335adb4c7a97de715f5b1cd40616f8f22fb550b3b2a9c70a25b3dd4c48ad"
+  },
+  {
+   "text": "ゲ",
+   "mp3": "audio/model/4fa4e281067f1c932b.mp3",
+   "seconds": 0.94,
+   "sha256": "6d2bc72acb4efdd3c014a8d0cdd6a9a13038d4b60702c4f6e80f182ab9b2fcf1"
+  },
+  {
+   "text": "ゴ",
+   "mp3": "audio/model/c284cc889cb8a6c4b0.mp3",
+   "seconds": 0.94,
+   "sha256": "bf388ebb2cfce3a8cea920ce0c34e121272fb175ba4fded0fd069be12934dceb"
+  },
+  {
+   "text": "ザ",
+   "mp3": "audio/model/ee84cff607134549dc.mp3",
+   "seconds": 0.975,
+   "sha256": "23a0589d37b4704ea6500175d0deb029345b381bf58f3fd0d27b33a1b1751958"
+  },
+  {
+   "text": "ジ",
+   "mp3": "audio/model/fde72e59dd4a50aa51.mp3",
+   "seconds": 0.915,
+   "sha256": "1e1d7fee495f6bd48a8d6a6d83c391faa06cf95c31ce2552485ba4f08e98705d"
+  },
+  {
+   "text": "ズ",
+   "mp3": "audio/model/23076f29d7521e2a71.mp3",
+   "seconds": 0.915,
+   "sha256": "c4f4dfe43a03815d50b06d8b3cf537f9436c72edc63c6e1811423582ff4c95be"
+  },
+  {
+   "text": "ゼ",
+   "mp3": "audio/model/d917be71ffac525f3a.mp3",
+   "seconds": 0.975,
+   "sha256": "33ccf31bdd53798200e885c623d61dc1e240b83592cfd9c5e770de60acf5ce0b"
+  },
+  {
+   "text": "ゾ",
+   "mp3": "audio/model/3c91b482464711496a.mp3",
+   "seconds": 0.975,
+   "sha256": "f79fa18c452f3051bfec5d08e3382c8ef47306e3644dbfa059ec9ae7bd1bc2bc"
+  },
+  {
+   "text": "ダ",
+   "mp3": "audio/model/d79edd02b3cd414055.mp3",
+   "seconds": 0.93,
+   "sha256": "deec7fc1ca652ab152171a862772cf30a10d24c6fea3d976c2f8a93c5d4a60c4"
+  },
+  {
+   "text": "ヂ",
+   "mp3": "audio/model/74c96f97cd9c5f74d4.mp3",
+   "seconds": 0.915,
+   "sha256": "1e1d7fee495f6bd48a8d6a6d83c391faa06cf95c31ce2552485ba4f08e98705d"
+  },
+  {
+   "text": "ヅ",
+   "mp3": "audio/model/c7662e61270c76924f.mp3",
+   "seconds": 0.915,
+   "sha256": "c4f4dfe43a03815d50b06d8b3cf537f9436c72edc63c6e1811423582ff4c95be"
+  },
+  {
+   "text": "デ",
+   "mp3": "audio/model/699f405c84d9438ec2.mp3",
+   "seconds": 0.895,
+   "sha256": "28ae66fb213640b9fd7d210a732248e3b5d126a7f69058f02b3fdaef1077ef8b"
+  },
+  {
+   "text": "ド",
+   "mp3": "audio/model/712d53db3a27953878.mp3",
+   "seconds": 0.93,
+   "sha256": "1ecbf80f332111f77b7e6094115609aafd66e5273b58b7acda65b1b613316daf"
+  },
+  {
+   "text": "バ",
+   "mp3": "audio/model/05493030fbfdb7baac.mp3",
+   "seconds": 0.93,
+   "sha256": "23ece23de7bd9d472809821775eb148253148be4abc01ee35a9b4c20b2a8f4d6"
+  },
+  {
+   "text": "ビ",
+   "mp3": "audio/model/b607e5b6b6c1be6421.mp3",
+   "seconds": 0.87,
+   "sha256": "7a5ae8b22627726f7e20cb85fc56296dcc49c326b5ed5639d0b25713a6bfbba0"
+  },
+  {
+   "text": "ブ",
+   "mp3": "audio/model/981566a722787e2e9c.mp3",
+   "seconds": 0.87,
+   "sha256": "c65b6d8dfe7e80331a8ec58d0b73ef04260e0783120f8170898e309150aceeaf"
+  },
+  {
+   "text": "ベ",
+   "mp3": "audio/model/9fbb4234bd2446302b.mp3",
+   "seconds": 0.93,
+   "sha256": "3fc08481f22df541b565d260116f6f8271d6818e4c99d0b4c913ac6a351a5b8a"
+  },
+  {
+   "text": "ボ",
+   "mp3": "audio/model/3fa71ead9a69b4ecd5.mp3",
+   "seconds": 0.93,
+   "sha256": "8571a499e3519129ea6e68044ee57653604ae4fd935165954f38439b554a0186"
+  },
+  {
+   "text": "パ",
+   "mp3": "audio/model/0352b0ed3717b2ad3c.mp3",
+   "seconds": 0.945,
+   "sha256": "432a5157257810e3f510b9d36c1165aae3870fe3cb52f00522922e4ca5fd03b0"
+  },
+  {
+   "text": "ピ",
+   "mp3": "audio/model/62e25c17ef8aa1d343.mp3",
+   "seconds": 0.885,
+   "sha256": "4c117413f47144784ce1ff6de8862887f7dc34155d058aae3093678d7fbbb793"
+  },
+  {
+   "text": "プ",
+   "mp3": "audio/model/40d0b0b23fd7fea36d.mp3",
+   "seconds": 0.885,
+   "sha256": "480e77ed300be84a256a0677db9854b0efb362e1a9742daa50e4cc74ca9a3b31"
+  },
+  {
+   "text": "ペ",
+   "mp3": "audio/model/0ba10292bcf21f7efe.mp3",
+   "seconds": 0.945,
+   "sha256": "a2f3b5a765696b8cce408853d0657646f3d27821d83dc8c91c53793cf9e797c0"
+  },
+  {
+   "text": "ポ",
+   "mp3": "audio/model/56ae0008815437ae57.mp3",
+   "seconds": 0.945,
+   "sha256": "031e90cf7ba507d2124f1df08e312f727dc07f3c7822c8b57e962d7ad5c7bcb8"
+  },
+  {
+   "text": "キャ",
+   "mp3": "audio/model/0591d04f30a9c57193.mp3",
+   "seconds": 0.98,
+   "sha256": "ec3e88d0314bb60b4cb932de3256cf97277c8b4fa7e31ba8c83b2d00c607d211"
+  },
+  {
+   "text": "キュ",
+   "mp3": "audio/model/9ff2dc9d0618e08129.mp3",
+   "seconds": 0.915,
+   "sha256": "f30160f8a7fff6a2638ef5ce094b66109fb26260a291eb35f589d2d2010bfccb"
+  },
+  {
+   "text": "キョ",
+   "mp3": "audio/model/aa13f0d5f44efad4da.mp3",
+   "seconds": 0.975,
+   "sha256": "5d2f3524f732cc683a588da6d62ddf5439a38355775f03aa28dbf54e9cc9805b"
+  },
+  {
+   "text": "シャ",
+   "mp3": "audio/model/864ee655e6b4e597bc.mp3",
+   "seconds": 1.065,
+   "sha256": "e2928aeb84b184080371270a8bfe14b95cd2852420b87da9d16874c02aa21937"
+  },
+  {
+   "text": "シュ",
+   "mp3": "audio/model/4a66252980d9310b94.mp3",
+   "seconds": 1.005,
+   "sha256": "b98e5eae3087541ae5a71c8ef0c98bbb42d300435a2186493175a40e6be388fd"
+  },
+  {
+   "text": "ショ",
+   "mp3": "audio/model/b834003b661e9c5ad4.mp3",
+   "seconds": 1.065,
+   "sha256": "bf06209abba15d72b5f4472535e183ec2969fc441f5e85cba7073a295c058cb8"
+  },
+  {
+   "text": "チャ",
+   "mp3": "audio/model/7df1e4d2b3a7233227.mp3",
+   "seconds": 1.015,
+   "sha256": "07723525b77e25a3686f5680e1b1efe05462d4bc16abc8906822477631973762"
+  },
+  {
+   "text": "チュ",
+   "mp3": "audio/model/bd434b5d0de4d112fb.mp3",
+   "seconds": 0.955,
+   "sha256": "3cd7f381a641e4a712f40ff7f432b0fbdedb35094c2689de984a6a9ed0abb4ba"
+  },
+  {
+   "text": "チョ",
+   "mp3": "audio/model/5095be98853744bedf.mp3",
+   "seconds": 1.015,
+   "sha256": "2d33e84049bc1bdf2b60697c62d753ef15a0cef80feb19c7682192a021d4f1c6"
+  },
+  {
+   "text": "ニャ",
+   "mp3": "audio/model/ece9fc59d4092d0833.mp3",
+   "seconds": 0.945,
+   "sha256": "931d11fa54370e716062d470d6c0e48a49670d69ae7204faed72da65010fc7b3"
+  },
+  {
+   "text": "ニュ",
+   "mp3": "audio/model/3831b3a826823531ce.mp3",
+   "seconds": 0.885,
+   "sha256": "31fdb3914c979e8ea477d066a6dbb4024ce2348913b3e95a7712fbbde399f257"
+  },
+  {
+   "text": "ニョ",
+   "mp3": "audio/model/4a1c42b5e883125e7e.mp3",
+   "seconds": 0.945,
+   "sha256": "9891739b0feda6deeb6df7fe24497902c5c8f0ed6e98234149fc76744c66292e"
+  },
+  {
+   "text": "ヒャ",
+   "mp3": "audio/model/c5c3647fc9efc86375.mp3",
+   "seconds": 0.98,
+   "sha256": "097977214536c1d5aaa37a86dc37e83cacf3be9f4d542f35ed5aa706276fc020"
+  },
+  {
+   "text": "ヒュ",
+   "mp3": "audio/model/b4944a090e4e8636b5.mp3",
+   "seconds": 0.92,
+   "sha256": "0e190df8c4888c688588d1ec210d8512a0ce938b8b9b2c664982b44f47a4ceb5"
+  },
+  {
+   "text": "ヒョ",
+   "mp3": "audio/model/5052cf5f1dcdfb391b.mp3",
+   "seconds": 0.98,
+   "sha256": "c91075a9143d47888aaf0b00ec97d3e5c952173574411f666133ec6e9090677e"
+  },
+  {
+   "text": "ミャ",
+   "mp3": "audio/model/bf4799ac0c166ad0a4.mp3",
+   "seconds": 0.945,
+   "sha256": "9a67917a55de8e13f62d4a8fb901f4857c1eb250c486e7e6bacf3eaab8eb9900"
+  },
+  {
+   "text": "ミュ",
+   "mp3": "audio/model/2f91297709f20a101d.mp3",
+   "seconds": 0.885,
+   "sha256": "2cf590f86c709b37c03b64f4fb8a02ac70d986e2104ed6de9930e24ff4aa01ff"
+  },
+  {
+   "text": "ミョ",
+   "mp3": "audio/model/67df8e7d0e7c858494.mp3",
+   "seconds": 0.945,
+   "sha256": "6831957448b6951a3bdf5fd73c63459091dbeec638047be5d6854bdae0268225"
+  },
+  {
+   "text": "リャ",
+   "mp3": "audio/model/a4975cde2f1a9501f1.mp3",
+   "seconds": 0.945,
+   "sha256": "2af6c67bd2ebe083f6693f0a03b286f98cc02a37d231e67ba190b41a7e60802f"
+  },
+  {
+   "text": "リュ",
+   "mp3": "audio/model/02ac5cf8f61bccdcc6.mp3",
+   "seconds": 0.885,
+   "sha256": "96059edbaec25bc5ad6f11caaa22409100018c3ef94d1ac8fe88603442f02bb3"
+  },
+  {
+   "text": "リョ",
+   "mp3": "audio/model/1a02eacdd4a952fcdb.mp3",
+   "seconds": 0.945,
+   "sha256": "ef60b5a2a52cba10092b6ac17e8b4948f88cb9c8cc5a8530a79503e8f6e59e87"
+  },
+  {
+   "text": "ギャ",
+   "mp3": "audio/model/338ac204646caa7813.mp3",
+   "seconds": 0.94,
+   "sha256": "c68d999f26da3e2243a9d327d5e2cb8ad6288871ee774c2ab8732a729a4a35f0"
+  },
+  {
+   "text": "ギュ",
+   "mp3": "audio/model/4c2c437fd1f351f5a2.mp3",
+   "seconds": 0.88,
+   "sha256": "eb22455873885044b660862810565339f656152ba04c8f38dd348dcf5c8962f3"
+  },
+  {
+   "text": "ギョ",
+   "mp3": "audio/model/ff2a38b4e738900a66.mp3",
+   "seconds": 0.94,
+   "sha256": "963a35ada546c62d803fc03ec6151b77c552a92199a3dbb3b16c12d8042decca"
+  },
+  {
+   "text": "ジャ",
+   "mp3": "audio/model/bc3d3754d60a56479b.mp3",
+   "seconds": 0.975,
+   "sha256": "a30cc5564ac73c406e8c2687af30444bedc669b7fb245795cc787d6a3bb3b8f2"
+  },
+  {
+   "text": "ジュ",
+   "mp3": "audio/model/446fd334a07dfa9a5e.mp3",
+   "seconds": 0.915,
+   "sha256": "cc2f4fa4562793ce00bdc34e8a49236605c6387e531464df21256f18f51469b1"
+  },
+  {
+   "text": "ジョ",
+   "mp3": "audio/model/0fe7080fdd9ff011a6.mp3",
+   "seconds": 0.975,
+   "sha256": "15585c54cf37b46434858dc5094d8ec58fba85cac4c83617a2ecbb645fde5014"
+  },
+  {
+   "text": "ビャ",
+   "mp3": "audio/model/e25f630e79b1764d3f.mp3",
+   "seconds": 0.93,
+   "sha256": "475c1a23eb1b84d18aa4d07841e1fea138c9944a386360e6adcec62fa86b6fc8"
+  },
+  {
+   "text": "ビュ",
+   "mp3": "audio/model/fe1cd7f12021580198.mp3",
+   "seconds": 0.87,
+   "sha256": "2a710e0b909de134b147eee17639868ea8feb47c7b4624f5689cbbd3ab158420"
+  },
+  {
+   "text": "ビョ",
+   "mp3": "audio/model/395604c3fffdcd4968.mp3",
+   "seconds": 0.93,
+   "sha256": "8571a499e3519129ea6e68044ee57653604ae4fd935165954f38439b554a0186"
+  },
+  {
+   "text": "ピャ",
+   "mp3": "audio/model/740c47539ad353628e.mp3",
+   "seconds": 0.945,
+   "sha256": "0489eae05e8038051a1f7f600a63174c0b789522e9f4a846092158fb17e2126a"
+  },
+  {
+   "text": "ピュ",
+   "mp3": "audio/model/7a7cd44b73fbadc92d.mp3",
+   "seconds": 0.885,
+   "sha256": "c35aca4ac6375d44d461d9baa61333e9f3c84112f77e29287c069df4ee416358"
+  },
+  {
+   "text": "ピョ",
+   "mp3": "audio/model/ecc2ae7a8befcc2642.mp3",
+   "seconds": 0.945,
+   "sha256": "1ba2a8fffb052a949eabe7a1d04632d0f1dd135037b4edbe4cc8fa8a706a8f06"
+  },
+  {
+   "text": "キッテ",
+   "mp3": "audio/model/3593e9c003e4071b62.mp3",
+   "seconds": 1.205,
+   "sha256": "d2901d663f4b23e4b86948d3ab4b41faf37b1580a1fd5730f979fb0952db5554"
+  },
+  {
+   "text": "ガッコウ",
+   "mp3": "audio/model/8ead0669792e77b66e.mp3",
+   "seconds": 1.305,
+   "sha256": "b7fd5cdcbf0ef2cc5dc12ccd4b290daa1cb170867955f071483633f184513678"
+  },
+  {
+   "text": "オバサン",
+   "mp3": "audio/model/94df126cbc42eff593.mp3",
+   "seconds": 1.235,
+   "sha256": "00b8e6b971e89f70468ed14d5dd1f85d372d7af7abe8b3f97a3e990f094ee892"
+  },
+  {
+   "text": "オバアサン",
+   "mp3": "audio/model/7ffe6d2c808fa06a3f.mp3",
+   "seconds": 1.235,
+   "sha256": "91bb6aa5659377a7278404a3c15a16731beac5b63ff0add55fab52142ccc757b"
+  },
+  {
+   "text": "イス",
+   "mp3": "audio/model/9039b6af44e372b5ed.mp3",
+   "seconds": 1.06,
+   "sha256": "c956b85e13a24e3f181ce6986bb7889c11050637c309c6d04f4583b0dd455f47"
+  },
+  {
+   "text": "ウサギ",
+   "mp3": "audio/model/2107912f19973db2d4.mp3",
+   "seconds": 1.155,
+   "sha256": "c292c4ef475eadc15c2457c1c1f0ce90a85d2cec1da8829d0e96590cb23a44a2"
+  },
+  {
+   "text": "エビ",
+   "mp3": "audio/model/bf7d0fdb2816335c32.mp3",
+   "seconds": 0.995,
+   "sha256": "55da462a13593c889001351b6e34ca103fc8a65cdc34eeaf6caf75459218f177"
+  },
+  {
+   "text": "オレンジ",
+   "mp3": "audio/model/0349fe3db634e0ab49.mp3",
+   "seconds": 1.225,
+   "sha256": "cce432977a76704007339e5ca772b28ea1bc09322d25ffbf845ed506f54c5c49"
+  },
+  {
+   "text": "キウイ",
+   "mp3": "audio/model/6f9e8b6bfca944821d.mp3",
+   "seconds": 1.085,
+   "sha256": "ab54548f6b10692c20e6a2e0959515146f5b4a76067d101ece933ed223b1a39a"
+  },
+  {
+   "text": "シール",
+   "mp3": "audio/model/91e754e43ffb69d237.mp3",
+   "seconds": 1.2,
+   "sha256": "6379704c44ddc6aa800b6f8a21819cafea9e900bd7f8001c54ab230dd7749cf9"
+  },
+  {
+   "text": "セロリ",
+   "mp3": "audio/model/5fc84e7417cce5e2a3.mp3",
+   "seconds": 1.225,
+   "sha256": "484d8f81f8ffbe659a4e8312066773a3a531324db8a501dd7917cf6eeb8dcc49"
+  },
+  {
+   "text": "ソファ",
+   "mp3": "audio/model/ccdc33c4fe8be94327.mp3",
+   "seconds": 1.225,
+   "sha256": "69a42290a4986bdcd99ed5058000e667cfa41cf454e18ebb0734b86f92b93fae"
+  },
+  {
+   "text": "ツナ",
+   "mp3": "audio/model/e05cb575446b116275.mp3",
+   "seconds": 1.15,
+   "sha256": "45d2be05988a4f04357ad83e7c041fabad6d2ef7c6ce06781d364e848a5f2df4"
+  },
+  {
+   "text": "カヌー",
+   "mp3": "audio/model/c89365288c9e012570.mp3",
+   "seconds": 1.16,
+   "sha256": "34934d667fc311cf9445fac912325829a100ddfcf9be78c9ee76bc935e914fd5"
+  },
+  {
+   "text": "ハム",
+   "mp3": "audio/model/6cdd362f919d3c36ac.mp3",
+   "seconds": 1.065,
+   "sha256": "6c346f9644e9febc1b992a72c19683aeeab42e0793e26b514059cd7479ca246a"
+  },
+  {
+   "text": "フライ",
+   "mp3": "audio/model/b88057ad1fa2afa981.mp3",
+   "seconds": 1.125,
+   "sha256": "b871087a0ee8e0dfb83b610d431df2278ddd9018de7d4260885c16317163edfb"
+  },
+  {
+   "text": "ヘルメット",
+   "mp3": "audio/model/980035d54176097d1d.mp3",
+   "seconds": 1.45,
+   "sha256": "d943d5f15cad4028a4cc99e97c20d293b1314dcc94f0730795cae119aeb086da"
+  },
+  {
+   "text": "マスク",
+   "mp3": "audio/model/939627cad6d52d5a6c.mp3",
+   "seconds": 1.17,
+   "sha256": "464a4c64fcb7b88acfd9d3e768cc152d68794898d0f6c8299ba0899a3c8247de"
+  },
+  {
+   "text": "ミルク",
+   "mp3": "audio/model/ce5d99e2011980e1c8.mp3",
+   "seconds": 1.2,
+   "sha256": "83f9fb3bf1a84f23e1d46f1b492454ca628ee9c5b83f6e99ce0d64b8cd2928ab"
+  },
+  {
+   "text": "ガム",
+   "mp3": "audio/model/444dc65d07a6009b63.mp3",
+   "seconds": 1.025,
+   "sha256": "02e2bda82112ad855ee4f2c07c2fa5cf5666687f97618ef58ecfe12f797c315e"
+  },
+  {
+   "text": "メモ",
+   "mp3": "audio/model/99fa5c96e07ec49d52.mp3",
+   "seconds": 1.09,
+   "sha256": "edf931c0c9dbff96e2470a8eccf301a97c58e7438491da92e704e837e4944976"
+  },
+  {
+   "text": "モモ",
+   "mp3": "audio/model/7c9e444014180cfba4.mp3",
+   "seconds": 1.09,
+   "sha256": "760f2a7f501bd7ca1092bf39f996931febbebd1aaf5aca095f0c8aee85cc0d37"
+  },
+  {
+   "text": "タイヤ",
+   "mp3": "audio/model/602dda17e83201694d.mp3",
+   "seconds": 1.17,
+   "sha256": "39907c15cd3ae30ad6fd1ee153e7203e7d81d7aba646923104b22a4a9265ed47"
+  },
+  {
+   "text": "ユキ",
+   "mp3": "audio/model/c157d50efe0bd504d2.mp3",
+   "seconds": 1.1,
+   "sha256": "85cb844d6f3f6bf53840fdbca32911d03fe1f5fff923f066ea143adad4938f15"
+  },
+  {
+   "text": "ヨーグルト",
+   "mp3": "audio/model/c49008d096510f1d3b.mp3",
+   "seconds": 1.455,
+   "sha256": "908c8d1fff4785e9e65cf4e9c5e9729682f83e500afd3934fcb859488e409886"
+  },
+  {
+   "text": "リボン",
+   "mp3": "audio/model/b087a907cc41f5ade8.mp3",
+   "seconds": 1.07,
+   "sha256": "de71c94844485ad9b01dc9a356456dae4880970d053b52dcf4aef84743214942"
+  },
+  {
+   "text": "ルール",
+   "mp3": "audio/model/69dbb3e571b6b6c60a.mp3",
+   "seconds": 1.11,
+   "sha256": "2439d2acbaf85d0df48206e43a9305770d58e955afde553aeb38407c9d7477c0"
+  },
+  {
+   "text": "レモン",
+   "mp3": "audio/model/af642bfc238919d8f6.mp3",
+   "seconds": 1.075,
+   "sha256": "f1fb87ee4b9a35bfa85459df5f2f612ce9d116e13f07150ce1173b3623079075"
+  },
+  {
+   "text": "ロボット",
+   "mp3": "audio/model/efd5824f75b79a12c5.mp3",
+   "seconds": 1.305,
+   "sha256": "393a4da0bd81b16fcea3028602a4896799dc437cafa3b059142d8a1fce99f5a9"
+  },
+  {
+   "text": "ワイン",
+   "mp3": "audio/model/cde464658373ba1c51.mp3",
+   "seconds": 1.015,
+   "sha256": "88d6d44d2f139af14db9a5884e39bd8ffd793261b6048bc48fb30d07b739dd86"
+  },
+  {
+   "text": "リスト",
+   "mp3": "audio/model/6ab7e53c7595d5d91c.mp3",
+   "seconds": 1.21,
+   "sha256": "cc3a091c49892e5fe3a8c2c40bcec810b13a07a3e05e32af1e2cec673ee0faeb"
+  },
+  {
+   "text": "明日、駅の前で会いましょう。時間は九時です。",
+   "mp3": "audio/model/4951cc92720cb4591f.mp3",
+   "seconds": 4.68,
+   "sha256": "ff334661374fc8970112c33eec519919ad0059949a257f2c678fe867f4e393ba"
+  },
+  {
+   "text": "私はコーヒーを飲みます。妹は水を飲みます。",
+   "mp3": "audio/model/214f3f02cac3dc6ccc.mp3",
+   "seconds": 4.67,
+   "sha256": "31282a8aa3df8d28fbb9f14757c63288c60a13fe2d85a22927b3a63ff10dbbc4"
+  },
+  {
+   "text": "家から学校まで、バスで十五分です。",
+   "mp3": "audio/model/e1e89387f1be680aba.mp3",
+   "seconds": 3.96,
+   "sha256": "409b76afbcfb664e2ffd4f2ad0afddc72eb95b9c93be47d7294d1d68d4f5e83e"
+  },
+  {
+   "text": "りんごを三つと、みかんを二つ買いました。",
+   "mp3": "audio/model/21777e76d077a326bc.mp3",
+   "seconds": 3.9,
+   "sha256": "01af4a96c4bfddba427f7dbdcb9d09b1792bf874cdff45e6d4106b51b017d12f"
+  },
+  {
+   "text": "いつも七時に起きます。でも、今日は八時に起きました。",
+   "mp3": "audio/model/28fec5535cbbe16f01.mp3",
+   "seconds": 5.37,
+   "sha256": "0346ffcce9fd4470ef4cb65afbde7937f7bd5a8e27f8f7aca3f77a46926de26a"
+  },
+  {
+   "text": "財布はあります。でも、かばんの中に鍵がありません。",
+   "mp3": "audio/model/846817cc68016bf309.mp3",
+   "seconds": 5.26,
+   "sha256": "665733482c27ba1ccc5055257fbcebb9199edfb3b78bf9d32de60bf2ef0815c5"
+  },
+  {
+   "text": "私は学生です。",
+   "mp3": "audio/model/672ded26ea3a72ec94.mp3",
+   "seconds": 1.985,
+   "sha256": "a13a9df1d9e6c9c8d45eae526eb8d9f7298990d177536bcf580f9e3d1c0b9fb8"
+  },
+  {
+   "text": "これは本ですか。",
+   "mp3": "audio/model/87c1a768d5a3a78ffc.mp3",
+   "seconds": 1.745,
+   "sha256": "cb3e576ef10bd67396ba9ba0f6e282877602e667dbfc45721aa1e051ba60c69a"
+  },
+  {
+   "text": "これは私の傘です。",
+   "mp3": "audio/model/411dfb00eb3fc3c4f5.mp3",
+   "seconds": 2.2,
+   "sha256": "a29baaa55bf6acb0af3211e5ceb45c095a89ec997cb16405b3dbcc94fd05110f"
+  },
+  {
+   "text": "私も学生です。",
+   "mp3": "audio/model/2d707159e336aaa26a.mp3",
+   "seconds": 2.005,
+   "sha256": "b24df70591fa30c2526e32428142034a4c960d69c3fe54694dca1b807ae1b3b8"
+  },
+  {
+   "text": "この本は私のです。",
+   "mp3": "audio/model/4715cbd693fb1a331c.mp3",
+   "seconds": 2.14,
+   "sha256": "d6dfc4982673d059528dae5d45a7fbc2c5bf2d8ff96cd101cfdd95b9825aa5fa"
+  },
+  {
+   "text": "昨日は休みでした。",
+   "mp3": "audio/model/be06a218bf281e4d87.mp3",
+   "seconds": 1.985,
+   "sha256": "5702dc3430a532b7d590ed47b4960410569bf3a3534c8fbffa10e36d8686a5fe"
+  },
+  {
+   "text": "パンを食べます。",
+   "mp3": "audio/model/b54249200c5e44e106.mp3",
+   "seconds": 1.51,
+   "sha256": "4ad157f864c50c6c64ffb7a32d29e9e3d700e6daa9043b8ec03ed10c30b6cd66"
+  },
+  {
+   "text": "学校へ行きます。",
+   "mp3": "audio/model/716938e17fa5c3dc5e.mp3",
+   "seconds": 1.715,
+   "sha256": "fdb161c148353be585b986a1e9c8a0db69cf37d45eecd75b9ef8df0308cf2c0b"
+  },
+  {
+   "text": "図書館で勉強します。",
+   "mp3": "audio/model/e19f16c3aab3616972.mp3",
+   "seconds": 2.19,
+   "sha256": "415938e623c65014c03fc164270036e7b4d5a693776cb1d31e58a4723ddeb8fa"
+  },
+  {
+   "text": "七時に起きます。",
+   "mp3": "audio/model/f30065b03bf7e0d64c.mp3",
+   "seconds": 1.78,
+   "sha256": "5bee447fe862d736f3bd62e8f3d73eed313121bc7646fd38a34c8121d70f71c3"
+  },
+  {
+   "text": "庭に猫がいます。",
+   "mp3": "audio/model/57863fee2a6688ae52.mp3",
+   "seconds": 1.83,
+   "sha256": "72e199b7f7cb24b45b39e3c374e1fa41c7eba39152d8d81ac09df632210fa025"
+  },
+  {
+   "text": "昨日、本を読みました。",
+   "mp3": "audio/model/364909b7c02973ee0c.mp3",
+   "seconds": 2.675,
+   "sha256": "4ae839046079141c9c384e022e9b9f1dbc4fafb6ab0ddf12117ff36d2ef50784"
+  },
+  {
+   "text": "電車で行きます。",
+   "mp3": "audio/model/74f0d6182877d74697.mp3",
+   "seconds": 1.635,
+   "sha256": "4bfa09383bda8e5d680c88e87489a83f1515f49d17e219e54739b5f9dc6e5d05"
+  },
+  {
+   "text": "友達と映画を見ます。",
+   "mp3": "audio/model/ae1d7631926018d3a9.mp3",
+   "seconds": 2.165,
+   "sha256": "dbf566627d07a3c9340afd3aa9f6e97eef44c4bd9fce910f9e72627c4cb5ef03"
+  },
+  {
+   "text": "九時から五時までです。",
+   "mp3": "audio/model/dc05b399b4aa9990c3.mp3",
+   "seconds": 1.995,
+   "sha256": "d1c129833f63c1d7db679a3277e45456fb9368ccb7c9218b330819f6c22288c6"
+  },
+  {
+   "text": "静かな町です。",
+   "mp3": "audio/model/b4da516b7d80c8afb6.mp3",
+   "seconds": 1.82,
+   "sha256": "73b2b9aa41853f3436c8f15e7cc01d513d4d44862c9ba931b4529d0ddb872cb0"
+  },
+  {
+   "text": "この店は高くないです。",
+   "mp3": "audio/model/39959d074f2e87b7df.mp3",
+   "seconds": 2.25,
+   "sha256": "78ba844dda6ce3b19611d57d055655149f065e23d175af8b58b506488054c8e1"
+  },
+  {
+   "text": "私は猫が好きです。",
+   "mp3": "audio/model/26599eb69055f2d67d.mp3",
+   "seconds": 2.165,
+   "sha256": "83931b998831dba9266df88136bd600cbd0321e3d6d0503ef21a28f7dd2f5cea"
+  },
+  {
+   "text": "水を飲みたいです。",
+   "mp3": "audio/model/256943c6d1f5c503b9.mp3",
+   "seconds": 1.765,
+   "sha256": "7421a71efb7d3cabd5c66fa5fd54d1c34a0b17096344229a3959b45bcdd0147d"
+  },
+  {
+   "text": "一緒に昼ご飯を食べませんか。",
+   "mp3": "audio/model/da0fb7257ea98392cc.mp3",
+   "seconds": 2.82,
+   "sha256": "84e5789217660e3db71bf9796b80c324525cc12778c91763f05f8107b98f11a7"
+  },
+  {
+   "text": "ここに名前を書いてください。",
+   "mp3": "audio/model/4e6fad36c2132fd1be.mp3",
+   "seconds": 2.555,
+   "sha256": "555c333f2a419ca51b8d0e4278d1e5a2edfc55556263bab6f91cfedc3a45fd1d"
+  },
+  {
+   "text": "今、本を読んでいます。",
+   "mp3": "audio/model/b9d255b919ac8c9eaf.mp3",
+   "seconds": 2.535,
+   "sha256": "cce494890bdcaa81dfdf66a16a2f705dc483f5aded1f2015c33eac1efd882433"
+  },
+  {
+   "text": "ここで写真を撮ってもいいですか。",
+   "mp3": "audio/model/feac2f539d572c97d8.mp3",
+   "seconds": 2.8,
+   "sha256": "abc1abefce37d32e46d68a734cf407f2aea2d5968ffaffea4d743ee88a90f60b"
+  },
+  {
+   "text": "朝ご飯を食べて、学校に行きます。",
+   "mp3": "audio/model/0d9752cd31723419e4.mp3",
+   "seconds": 3.62,
+   "sha256": "dfcb86757f3f73c9c171976016efc03cb2065fdeeecc15034b1259b0d18c064a"
+  },
+  {
+   "text": "今日は昨日より暑いです。",
+   "mp3": "audio/model/2ac3f6adfab5c60438.mp3",
+   "seconds": 2.275,
+   "sha256": "683c1344d6bb0cd7b7cc95256406c9f0b55a0d258e5cf3e0944945fe2a0330ad"
+  },
+  {
+   "text": "雨ですから、家にいます。",
+   "mp3": "audio/model/3df52d6dc299df0302.mp3",
+   "seconds": 2.675,
+   "sha256": "112c897f1b96ac5e433e6dcc68b24353a19d2c48149215f128421b2147e6c525"
+  },
+  {
+   "text": "切符を二枚ください。",
+   "mp3": "audio/model/2952de43e84679818c.mp3",
+   "seconds": 2.12,
+   "sha256": "b707ce0c7c4c16fbf98b8683dc13330bc24595fa2b4a17872a86a9a9976eb43b"
+  },
+  {
+   "text": "愛をこめて。",
+   "mp3": "audio/model/c66a06fbc3ca11c9ec.mp3",
+   "seconds": 1.49,
+   "sha256": "e4e82cf04e95fdfeb2eb882c51dd0bb38e457fc7069679aaae72ccb28855adfa"
+  },
+  {
+   "text": "机の上にあります。",
+   "mp3": "audio/model/ee07f6477f571d2948.mp3",
+   "seconds": 1.935,
+   "sha256": "b22feb679ea3a83fe5c4c5004d7594a592ef874c48a1819efc0c3f65e219ca03"
+  },
+  {
+   "text": "家に帰ります。",
+   "mp3": "audio/model/21c95bbda892307952.mp3",
+   "seconds": 1.64,
+   "sha256": "14adc223d0723bee2bf8906489e36e650ade41f2d78a16258e02e32aad72a455"
+  },
+  {
+   "text": "好きな色は青です。",
+   "mp3": "audio/model/843277c2997c093e97.mp3",
+   "seconds": 1.87,
+   "sha256": "7f8b48b0148f190128e6aa2a99d0065ca733ea143445e802af0a0f30f69e88ca"
+  },
+  {
+   "text": "絵をかきます。",
+   "mp3": "audio/model/cf2190b4ae9e0615ff.mp3",
+   "seconds": 1.43,
+   "sha256": "6fba57a79b83dd56df008a84faa4ef3d66c7cdecee3bf0e2c5f84ad4e25ff79f"
+  },
+  {
+   "text": "駅へ行きます。",
+   "mp3": "audio/model/c708f83a7768bfa431.mp3",
+   "seconds": 1.495,
+   "sha256": "c633bd12348d36590723dc43b0863317a87de88baa367b3bee5db352847f0063"
+  },
+  {
+   "text": "朝、水を飲みます。",
+   "mp3": "audio/model/135b596caec80fb19e.mp3",
+   "seconds": 2.44,
+   "sha256": "0b3b898d24a946a182292224b4324aa6eb14d8a52685b968d88d8a08dcc52a46"
+  },
+  {
+   "text": "足が痛いです。",
+   "mp3": "audio/model/99849c907883185317.mp3",
+   "seconds": 1.625,
+   "sha256": "47c7e10447f96e22feac06a2d63eab74cc6739754615469d8fb20c5df340e5c3"
+  },
+  {
+   "text": "椅子に座ります。",
+   "mp3": "audio/model/6a67e245f553c72d61.mp3",
+   "seconds": 1.7,
+   "sha256": "b58970fcb7d75b8d4246a60a006f99064f181e06225947954da23aa234cae1c4"
+  },
+  {
+   "text": "犬がいます。",
+   "mp3": "audio/model/628e82e93226cb74a7.mp3",
+   "seconds": 1.38,
+   "sha256": "acb58607505fbb180fda474682e50a490036d14e39c3598984089a3d80af3a06"
+  },
+  {
+   "text": "水をください。",
+   "mp3": "audio/model/df37299b3ac88ffbfb.mp3",
+   "seconds": 1.615,
+   "sha256": "0db4bd4522fca0ee489ea9bd29af4d61f90404c6342aad1ae2ab2b115d22352c"
+  },
+  {
+   "text": "本を読みます。",
+   "mp3": "audio/model/042ecc71a0cd0b2a18.mp3",
+   "seconds": 1.54,
+   "sha256": "da4b21e72f5436c2bb6354ef89b969555a3f35f0dcfa5dcddc1b0b977330232b"
+  },
+  {
+   "text": "雨が降っています。",
+   "mp3": "audio/model/4c634ab89362c5d755.mp3",
+   "seconds": 1.755,
+   "sha256": "b34f00314bed11b5e5af23a877948d2be5ab5da6371976902ad802fb67b85aa2"
+  },
+  {
+   "text": "猫が好きです。",
+   "mp3": "audio/model/8aec8e8e6e46b1c1cc.mp3",
+   "seconds": 1.61,
+   "sha256": "124fece1e95b9a97f6c7bfb3fbaa88c9058f866d580bf7f166bd733f131f577b"
+  },
+  {
+   "text": "橋を渡ります。",
+   "mp3": "audio/model/065597c4a6f919e99e.mp3",
+   "seconds": 1.735,
+   "sha256": "c501652a173475b2ebd2f2f84cb8d8e6d7a1861e0c86c8402459744810a92213"
+  },
+  {
+   "text": "箸で食べます。",
+   "mp3": "audio/model/3b9ef95f9d41f5aa71.mp3",
+   "seconds": 1.66,
+   "sha256": "f7560f2ca53bab758536ac212665b22debcf56a97e85657aefacf16b46d0597b"
+  },
+  {
+   "text": "本を借ります。",
+   "mp3": "audio/model/d4061434fad1d8722e.mp3",
+   "seconds": 1.56,
+   "sha256": "07af4e7a95ff1824acb1afbe8630ce5eaecb081854af61fb00b9e09ef77fabb5"
+  },
+  {
+   "text": "友達に本を貸します。",
+   "mp3": "audio/model/6ee668371fa3d1550b.mp3",
+   "seconds": 2.285,
+   "sha256": "b68bb1f5a47c3d7b014aea5b599600f33c00e69555b22ca5d0e918a6fadccbb8"
+  },
+  {
+   "text": "今日は暑いです。",
+   "mp3": "audio/model/0d1225f9b90a8e3d1e.mp3",
+   "seconds": 1.645,
+   "sha256": "a2fdcef836295f477d2a8398a2d8dacf38c1a416660861102ea7bc98ea76cc92"
+  },
+  {
+   "text": "お茶が熱いです。",
+   "mp3": "audio/model/80477e28205d1264f3.mp3",
+   "seconds": 1.67,
+   "sha256": "b3d57a33d3e7dccb98c48ef9b7730ca7e3b1002e1bdebd98c35755d01e5f582f"
+  },
+  {
+   "text": "一緒に行きませんか。",
+   "mp3": "audio/model/8c038b4b022abec8d7.mp3",
+   "seconds": 1.98,
+   "sha256": "48c43f38c351857d03239537f7946c0a67c5d2a37a667d7cd447a715e4b67c9d"
+  }
+ ]
+}

@@ -1,0 +1,121 @@
+{
+  "metric": "COCO bbox AP50:95, percent",
+  "seeds": [
+    137,
+    271
+  ],
+  "input_size": 416,
+  "training_images": 512,
+  "training_steps_per_adapter": 128,
+  "trainable_parameters": 1122,
+  "extra_1x1_conv_MACs": 746304,
+  "panels": {
+    "dev500": [
+      {
+        "seed": null,
+        "arm": "dense",
+        "bicycle_ap_pct": 10.9417103,
+        "macro_ap_pct": 14.68989
+      },
+      {
+        "seed": 137,
+        "arm": "single",
+        "bicycle_ap_pct": 11.8994084,
+        "macro_ap_pct": 15.0090276
+      },
+      {
+        "seed": 137,
+        "arm": "moe",
+        "bicycle_ap_pct": 11.7083143,
+        "macro_ap_pct": 14.9453829
+      },
+      {
+        "seed": 137,
+        "arm": "fixed_half",
+        "bicycle_ap_pct": 11.6932865,
+        "macro_ap_pct": 14.9403766
+      },
+      {
+        "seed": 271,
+        "arm": "single",
+        "bicycle_ap_pct": 11.8560105,
+        "macro_ap_pct": 14.9945776
+      },
+      {
+        "seed": 271,
+        "arm": "moe",
+        "bicycle_ap_pct": 11.8035405,
+        "macro_ap_pct": 14.977108
+      },
+      {
+        "seed": 271,
+        "arm": "fixed_half",
+        "bicycle_ap_pct": 11.4531106,
+        "macro_ap_pct": 14.8602794
+      }
+    ],
+    "project_holdout600": [
+      {
+        "seed": null,
+        "arm": "dense",
+        "bicycle_ap_pct": 10.6473526,
+        "macro_ap_pct": 11.9345208
+      },
+      {
+        "seed": 137,
+        "arm": "single",
+        "bicycle_ap_pct": 11.282375,
+        "macro_ap_pct": 12.1460712
+      },
+      {
+        "seed": 137,
+        "arm": "moe",
+        "bicycle_ap_pct": 11.0949508,
+        "macro_ap_pct": 12.0836447
+      },
+      {
+        "seed": 137,
+        "arm": "fixed_half",
+        "bicycle_ap_pct": 11.0941912,
+        "macro_ap_pct": 12.083392
+      },
+      {
+        "seed": 271,
+        "arm": "single",
+        "bicycle_ap_pct": 11.1762116,
+        "macro_ap_pct": 12.1106939
+      },
+      {
+        "seed": 271,
+        "arm": "moe",
+        "bicycle_ap_pct": 11.1689609,
+        "macro_ap_pct": 12.1083092
+      },
+      {
+        "seed": 271,
+        "arm": "fixed_half",
+        "bicycle_ap_pct": 10.9039684,
+        "macro_ap_pct": 12.0199655
+      }
+    ]
+  },
+  "separate_trained_gate_control": {
+    "panel": "dev500 only",
+    "scope": "paired training, not the forced-half intervention or the 600-image evaluation",
+    "parameters": 1122,
+    "extra_1x1_conv_MACs": 746304,
+    "updates_per_arm": 128,
+    "rows": [
+      {
+        "seed": 137,
+        "static_bicycle_ap_pct": 11.76996,
+        "dynamic_bicycle_ap_pct": 11.66361
+      },
+      {
+        "seed": 271,
+        "static_bicycle_ap_pct": 11.80645,
+        "dynamic_bicycle_ap_pct": 11.80173
+      }
+    ]
+  }
+}

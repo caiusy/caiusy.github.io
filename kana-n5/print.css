@@ -38,3 +38,58 @@
  .card .options{gap:10px}
  .card .option{font-size:22px}
 }
+
+/* Illustrated practice cards */
+.quickdeck,.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.quickdeck{margin:18px 0}
+.deckentry{background:#d7ebe1;border:1px solid #73948c;border-radius:9px;padding:13px 4px;display:flex;align-items:center;justify-content:center;gap:16px;color:#193f50;font-weight:650}
+.deckentry:nth-child(2){background:#ffe4be;border-color:#c59b65}
+.deckentry:nth-child(3){background:#dceafa;border-color:#8ca8c4}
+.deckentry b{font-size:32px;line-height:1.4}
+.deckentry:hover{box-shadow:0 3px 0 #254e68;transform:translateY(-2px)}
+.picture{max-width:700px;margin:auto;color:#234566}
+.folio,.compare{display:flex;align-items:center;gap:10px}
+.folio{justify-content:space-between;margin-bottom:12px;font-size:14px}
+.folio span{font:600 13px monospace;letter-spacing:.1em}
+.picture .artlesson{margin:0;display:grid;grid-template-columns:1fr 1fr;border:1px solid #89a29a;border-radius:12px;overflow:hidden}
+.picture .letter-block{position:relative;justify-items:center;background:#f0f5ed;padding:10px 2px;min-height:190px}
+.picture .letter-block>span{font-size:94px;line-height:1.2}
+.picture .letter-block button{min-height:44px;padding:6px;font-size:14px}
+.picture .sketch{background:radial-gradient(#9c886630 .8px,transparent .85px) 0 0/6px 6px,#fff1d8}
+.picture .sketch svg{width:min(88%,160px)}
+.picture .sketch figcaption{font-size:14px;letter-spacing:.04em}
+.picture-copy{padding:14px 0}
+.picture-copy h2{font-size:20px;margin:0 0 4px}
+.picture-copy p,.practicecue{font-size:16px;line-height:1.7;margin:0}
+.picture .personalcue{color:#984128}
+.steps{gap:4px;background:#e8e9de;padding:4px;border-radius:12px}
+.phase{border:0;border-radius:9px;min-height:46px;background:none;color:#244b60;font-size:15px;font-weight:650;padding:0 2px}
+.phase[aria-pressed=true]{background:#234f79;color:white}
+.compare{margin:14px 0;gap:6px;flex-wrap:wrap}
+.compare .tiny{min-height:44px;font-size:15px;padding:5px 10px}
+.compare .here{background:#ffedcd;color:#883f25}
+.compare b{font-size:14px}
+.explain summary{padding:13px 0;cursor:pointer}
+.picture:not([data-step=see]) :is(.detailsheet,.picture-copy,.sketch,.letter-block strong,.letter-block button){display:none}
+.picture:not([data-step=see]) .artlesson{grid-template-columns:1fr}
+.picture:not([data-step=see]) .letter-block{height:246px;padding:0}
+.picture:not([data-step=see]) .letter-block>span{font-size:180px;line-height:1}
+.picture[data-step=draw] .letter-block>span{opacity:.22}
+.picture[data-step=draw] .letter-block{background:linear-gradient(90deg,transparent 49.8%,#b8cec3 50%,transparent 50.2%),linear-gradient(0deg,transparent 49.8%,#b8cec3 50%,transparent 50.2%),#f0f5ed;user-select:none}
+.picture canvas{position:absolute;inset:0;margin:auto;width:min(100%,246px);height:auto;touch-action:none;cursor:crosshair}
+.practicecue:not(:empty){padding:14px 0}
+@media(max-width:600px){
+ .quickdeck{gap:6px;margin:12px 0}
+ .deckentry{flex-direction:column;gap:3px;font-size:13px;padding:9px 0}
+ .deckentry b{font-size:26px}
+ .picture .letter-block>span{font-size:78px}
+ .picture .letter-block{min-height:166px}
+ .picture .sketch svg{width:min(94%,128px)}
+ .picture .letter-block button .sound-kind{font-size:10px}
+ .picture .letter-block button{font-size:13px}
+ .card:has(.picture){padding:14px}
+ .card:has(.picture) .speedbar{margin:0 0 6px}
+}
+.contrast .shelf-copy b{font-size:23px;color:#234566}
+.contrast .shelf-copy span{font-size:14px;color:#435969}
+.picture[data-step=hide]~.personal{display:none}

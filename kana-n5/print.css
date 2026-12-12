@@ -17,3 +17,24 @@
 @media(max-width:700px){.mast nav button,.tiny,.paper-link,.chip,[data-action=speak],#switch-lesson button{min-height:44px}.option.locked{padding:9px}}
 
 .sound-kind{font:600 10px/1.4 system-ui,sans-serif;letter-spacing:.03em;border:1px solid currentColor;border-radius:4px;padding:1px 3px;margin-left:6px;vertical-align:middle}.sound-credit{font-size:12px;line-height:1.65;color:var(--sub);margin:14px auto;max-width:760px}
+
+/* Listening and keyboard hints */
+.speedbar,.typing{display:flex;gap:10px;align-items:center;font-size:14px;color:#344e50}
+.speedbar{justify-content:flex-end;margin:6px 0}
+.speedbar button,.typeguide summary,.platecap button{min-height:44px;touch-action:manipulation}
+.typing{margin:8px 0;flex-wrap:wrap}
+.typing kbd{background:#fffaf0;border:1px solid #9caa9f;border-bottom-width:2px;border-radius:5px;padding:2px 6px;font:600 15px monospace}
+.typeguide{margin:12px 0;padding:0 14px;border:1px solid #98aaa5;border-radius:8px;background:#fffaf0}
+.typeguide summary{cursor:pointer;line-height:44px;font-weight:600}
+.typeguide p{line-height:1.7}
+@media(max-width:600px){
+ .pairstory .platecap .typing{display:flex;gap:4px;font-size:12px}
+ .platecap .typing kbd{font-size:13px}
+ .pairstory .actions{gap:8px;flex-wrap:wrap}
+ .pairstory .actions button,.card .option,.card button.tiny{min-height:46px;touch-action:manipulation}
+ .pairstory .actions button:first-child:not(:last-child){flex-basis:100%}
+ .pairstory .actions button{flex:1 1 auto}
+ .pairstory .plate svg{max-height:135px}
+ .card .options{gap:10px}
+ .card .option{font-size:22px}
+}

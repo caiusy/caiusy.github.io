@@ -65,7 +65,8 @@
   <link rel="stylesheet" href="/css/custom.css?v=20261027stats1">
 
 <style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
-<link rel="canonical" href="https://caiusy.github.io/engineering/"></head>
+<link rel="canonical" href="https://caiusy.github.io/engineering/"><link rel="stylesheet" href="/css/fieldnotes-layout.css?v=20261213a">
+</head>
 <body><a class="skip-link" href="#main">跳到正文</a><div class="mobile-sitebar"><a href="/">Caius Lu<span>技术札记</span></a><div><button type="button" data-site-search aria-label="打开站内搜索">搜索</button><button type="button" data-site-nav aria-label="打开站点导航" aria-expanded="false">导航 ☰</button></div></div>
 
 <div class="l_body content" id="start" layout="page" type="topic" ><aside class="l_left"><div class="sidebg"></div><div class="leftbar-container">
@@ -107,7 +108,7 @@
     </div>
     
   </div>
-  </div><article class="md-text content"><h2 id="Engineering-Practice"><a href="#Engineering-Practice" class="headerlink" title="Engineering Practice"></a>Engineering Practice</h2><p>研究方法落地成可用工具的所有”脏活”。这里不写论文，只写工程。</p>
+  </div><article class="md-text content"><p>把研究方法做成可复用的工具：从标定、回放到环境配置和实验记录。</p>
 <hr>
 <h2 id="1-Radar-Camera-Calibration-Tool"><a href="#1-Radar-Camera-Calibration-Tool" class="headerlink" title="1. Radar-Camera Calibration Tool"></a>1. Radar-Camera Calibration Tool</h2><ul>
 <li>状态机驱动的标定 UI</li>
@@ -115,7 +116,6 @@
 <li>单应性矩阵求解（DLT + RANSAC）</li>
 <li>标定结果 JSON 导出与加载</li>
 </ul>
-<p><strong>相关文章</strong>：TODO</p>
 <hr>
 <h2 id="2-PyQt-x2F-Qt-工具开发"><a href="#2-PyQt-x2F-Qt-工具开发" class="headerlink" title="2. PyQt / Qt 工具开发"></a>2. PyQt / Qt 工具开发</h2><ul>
 <li>信号槽 vs 命令模式</li>
@@ -123,14 +123,12 @@
 <li>多线程数据加载（QThread vs QtConcurrent）</li>
 <li>状态机模型</li>
 </ul>
-<p><strong>相关文章</strong>：TODO</p>
 <hr>
 <h2 id="3-OpenCV-可视化"><a href="#3-OpenCV-可视化" class="headerlink" title="3. OpenCV 可视化"></a>3. OpenCV 可视化</h2><ul>
 <li>投影、回投、误差热力图</li>
 <li>BEV 双视图同步</li>
 <li>视频回放 + 时间轴拖动</li>
 </ul>
-<p><strong>相关文章</strong>：TODO</p>
 <hr>
 <h2 id="4-Docker-x2F-CUDA-x2F-PyTorch-环境"><a href="#4-Docker-x2F-CUDA-x2F-PyTorch-环境" class="headerlink" title="4. Docker / CUDA / PyTorch 环境"></a>4. Docker / CUDA / PyTorch 环境</h2><ul>
 <li>多版本 CUDA 共存</li>
@@ -138,7 +136,6 @@
 <li>Dockerfile 模板（训练 / 推理）</li>
 <li>显存监控与调优</li>
 </ul>
-<p><strong>相关文章</strong>：TODO</p>
 <hr>
 <h2 id="5-Git-x2F-GitHub-工作流"><a href="#5-Git-x2F-GitHub-工作流" class="headerlink" title="5. Git / GitHub 工作流"></a>5. Git / GitHub 工作流</h2><ul>
 <li>分支模型（feature / refactor / hotfix）</li>
@@ -146,7 +143,6 @@
 <li>rebase vs merge</li>
 <li>GitHub Actions 自动部署</li>
 </ul>
-<p><strong>相关文章</strong>：TODO</p>
 <hr>
 <h2 id="6-实验管理与复现"><a href="#6-实验管理与复现" class="headerlink" title="6. 实验管理与复现"></a>6. 实验管理与复现</h2><ul>
 <li>TensorBoard / wandb 选型</li>
@@ -154,7 +150,7 @@
 <li>实验编号与 git commit 绑定</li>
 <li>实验日志模板</li>
 </ul>
-<p><strong>相关文章</strong>：见 <a href="/categories/%E5%AE%9E%E9%AA%8C%E8%AE%B0%E5%BD%95/">Experiment Logs</a></p>
+<p><strong>相关文章</strong>：<a href="/2026/12/07/yolo-moe-ablation-study/">YOLO-MoE 消融设计</a> · <a href="https://caiusy.github.io/2026/12/13/yolo-moe-routing-audit/">YOLO-MoE 路由审计</a></p>
 <hr>
 <h2 id="7-远程开发"><a href="#7-远程开发" class="headerlink" title="7. 远程开发"></a>7. 远程开发</h2><ul>
 <li>VSCode Remote SSH</li>
@@ -162,7 +158,6 @@
 <li>rsync / sshfs 数据同步</li>
 <li>Jupyter on remote</li>
 </ul>
-<p><strong>相关文章</strong>：TODO</p>
 <hr>
 <p>每个模块的相关文章会随着博客更新逐步挂上来。</p>
 </article>

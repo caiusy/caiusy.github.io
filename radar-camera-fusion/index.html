@@ -65,7 +65,8 @@
   <link rel="stylesheet" href="/css/custom.css?v=20261027stats1">
 
 <style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
-<link rel="canonical" href="https://caiusy.github.io/radar-camera-fusion/"></head>
+<link rel="canonical" href="https://caiusy.github.io/radar-camera-fusion/"><link rel="stylesheet" href="/css/fieldnotes-layout.css?v=20261213a">
+</head>
 <body><a class="skip-link" href="#main">跳到正文</a><div class="mobile-sitebar"><a href="/">Caius Lu<span>技术札记</span></a><div><button type="button" data-site-search aria-label="打开站内搜索">搜索</button><button type="button" data-site-nav aria-label="打开站点导航" aria-expanded="false">导航 ☰</button></div></div>
 
 <div class="l_body content" id="start" layout="page" type="topic" ><aside class="l_left"><div class="sidebg"></div><div class="leftbar-container">
@@ -107,12 +108,13 @@
     </div>
     
   </div>
-  </div><article class="md-text content"><h2 id="雷视融合专题-·-Radar-Camera-Fusion"><a href="#雷视融合专题-·-Radar-Camera-Fusion" class="headerlink" title="雷视融合专题 · Radar-Camera Fusion"></a>雷视融合专题 · Radar-Camera Fusion</h2><p>雷达和相机各擅其能，融合后才接近“可量产的感知”。本专题从数据输入和数学模型开始，再进入论文方法、在线标定与工程实验；论文结论、教学演示和个人工程建议会明确分开。</p>
+  </div><article class="md-text content"><p>本专题从数据输入和数学模型讲到标定、关联与回放。雷达能补测距和测速，相机能补形状与类别；融合有没有收益，还要看对齐误差和各自失效的场景。论文结论、教学示意和个人实验分开标注。</p>
 <h2 id="阶段一-·-已发布"><a href="#阶段一-·-已发布" class="headerlink" title="阶段一 · 已发布"></a>阶段一 · 已发布</h2><ol>
 <li><a href="/2026/10/27/radar-camera-01-datasets/">路侧雷视公开数据集：从 RAD、点云到稳定 Radar Track</a></li>
 <li><a href="/2026/10/27/radar-camera-02-point-vs-eot/">一辆车为什么会有多个雷达点？从点目标跟踪到 EOT</a></li>
 <li><a href="/2026/10/30/radar-camera-03-pure-vision-recovery/">从 ES-MEOT 的 MTPMB 到纯视觉 3D 跟踪：目标丢帧后如何找回原 ID</a></li>
-<li><a href="/2026/10/30/radar-camera-04-tracklet-stitching/">纯视觉 ID 碎片怎么压到 5%：从轨迹拼接调研到几何约束实验</a></li>
+<li><a href="/2026/10/30/radar-camera-04-tracklet-stitching/">纯视觉跟踪：如何把多出的 ID 控制在真值 ID 数的 5% 以内</a></li>
+<li><a href="/2026/11/01/radar-camera-05-reliability/">轨迹接好以后，哪些雷达维度值得参与融合</a></li>
 </ol>
 <p>后续的 ES-MEOT、ES-EOT、在线标定与 Common Feature 论文精读正在进行原文校核；未完成的工程实验不会提前写成结果。</p>
 <h2 id="雷视融合交互实验室"><a href="#雷视融合交互实验室" class="headerlink" title="雷视融合交互实验室"></a>雷视融合交互实验室</h2><p><a href="/radar-camera-fusion/lab/">打开交互实验室</a>：用合成数据拖动输入层级、反射点数量和噪声，观察数据能力边界与 EOT 的直觉。页面中的数值全部是教学演示，不代表论文或现场实验。</p>
@@ -120,7 +122,7 @@
 <h2 id="1-基础问题"><a href="#1-基础问题" class="headerlink" title="1. 基础问题"></a>1. 基础问题</h2><p><strong>为什么需要雷视融合</strong></p>
 <ul>
 <li>雷达：测距、测速准，但目标语义贫乏，分辨率粗</li>
-<li>相机：语义、形状、类别全，但深度模糊、雨雾失效</li>
+<li>相机：提供纹理、形状与类别信息，但深度和可见性可能受距离、光照和雨雾影响</li>
 <li>互补之处恰好覆盖各自短板</li>
 </ul>
 <p><strong>路侧场景 vs 车端场景</strong></p>
@@ -147,11 +149,10 @@
 </ul>
 <p><strong>相关文章</strong></p>
 <ul>
-<li>TODO: 路侧雷达-相机标定工具链</li>
-<li>TODO: 标志物 vs 自标定的精度对比</li>
+<li><a href="/2026/11/01/radar-camera-05-reliability/">雷视融合中的时间与空间对齐</a></li>
 </ul>
 <hr>
-<h2 id="3-匹配问题"><a href="#3-匹配问题" class="headerlink" title="3. 匹配问题"></a>3. 匹配问题</h2><p>雷达目标和图像目标怎么”配对”。</p>
+<h2 id="3-匹配问题"><a href="#3-匹配问题" class="headerlink" title="3. 匹配问题"></a>3. 匹配问题</h2><p>雷达目标与图像目标如何配对？</p>
 <p><strong>匹配类型</strong></p>
 <ul>
 <li>点 ↔ 点（雷达点 ↔ 像素点）</li>
@@ -168,10 +169,10 @@
 </ul>
 <p><strong>相关文章</strong></p>
 <ul>
-<li>TODO: 雷达-相机目标关联算法对比</li>
+<li><a href="/2026/11/01/radar-camera-05-reliability/">位置、速度与可靠性如何进入关联</a></li>
 </ul>
 <hr>
-<h2 id="4-评测问题"><a href="#4-评测问题" class="headerlink" title="4. 评测问题"></a>4. 评测问题</h2><p>融合系统怎么算”做好了”。</p>
+<h2 id="4-评测问题"><a href="#4-评测问题" class="headerlink" title="4. 评测问题"></a>4. 评测问题</h2><p>如何判断融合是否有效？</p>
 <p><strong>评测维度</strong></p>
 <ul>
 <li>检测区域（有效区 vs 盲区）</li>
@@ -190,7 +191,7 @@
 </ul>
 <p><strong>相关文章</strong></p>
 <ul>
-<li>TODO: 路侧融合评测指标设计</li>
+<li><a href="/2026/11/01/radar-camera-05-reliability/">用消融比较各雷达维度的收益与代价</a></li>
 </ul>
 <hr>
 <h2 id="5-工程实现"><a href="#5-工程实现" class="headerlink" title="5. 工程实现"></a>5. 工程实现</h2><p>把上面所有内容串成可用的系统。</p>
@@ -201,11 +202,6 @@
 <li>可视化（雷达点叠加图像 / BEV 双视图 / 误差热力图）</li>
 <li>标定结果导出（JSON schema）</li>
 <li>回放系统（拖时间轴 + 当前帧诊断）</li>
-</ul>
-<p><strong>相关文章</strong></p>
-<ul>
-<li>TODO: PyQt 雷视回放工具开发笔记</li>
-<li>TODO: 雷达 JSON 协议设计</li>
 </ul>
 <hr>
 <h2 id="推荐学习路径"><a href="#推荐学习路径" class="headerlink" title="推荐学习路径"></a>推荐学习路径</h2><ol>

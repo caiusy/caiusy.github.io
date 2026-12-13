@@ -65,7 +65,8 @@
   <link rel="stylesheet" href="/css/custom.css?v=20261027stats1">
 
 <style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
-<link rel="canonical" href="https://caiusy.github.io/llm-reading-map/"></head>
+<link rel="canonical" href="https://caiusy.github.io/llm-reading-map/"><link rel="stylesheet" href="/css/fieldnotes-layout.css?v=20261213a">
+</head>
 <body><a class="skip-link" href="#main">跳到正文</a><div class="mobile-sitebar"><a href="/">Caius Lu<span>技术札记</span></a><div><button type="button" data-site-search aria-label="打开站内搜索">搜索</button><button type="button" data-site-nav aria-label="打开站点导航" aria-expanded="false">导航 ☰</button></div></div>
 
 <div class="l_body content" id="start" layout="page" type="topic" ><aside class="l_left"><div class="sidebg"></div><div class="leftbar-container">
@@ -107,15 +108,15 @@
     </div>
     
   </div>
-  </div><article class="md-text content"><h2 id="Multimodal-LLM-Reading-Map"><a href="#Multimodal-LLM-Reading-Map" class="headerlink" title="Multimodal LLM Reading Map"></a>Multimodal LLM Reading Map</h2><p>不是阅读清单，而是一张<strong>有顺序、有依赖、有复习问题</strong>的学习地图。</p>
+  </div><article class="md-text content"><p>用关键论文、站内实操和复习问题串起多模态模型。箭头表示建议阅读顺序，不是严格的技术依赖关系。</p>
 <figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br></pre></td><td class="code"><pre><span class="line">Transformer</span><br><span class="line">    ↓</span><br><span class="line">   BERT ── GPT</span><br><span class="line">              ↓</span><br><span class="line">       InstructGPT / RLHF</span><br><span class="line">              ↓</span><br><span class="line">            CLIP</span><br><span class="line">              ↓</span><br><span class="line">            BLIP</span><br><span class="line">              ↓</span><br><span class="line">           LLaVA</span><br><span class="line">              ↓</span><br><span class="line">            MoE</span><br><span class="line">              ↓</span><br><span class="line">            LoRA</span><br><span class="line">              ↓</span><br><span class="line">           QLoRA</span><br><span class="line">              ↓</span><br><span class="line">             RAG</span><br><span class="line">              ↓</span><br><span class="line">            Agent</span><br></pre></td></tr></tbody></table></figure>
 
 <hr>
 <h2 id="1-Transformer"><a href="#1-Transformer" class="headerlink" title="1. Transformer"></a>1. Transformer</h2><ul>
 <li><strong>核心问题</strong>：如何让序列建模摆脱 RNN 的串行依赖？</li>
 <li><strong>前置知识</strong>：注意力机制、位置编码、softmax、矩阵求导</li>
-<li><strong>读完能理解</strong>：Self-Attention 为什么 work、QKV 三件套的几何意义、Layer Norm 放哪里</li>
-<li><strong>推荐文章</strong>：TODO（”Attention Is All You Need” 精读）</li>
+<li><strong>读完能理解</strong>：自注意力怎么聚合信息、Q/K/V 各自负责什么、归一化放在哪一层</li>
+<li><strong>阅读入口</strong>：<a href="/2026/02/02/Transformer-DeepDive/">Transformer 深度拆解</a> · <a target="_blank" rel="noopener" href="https://arxiv.org/abs/1706.03762">Attention Is All You Need</a></li>
 <li><strong>复习问题</strong><ol>
 <li>为什么 attention 要除以 √d_k？</li>
 <li>multi-head 的本质是什么？</li>
@@ -129,7 +130,7 @@
 <li><strong>核心问题</strong>：怎么用大规模无标注语料学到通用语义表示？</li>
 <li><strong>前置知识</strong>：Transformer encoder</li>
 <li><strong>读完能理解</strong>：MLM 与 NSP 的设计动机、双向编码 vs 单向、fine-tune 范式</li>
-<li><strong>推荐文章</strong>：TODO</li>
+<li><strong>阅读入口</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/1810.04805">BERT 原论文</a></li>
 <li><strong>复习问题</strong><ol>
 <li>MLM 任务为什么用 [MASK] 而不是删除？</li>
 <li>NSP 任务后来为什么被否定？</li>
@@ -142,7 +143,7 @@
 <li><strong>核心问题</strong>：能否仅靠语言建模一个目标，学到所有语言能力？</li>
 <li><strong>前置知识</strong>：Transformer decoder、autoregressive 训练</li>
 <li><strong>读完能理解</strong>：GPT-1/2/3 的尺度律、in-context learning 的涌现</li>
-<li><strong>推荐文章</strong>：TODO</li>
+<li><strong>阅读入口</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2005.14165">GPT-3 原论文</a></li>
 <li><strong>复习问题</strong><ol>
 <li>GPT 为什么选 decoder-only？</li>
 <li>in-context learning 的本质是什么？</li>
@@ -154,12 +155,12 @@
 <h2 id="4-InstructGPT-x2F-RLHF"><a href="#4-InstructGPT-x2F-RLHF" class="headerlink" title="4. InstructGPT / RLHF"></a>4. InstructGPT / RLHF</h2><ul>
 <li><strong>核心问题</strong>：怎么让大模型“听话”？</li>
 <li><strong>前置知识</strong>：GPT、强化学习基础（PPO）、reward model 训练</li>
-<li><strong>读完能理解</strong>：SFT → RM → PPO 三阶段、为什么 RLHF 比纯 SFT 强</li>
-<li><strong>推荐文章</strong>：TODO</li>
+<li><strong>读完能理解</strong>：SFT、奖励模型与 PPO 的分工，以及偏好对齐能改善什么、不能保证什么</li>
+<li><strong>阅读入口</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2203.02155">InstructGPT 原论文</a> · <a href="/labs/rlhf/">RLHF 交互练习</a></li>
 <li><strong>复习问题</strong><ol>
 <li>为什么需要 reward model？</li>
 <li>PPO 在 RLHF 里的具体角色？</li>
-<li>为什么 RLHF 后模型变得更”礼貌”？</li>
+<li>如果偏好标注有偏差，模型会学到什么？</li>
 </ol>
 </li>
 </ul>
@@ -168,7 +169,7 @@
 <li><strong>核心问题</strong>：能否让图像和文本共享同一语义空间？</li>
 <li><strong>前置知识</strong>：Transformer、对比学习、ViT</li>
 <li><strong>读完能理解</strong>：图文对比学习目标、zero-shot 分类的底层原理、temperature 的作用</li>
-<li><strong>推荐文章</strong>：TODO（CLIP 论文精读）</li>
+<li><strong>阅读入口</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2103.00020">CLIP 原论文</a></li>
 <li><strong>复习问题</strong><ol>
 <li>为什么 CLIP 用对比学习而不是 caption 生成？</li>
 <li>temperature 起什么作用？</li>
@@ -181,7 +182,7 @@
 <li><strong>核心问题</strong>：图文理解和图文生成怎么统一？</li>
 <li><strong>前置知识</strong>：CLIP、Encoder-Decoder</li>
 <li><strong>读完能理解</strong>：ITC / ITM / LM 三个目标、BLIP-2 的 Q-Former</li>
-<li><strong>推荐文章</strong>：TODO</li>
+<li><strong>阅读入口</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2201.12086">BLIP 原论文</a> · <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2301.12597">BLIP-2 原论文</a></li>
 <li><strong>复习问题</strong><ol>
 <li>ITC vs ITM 的区别？</li>
 <li>Q-Former 解决了什么问题？</li>
@@ -192,10 +193,10 @@
 <h2 id="7-LLaVA"><a href="#7-LLaVA" class="headerlink" title="7. LLaVA"></a>7. LLaVA</h2><ul>
 <li><strong>核心问题</strong>：怎么把现成的 LLM 变成”能看图的 LLM”？</li>
 <li><strong>前置知识</strong>：CLIP、Vicuna/LLaMA、Instruction Tuning</li>
-<li><strong>读完能理解</strong>：视觉编码器 + 投影层 + LLM 的对齐范式、两阶段训练（projection → end-to-end）</li>
-<li><strong>推荐文章</strong>：<a href="/">LLaVA 终极指南</a> (现有文章)、TODO 重写为《LLaVA 原理拆解：视觉编码器、投影层与语言模型如何对齐》</li>
+<li><strong>读完能理解</strong>：视觉编码器 + 投影层 + LLM 的对齐范式、视觉对齐预训练与视觉指令微调各自做什么</li>
+<li><strong>阅读入口</strong>：<a href="/2026/03/04/LLaVA-Ultimate-Guide/">LLaVA 原理指南</a> · <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2310.03744">LLaVA 1.5 主文</a></li>
 <li><strong>复习问题</strong><ol>
-<li>为什么投影层只用一个 MLP 就够了？</li>
+<li>原版 LLaVA 的线性投影与 LLaVA 1.5 的两层 MLP 有什么差别？</li>
 <li>第一阶段为什么冻结视觉编码器和 LLM？</li>
 <li>LLaVA 和 BLIP-2 在对齐策略上有什么区别？</li>
 </ol>
@@ -206,7 +207,7 @@
 <li><strong>核心问题</strong>：模型参数量爆炸时，能否让每次推理只激活一部分？</li>
 <li><strong>前置知识</strong>：Transformer FFN、Router</li>
 <li><strong>读完能理解</strong>：稀疏激活、负载均衡 loss、Top-K routing</li>
-<li><strong>推荐文章</strong>：TODO</li>
+<li><strong>阅读入口</strong>：<a href="/labs/moe/">MoE 路由交互练习</a></li>
 <li><strong>复习问题</strong><ol>
 <li>MoE 的稀疏性体现在哪？</li>
 <li>router 是怎么训练的？</li>
@@ -219,7 +220,7 @@
 <li><strong>核心问题</strong>：能不能在不动原模型权重的情况下做高效微调？</li>
 <li><strong>前置知识</strong>：矩阵低秩分解、Transformer 权重结构</li>
 <li><strong>读完能理解</strong>：W + ΔW = W + BA 的低秩拆解、rank 的取舍、合并推理</li>
-<li><strong>推荐文章</strong>：TODO</li>
+<li><strong>阅读入口</strong>：<a href="/labs/lora/">LoRA 低秩微调练习</a></li>
 <li><strong>复习问题</strong><ol>
 <li>LoRA 的 rank 越大越好吗？</li>
 <li>LoRA 加在哪些层效果最好？为什么？</li>
@@ -229,10 +230,10 @@
 </ul>
 <hr>
 <h2 id="10-QLoRA"><a href="#10-QLoRA" class="headerlink" title="10. QLoRA"></a>10. QLoRA</h2><ul>
-<li><strong>核心问题</strong>：能在单卡 24G 上微调 65B 模型吗？</li>
-<li><strong>前置知识</strong>：LoRA、量化（INT8 / NF4）、PagedAttention</li>
+<li><strong>核心问题</strong>：论文怎样在单张 48 GB GPU 上微调 65B 模型？</li>
+<li><strong>前置知识</strong>：LoRA、4 位量化、优化器状态；分页优化器不等同于管理推理 KV 缓存的 PagedAttention</li>
 <li><strong>读完能理解</strong>：4-bit NF4 + double quantization + paged optimizer 三件套</li>
-<li><strong>推荐文章</strong>：TODO</li>
+<li><strong>阅读入口</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2305.14314">QLoRA 原论文</a></li>
 <li><strong>复习问题</strong><ol>
 <li>NF4 vs INT4 的差异？</li>
 <li>double quantization 在量化什么？</li>
@@ -245,7 +246,7 @@
 <li><strong>核心问题</strong>：模型没见过的知识怎么用？</li>
 <li><strong>前置知识</strong>：CLIP/text embedding、向量数据库、Prompt Engineering</li>
 <li><strong>读完能理解</strong>：retrieve → rerank → augment → generate 流程、chunk size 选择</li>
-<li><strong>推荐文章</strong>：TODO</li>
+<li><strong>阅读入口</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2005.11401">RAG 原论文</a></li>
 <li><strong>复习问题</strong><ol>
 <li>chunk 太大太小各有什么问题？</li>
 <li>rerank 为什么有时是必要的？</li>
@@ -258,7 +259,7 @@
 <li><strong>核心问题</strong>：怎么让 LLM 不只生成文字，还能”做事”？</li>
 <li><strong>前置知识</strong>：function calling、ReAct、Tool Use</li>
 <li><strong>读完能理解</strong>：Plan-Execute、ReAct、Reflection 三种范式</li>
-<li><strong>推荐文章</strong>：TODO</li>
+<li><strong>阅读入口</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2210.03629">ReAct 原论文</a></li>
 <li><strong>复习问题</strong><ol>
 <li>function calling 和 ReAct 是同一回事吗？</li>
 <li>Agent 的失败模式有哪些？</li>

@@ -92,6 +92,8 @@
   }
   // Load the index only when the reader asks to search. Share the pending request.
   const navButton=$('[data-site-nav]');
+  const mainShell=$('.l_body');
+  if(navButton&&mainShell) new MutationObserver(()=>navButton.setAttribute('aria-expanded',String(mainShell.hasAttribute('leftbar')))).observe(mainShell,{attributeFilter:['leftbar']});
   navButton?.addEventListener('click',()=>{const open=$('.l_body').toggleAttribute('leftbar');navButton.setAttribute('aria-expanded',String(open));});
   const searchButton=$('[data-site-search]');
   let drawerOpener=null;

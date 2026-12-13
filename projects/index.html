@@ -65,7 +65,8 @@
   <link rel="stylesheet" href="/css/custom.css?v=20261027stats1">
 
 <style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
-<link rel="canonical" href="https://caiusy.github.io/projects/"></head>
+<link rel="canonical" href="https://caiusy.github.io/projects/"><link rel="stylesheet" href="/css/fieldnotes-layout.css?v=20261213a">
+</head>
 <body><a class="skip-link" href="#main">跳到正文</a><div class="mobile-sitebar"><a href="/">Caius Lu<span>技术札记</span></a><div><button type="button" data-site-search aria-label="打开站内搜索">搜索</button><button type="button" data-site-nav aria-label="打开站点导航" aria-expanded="false">导航 ☰</button></div></div>
 
 <div class="l_body content" id="start" layout="page" type="projects" ><aside class="l_left"><div class="sidebg"></div><div class="leftbar-container">
@@ -107,10 +108,7 @@
     </div>
     
   </div>
-  </div><article class="md-text content"><h2 id="Projects"><a href="#Projects" class="headerlink" title="Projects"></a>Projects</h2><p>代表性工程与研究项目。每个项目都对应一组博客文章和长期更新的笔记。</p>
-<blockquote>
-<p>部分链接尚未公开，状态保持为 TODO。</p>
-</blockquote>
+  </div><article class="md-text content"><p>四个持续迭代的方向：雷视标定工具、路侧 BEV、GaussianLSS 复现和多模态学习地图。已写成文章的内容直接链接，内部工具与未完成实验单独标注。</p>
 <hr>
 <h2 id="1-Radar-Camera-Calibration-amp-Fusion-Visualization-System"><a href="#1-Radar-Camera-Calibration-amp-Fusion-Visualization-System" class="headerlink" title="1. Radar-Camera Calibration &amp; Fusion Visualization System"></a>1. Radar-Camera Calibration &amp; Fusion Visualization System</h2><p><strong>一句话</strong>：雷达-相机同步加载、点对匹配、单应性矩阵求解、标定结果导出与可视化验证的工程系统。</p>
 <p><strong>背景</strong><br>路侧场景下雷达与相机各自采集独立数据流，缺少统一坐标系下的快速验证工具。常见痛点包括：标定结果难以一眼看出错没错、雷达点投影到图像上的偏差无法量化、雷达-相机时间不同步导致融合失效。</p>
@@ -132,15 +130,9 @@
 <li>输出：单应性矩阵 H、外参 R/t、投影误差可视化</li>
 </ul>
 <p><strong>当前状态</strong>：内部使用中，工程文章持续更新</p>
-<p><strong>相关文章</strong></p>
-<ul>
-<li>TODO: 写《雷达-相机标定的工程化思考》</li>
-<li>TODO: 写《PyQt 标定工具的状态机设计》</li>
-</ul>
 <p><strong>链接</strong></p>
 <ul>
-<li>GitHub：TODO</li>
-<li>Demo：TODO</li>
+<li><a href="/radar-camera-fusion/">雷视融合专题</a></li>
 </ul>
 <hr>
 <h2 id="2-Roadside-BEV-Perception-Notes"><a href="#2-Roadside-BEV-Perception-Notes" class="headerlink" title="2. Roadside BEV Perception Notes"></a>2. Roadside BEV Perception Notes</h2><p><strong>一句话</strong>：围绕路侧多相机、BEV 表征、地面单应性、车辆轨迹、感知评测建立的专题知识库。</p>
@@ -158,7 +150,7 @@
 <p><strong>入口</strong>：<a href="/roadside-bev/">Roadside BEV</a></p>
 <hr>
 <h2 id="3-GaussianLSS-Reproduction-amp-Experiments"><a href="#3-GaussianLSS-Reproduction-amp-Experiments" class="headerlink" title="3. GaussianLSS Reproduction &amp; Experiments"></a>3. GaussianLSS Reproduction &amp; Experiments</h2><p><strong>一句话</strong>：围绕 GaussianLSS 论文的复现、实验、loss 配置、IoU 曲线分析与工程改造。</p>
-<p><strong>论文背景</strong><br>GaussianLSS 在 LSS 框架基础上引入高斯深度分布，使深度预测更稳健。本项目记录复现过程、超参选择、训练曲线与改造方向。</p>
+<p><strong>论文背景</strong><br>GaussianLSS 从分桶深度概率估计均值与方差，并用三维高斯将图像特征投影到 BEV。这里是我的复现笔记，不是论文作者的实验记录。</p>
 <p><strong>复现目标</strong></p>
 <ul>
 <li>在标准基准上复现论文报告的 IoU 指标</li>
@@ -172,15 +164,10 @@
 <li>BEV 网格分辨率对比</li>
 </ul>
 <p><strong>当前进展</strong>：实验记录持续更新，<a href="/engineering/">Experiment Logs</a></p>
-<p><strong>相关文章</strong></p>
-<ul>
-<li>TODO: 写《GaussianLSS 论文精读》</li>
-<li>TODO: 写《GaussianLSS 复现踩坑记》</li>
-</ul>
 <p><strong>链接</strong></p>
 <ul>
-<li>GitHub：TODO</li>
-<li>Paper：TODO</li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2504.01957">原论文</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/HCIS-Lab/GaussianLSS">论文作者的开源实现</a></li>
 </ul>
 <hr>
 <h2 id="4-Multimodal-LLM-Reading-Map"><a href="#4-Multimodal-LLM-Reading-Map" class="headerlink" title="4. Multimodal LLM Reading Map"></a>4. Multimodal LLM Reading Map</h2><p><strong>一句话</strong>：从 Transformer、BERT、GPT 到 CLIP、LLaVA、MoE、LoRA、QLoRA 的大模型学习路线图。</p>
@@ -206,7 +193,7 @@
 <td>Radar-Camera Calibration Tool</td>
 <td>工程</td>
 <td>内部使用中</td>
-<td>TODO</td>
+<td>专题文章公开，工具未公开</td>
 </tr>
 <tr>
 <td>Roadside BEV Notes</td>
@@ -218,7 +205,7 @@
 <td>GaussianLSS Reproduction</td>
 <td>复现</td>
 <td>实验中</td>
-<td>TODO</td>
+<td>提供原论文与作者代码链接</td>
 </tr>
 <tr>
 <td>Multimodal LLM Reading Map</td>

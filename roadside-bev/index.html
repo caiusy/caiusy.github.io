@@ -65,7 +65,8 @@
   <link rel="stylesheet" href="/css/custom.css?v=20261027stats1">
 
 <style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
-<link rel="canonical" href="https://caiusy.github.io/roadside-bev/"></head>
+<link rel="canonical" href="https://caiusy.github.io/roadside-bev/"><link rel="stylesheet" href="/css/fieldnotes-layout.css?v=20261213a">
+</head>
 <body><a class="skip-link" href="#main">跳到正文</a><div class="mobile-sitebar"><a href="/">Caius Lu<span>技术札记</span></a><div><button type="button" data-site-search aria-label="打开站内搜索">搜索</button><button type="button" data-site-nav aria-label="打开站点导航" aria-expanded="false">导航 ☰</button></div></div>
 
 <div class="l_body content" id="start" layout="page" type="topic" ><aside class="l_left"><div class="sidebg"></div><div class="leftbar-container">
@@ -107,7 +108,7 @@
     </div>
     
   </div>
-  </div><article class="md-text content"><h2 id="Roadside-BEV-Perception"><a href="#Roadside-BEV-Perception" class="headerlink" title="Roadside BEV Perception"></a>Roadside BEV Perception</h2><p>围绕<strong>路侧场景</strong>的 BEV 感知专题。从相机几何基础到工程系统实践，按从下到上的顺序组织。</p>
+  </div><article class="md-text content"><p>从相机怎么把点投到地面讲起，再到 BEV 模型、雷视融合与路侧评测。先弄清坐标和可见范围，再比较模型。</p>
 <hr>
 <h2 id="1-相机几何基础"><a href="#1-相机几何基础" class="headerlink" title="1. 相机几何基础"></a>1. 相机几何基础</h2><p>理解一切 BEV 方法之前的数学语言。</p>
 <p><strong>核心概念</strong></p>
@@ -121,12 +122,10 @@
 </ul>
 <p><strong>相关文章</strong></p>
 <ul>
-<li><a href="/categories/%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%A7%86%E8%A7%89/">相机几何完整推导</a> (按现有文章映射)</li>
-<li>TODO: 单应性矩阵的 8 个自由度</li>
-<li>TODO: 路侧相机如何选高度和俯仰角</li>
+<li><a href="/2026/01/19/camera-geometry-complete-guide/">相机几何完整推导</a></li>
 </ul>
 <hr>
-<h2 id="2-图像到-BEV"><a href="#2-图像到-BEV" class="headerlink" title="2. 图像到 BEV"></a>2. 图像到 BEV</h2><p>如何把一张前视图像“拍平”成俯视图。</p>
+<h2 id="2-图像到-BEV"><a href="#2-图像到-BEV" class="headerlink" title="2. 图像到 BEV"></a>2. 图像到 BEV</h2><p>如何把一张前视图像映射到俯视平面？先读<a href="/2026/01/19/image-to-bird-eye-view/">从图像到 BEV</a>，注意地面假设与投影误差的边界。</p>
 <p><strong>核心概念</strong></p>
 <ul>
 <li>地面假设（flat ground assumption）</li>
@@ -135,27 +134,16 @@
 <li>相机高度、pitch、yaw 对 BEV 的影响</li>
 <li>图像点 → 地面点的投影公式</li>
 </ul>
-<p><strong>相关文章</strong></p>
-<ul>
-<li>TODO: IPM 的代码实现与误差边界</li>
-<li>TODO: 路侧相机俯仰角变化对 BEV 的影响</li>
-</ul>
 <hr>
 <h2 id="3-BEV-感知方法"><a href="#3-BEV-感知方法" class="headerlink" title="3. BEV 感知方法"></a>3. BEV 感知方法</h2><p>主流方法的脉络。</p>
 <p><strong>核心方法</strong></p>
 <ul>
-<li><strong>LSS</strong> (Lift-Splat-Shoot) — 显式深度预测 + voxel pooling</li>
-<li><strong>BEVDet</strong> — LSS 框架下的检测扩展</li>
+<li><strong><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2008.05711">LSS</a></strong> (Lift-Splat-Shoot) — 显式深度预测 + voxel pooling</li>
+<li><strong><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2112.11790">BEVDet</a></strong> — LSS 框架下的检测扩展</li>
 <li><strong>Fast-BEV</strong> — 加速 BEV 推理</li>
-<li><strong>PETR</strong> — query-based BEV</li>
+<li><strong><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2203.05625">PETR</a></strong> — 把三维位置编码到多视角图像特征，用目标查询做 3D 检测</li>
 <li><strong>DETR3D</strong> — 3D query 直投到 2D 图像</li>
-<li><strong>GaussianLSS</strong> — 高斯深度分布替代 categorical bin</li>
-</ul>
-<p><strong>相关文章</strong></p>
-<ul>
-<li>TODO: LSS 论文精读</li>
-<li>TODO: BEVDet vs LSS 对比</li>
-<li>TODO: GaussianLSS 论文精读</li>
+<li><strong><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2504.01957">GaussianLSS</a></strong> — 从分桶深度概率估计不确定性，用三维高斯向 BEV 投影特征</li>
 </ul>
 <hr>
 <h2 id="4-雷达-相机融合"><a href="#4-雷达-相机融合" class="headerlink" title="4. 雷达-相机融合"></a>4. 雷达-相机融合</h2><p>详细专题见 <a href="/radar-camera-fusion/">Radar-Camera Fusion</a>。</p>
@@ -182,11 +170,6 @@
 <li>最远检测距离 → 角度 vs 距离的权衡</li>
 <li>盲区分析（雷达盲区 / 相机盲区 / 重叠盲区）</li>
 </ul>
-<p><strong>相关文章</strong></p>
-<ul>
-<li>TODO: 有效检测区域的多边形生成方法</li>
-<li>TODO: 雷达点云密度热力图</li>
-</ul>
 <hr>
 <h2 id="6-工程系统实践"><a href="#6-工程系统实践" class="headerlink" title="6. 工程系统实践"></a>6. 工程系统实践</h2><p>把研究方法变成可用工具。</p>
 <p><strong>关键模块</strong></p>
@@ -197,18 +180,12 @@
 <li>同步数据加载（按时间戳对齐）</li>
 <li>评测流程（指标定义、回归测试）</li>
 </ul>
-<p><strong>相关文章</strong></p>
-<ul>
-<li>TODO: 雷达-相机标定工具的状态机</li>
-<li>TODO: JSON 格式设计与 schema 演进</li>
-<li>TODO: 标定回归测试</li>
-</ul>
 <hr>
 <h2 id="推荐阅读顺序"><a href="#推荐阅读顺序" class="headerlink" title="推荐阅读顺序"></a>推荐阅读顺序</h2><p>如果你是第一次接触路侧 BEV，建议按这个顺序：</p>
 <ol>
 <li>第 1 节 → 把相机几何这门“数学语言”打牢</li>
 <li>第 2 节 → 理解图像到 BEV 的最简单情形（IPM）</li>
-<li>第 3 节 → 看主流方法是怎么把 IPM 替换成端到端学习的</li>
+<li>第 3 节 → 比较显式几何和可学习的多视图投影</li>
 <li>第 5 节 → 评测先行，知道怎么衡量好坏再做改进</li>
 <li>第 4 节 → 在已有 BEV 基础上加雷达</li>
 <li>第 6 节 → 工具链上手</li>

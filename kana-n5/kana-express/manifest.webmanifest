@@ -1,0 +1,23 @@
+{
+  "name": "寄声岛 · 假名小邮局",
+  "short_name": "寄声岛",
+  "lang": "zh-CN",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fff7e4",
+  "theme_color": "#fff7e4",
+  "icons": [
+    {
+      "src": "stamp-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "stamp-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

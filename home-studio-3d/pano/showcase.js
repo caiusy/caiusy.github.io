@@ -2,8 +2,8 @@
 const T=window.THREE,$=id=>document.getElementById(id),host=$('panorama'),img=$('fallback'),status=$('status'),tilt=$('tilt'),reset=$('reset'),full=$('full'),map=$('roommap');
 const scenes=new Map([{"id":"living","label":"客厅","sub":"客餐厅 · 中央视点","series":"HABITAT / 01 / PUBLIC LIVING","src":"pano/v01-oak-living.jpg","yaw":0,"pitch":0,"fov":72,"type":"概念效果图 · 非施工图","file":"栖居-客厅-360.jpg"},{"id":"dining","label":"餐厅","sub":"向右看餐桌与餐边柜 · 与客厅共用全景","series":"HABITAT / 02 / DINING ANGLE","src":"pano/v01-oak-living.jpg","yaw":2.32,"pitch":-0.08,"fov":61,"type":"概念效果图 · 非施工图","file":"栖居-餐厅-360.jpg"},{"id":"balcony","label":"阳台","sub":"面向阳台的公区取景 · 与客厅共用全景","series":"HABITAT / 03 / BALCONY ANGLE","src":"pano/v01-oak-living.jpg","yaw":-0.11,"pitch":-0.045,"fov":53,"type":"概念效果图 · 非施工图","file":"栖居-阳台-360.jpg"},{"id":"kitchen","label":"厨房","sub":"L 形台面 · 灰色哑光砖","series":"HABITAT / 04 / KITCHEN","src":"pano/v03-kitchen.jpg","yaw":0,"pitch":0,"fov":68,"type":"概念效果图 · 非施工图","file":"栖居-厨房-360.jpg"},{"id":"master","label":"主卧","sub":"原木地板 · 暖灰软包 · 米白床品","series":"HABITAT / 05 / PRIMARY BEDROOM","src":"pano/v03-master.jpg","yaw":0,"pitch":-0.025,"fov":72,"type":"概念效果图 · 非施工图","file":"栖居-主卧-360.jpg"},{"id":"second","label":"次卧","sub":"暖白收纳 · 鼠尾草绿布艺","series":"HABITAT / 06 / SECOND BEDROOM","src":"pano/v03-second.jpg","yaw":0,"pitch":-0.025,"fov":72,"type":"概念效果图 · 非施工图","file":"栖居-次卧-360.jpg"},{"id":"study","label":"多功能房","sub":"窗边书桌 · 可替换沙发床","series":"HABITAT / 07 / STUDY & FLEX","src":"pano/v03-study.jpg","yaw":0,"pitch":-0.025,"fov":72,"type":"概念效果图 · 非施工图","file":"栖居-多功能房-360.jpg"},{"id":"bath1","label":"主卫","sub":"哑光灰砖 · 无框玻璃 · 白橡木浴室柜","series":"HABITAT / 08 / PRIMARY BATH","src":"pano/v03-bath1.jpg","yaw":0,"pitch":-0.045,"fov":67,"type":"概念效果图 · 非施工图","file":"栖居-主卫-360.jpg"},{"id":"bath2","label":"客卫","sub":"米灰防滑砖 · 长虹玻璃 · 圆镜","series":"HABITAT / 09 / GUEST BATH","src":"pano/v03-bath2.jpg","yaw":0,"pitch":-0.045,"fov":67,"type":"概念效果图 · 非施工图","file":"栖居-客卫-360.jpg"},{"id":"entry","label":"门厅","sub":"入户门 · 鞋柜 · 客餐厅方向","series":"HABITAT / 10 ENTRY"},{"id":"hall","label":"过道","sub":"卧室、两卫与客餐厅之间的通道","series":"HABITAT / 11 HALL"}].map(s=>[s.id,s])),plan=[["balcony",65.9,10.1],["master",19.8,24],["second",48.5,30],["living",79.1,33],["hall",41,46.7],["bath1",12.2,55.1],["study",31.3,64],["bath2",52,64.3],["dining",79.1,63],["kitchen",68.9,86.1],["entry",88.2,86.6]],common=new Set(['living','dining','balcony']);
 function locationRoom(){const k=new URL(location.href).searchParams.get('room');return scenes.has(k)?k:'living'}
-function choices(k){return new Set([...(common.has(k)?['reference']:[]),'layout',...(scenes.get(k).src?['concept']:[])])}
-function desired(k){const s=new URL(location.href).searchParams.get('view');return choices(k).has(s)?s:k==='living'?'reference':'layout'}
+function choices(k){return new Set([...(common.has(k)?['reference']:[]),'layout',])}
+function desired(k){const s=new URL(location.href).searchParams.get('view');return choices(k).has(s)?s:'layout'}
 let room=locationRoom(),source=desired(room),yaw=0,pitch=0,fov=58,seq=0,locked=true;
 const clamp=(x,l,h)=>Math.max(l,Math.min(h,x));
 function fallback(message){status.textContent=message;host.classList.remove('ready')}
@@ -12,14 +12,32 @@ $('materials').onclick=()=>$('palette').showModal();$('rooms').onclick=()=>map.s
 for(const k of scenes.keys()){$('quickrooms').append(btn(k));$('roomlist').append(btn(k))}
 for(const [k,x,y] of plan){const b=btn(k);Object.assign(b.style,{left:x+'%',top:y+'%'});map.querySelector('.schematic').append(b)}
 function writeLink(){const url=new URL(location.href);if(room==='living')url.searchParams.delete('room');else url.searchParams.set('room',room);url.searchParams.set('view',source);history.replaceState(null,'',url)}
-function setRoom(k){if(!scenes.has(k))return;room=k;if(source==='reference'&&!common.has(k)||source==='concept'&&!scenes.get(k).src)source='layout';writeLink();go()}
+function setRoom(k){if(!scenes.has(k))return;room=k;if(source==='reference'&&!common.has(k))source='layout';writeLink();go()}
 function current(){
  const s=scenes.get(room);
- if(source==='layout')return {...s,src:'pano/layout/'+room+'.jpg',yaw:0,pitch:-.08,fov:58,file:'栖居-户型模型-4K-'+s.label+'.jpg',type:'同一户型模型 · 4K · 尺寸估算',sub:s.sub.split(' · 与客厅共用全景')[0].replace('公区取景','户型视点')};
+ if(source==='layout')return {...s,src:'pano/layout-strict/'+room+'.jpg',yaw:0,pitch:-.08,fov:58,file:'栖居-户型模型-4K-'+s.label+'.jpg',type:'原图描摹 · 4K · 不作施工尺寸',sub:s.sub.split(' · 与客厅共用全景')[0].replace('公区取景','户型视点')};
  if(source==='reference')return {...s,label:room==='living'?'原始全景':s.label,src:'reference/look.jpg',series:'REFERENCE / ORIGINAL',yaw:s.yaw||0,pitch:-.025,fov:59,type:'原始公区参考全景',sub:'你上传的原始全景 · 非生成图',file:'栖居-原始参考全景.jpg'};
- return {...s,fov:59,type:'独立材质概念图 · 不校验门窗位置'};
+ return {...s,src:'pano/layout-strict/'+room+'.jpg',yaw:0,pitch:0,fov:58};
 }
 for(const b of document.querySelectorAll('[data-view]'))b.onclick=()=>{if(choices(room).has(b.dataset.view)){source=b.dataset.view;writeLink();go()}};
+function showTrace(){
+ const svg=$('plan-trace'), t=$('trace-toggle'), active=svg.hasAttribute('hidden');
+ if(active&&svg.childElementCount===0){
+  const ns='http://www.w3.org/2000/svg', map=new Map();
+  for(const w of (window.HOME_SCENE?.walls||[])){
+   const coords=[Math.round(w.x1*110+594),Math.round(w.z1*110+611),Math.round(w.x2*110+594),Math.round(w.z2*110+611)];
+   const reverse=[coords[2],coords[3],coords[0],coords[1]];
+   const id=[coords.join('.'),reverse.join('.')].sort()[0], code=w.kind==='glass'?'window':w.kind==='door'?'door':(w.base||0)>1.9?'lintel':'wall';
+   const weights={lintel:0,wall:1,window:2,door:3},prior=map.get(id);
+   if(!prior||weights[code]>weights[prior.code])map.set(id,{code,coords,name:w.name});
+  }
+  for(const {code,coords,name} of map.values()){
+   const line=document.createElementNS(ns,'line');line.setAttribute('x1',coords[0]);line.setAttribute('y1',coords[1]);line.setAttribute('x2',coords[2]);line.setAttribute('y2',coords[3]);line.setAttribute('stroke',{window:'#187cac',door:'#28835e',wall:'#8e461d',lintel:'#aa8d60'}[code]);line.setAttribute('stroke-width',code==='lintel'?4:7);if(code==='lintel')line.setAttribute('stroke-dasharray','7 8');const title=document.createElementNS(ns,'title');title.textContent=name;line.append(title);svg.append(line);
+  }
+ }
+ svg.toggleAttribute('hidden',!active);t.setAttribute('aria-pressed',String(active));t.textContent=active?'只看原图':'叠看描摹线';
+}
+$('trace-toggle').onclick=showTrace;
 window.addEventListener('popstate',()=>{room=locationRoom();source=desired(room);go()});
 let r,m,stage,cam,canvas,a=1;const cache=new Map(),pointers=new Map();let pinch=0;
 try{if(!T)throw Error();r=new T.WebGLRenderer({antialias:false})}catch{fallback('当前浏览器未开启全景渲染，仍可下载图片。')}
@@ -30,7 +48,7 @@ function go(){
  for(const b of document.querySelectorAll('[data-view]')){b.hidden=!choices(room).has(b.dataset.view);b.setAttribute('aria-pressed',String(b.dataset.view===source))}
  const sc=$('quickrooms'),active=sc.querySelector('[aria-current=true]');if(active)sc.scrollLeft=Math.max(0,active.offsetLeft+active.offsetWidth/2-sc.clientWidth/2);
  yaw=s.yaw;pitch=s.pitch;fov=s.fov;
- $('heading').textContent=room==='living'&&source==='concept'?'原木暖白':s.label;$('series').textContent=s.series;$('sub').textContent=s.sub;$('type').textContent=s.type;
+ $('heading').textContent=room==='living'&&source==='layout'?'原图核对版':s.label;$('series').textContent=s.series;$('sub').textContent=s.sub;$('type').textContent=s.type;
  $('download').href=s.src;$('download').download=s.file;
  if(!r) {img.src=s.src;return;}
  status.textContent='正在载入全景…';

@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="968" viewBox="0 0 720 968" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">动态组四层平均门权重和末轮均衡损失</title>
+  <desc id="desc">第 3 层权重集中在 3×3 和 5×5，第 6 层集中在 3×3 和 7×7。第 9 和 12 层各专家平均权重在 22.73% 到 27.17% 之间。第 3、6 层合占动态组末轮均衡损失的 95.11%，不能据此推断梯度份额。</desc>
+  <style>
+    svg { color-scheme:light dark }
+    text { font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif; fill:#172e3a }
+    .paper { fill:#fafaf6; stroke:#cbd6d3; stroke-width:2 }
+    .rule { stroke:#cbd6d3; stroke-width:2; fill:none }
+    .title { font-size:42px; font-weight:700 }
+    .head { font-size:34px; font-weight:650 }
+    .note { font-size:26px; fill:#405966 }
+    .index,.num,.large,.loss,.col { font-family:Arial,"Helvetica Neue",sans-serif; font-variant-numeric:tabular-nums }
+    .index { font-weight:bold; font-size:25px; letter-spacing:1px; fill:#006b61 }
+    .row { text-anchor:middle; font-size:27px; font-weight:600 }
+    .col { text-anchor:middle; font-size:28px; font-weight:bold; fill:#405966 }
+    .num,.large { font-size:31px; text-anchor:middle; font-weight:600 }
+    .large { fill:#fff }
+    .low { fill:#e7eeed } .mid { fill:#a7dcd1 } .high { fill:#006e63 }
+    .loss { text-anchor:end; font-size:30px }
+    .first { fill:#00786b } .last { fill:#597584 }
+    .track { fill:#e1e9e8 }
+    .highlight { fill:#006b61; font-weight:bold; font-size:32px }
+    @media (prefers-color-scheme:dark) {
+      .paper { fill:#13242d; stroke:#3f565e } .rule { stroke:#3f565e }
+      text { fill:#f3f7f5 } .note,.col { fill:#c3d5d9 } .large { fill:#102d2b }
+      .low { fill:#273d47 } .mid { fill:#225d59 } .high { fill:#7ae0cc }
+      .index,.first,.highlight { fill:#64e0ca } .last { fill:#b9ced5 } .track { fill:#2e454e }
+    }
+  </style>
+  <rect class="paper" x="1" y="1" width="718" height="966" rx="22"/>
+  <text class="title" x="36" y="68">哪些专家分到了权重？</text>
+  <text class="index" x="682" y="64" text-anchor="end">E4K2  /  03</text>
+  <text class="note" x="36" y="116">动态组 · 30 轮平均门权重（%），计入落选时的零</text>
+  <text class="row" x="72" y="178">层</text>
+  <text class="col" x="193" y="178">3×3</text><text class="col" x="333" y="178">5×5</text>
+  <text class="col" x="473" y="178">7×7</text><text class="col" x="613" y="178">9×9</text>
+  <g id="weights-3" transform="translate(0 199)">
+    <text class="row" x="72" y="39">3</text>
+    <rect class="high" x="127" width="132" height="57" rx="8"/><text class="large" x="193" y="39">51.17</text>
+    <rect class="high" x="267" width="132" height="57" rx="8"/><text class="large" x="333" y="39">48.51</text>
+    <rect class="low" x="407" width="132" height="57" rx="8"/><text class="num" x="473" y="39">0</text>
+    <rect class="low" x="547" width="132" height="57" rx="8"/><text class="num" x="613" y="39">0.325</text>
+  </g>
+  <g id="weights-6" transform="translate(0 264)">
+    <text class="row" x="72" y="39">6</text>
+    <rect class="high" x="127" width="132" height="57" rx="8"/><text class="large" x="193" y="39">49.06</text>
+    <rect class="low" x="267" width="132" height="57" rx="8"/><text class="num" x="333" y="39">0.202</text>
+    <rect class="high" x="407" width="132" height="57" rx="8"/><text class="large" x="473" y="39">50.72</text>
+    <rect class="low" x="547" width="132" height="57" rx="8"/><text class="num" x="613" y="39">0.019</text>
+  </g>
+  <g id="weights-9" transform="translate(0 329)">
+    <text class="row" x="72" y="39">9</text>
+    <rect class="mid" x="127" width="132" height="57" rx="8"/><text class="num" x="193" y="39">24.07</text>
+    <rect class="mid" x="267" width="132" height="57" rx="8"/><text class="num" x="333" y="39">26.41</text>
+    <rect class="mid" x="407" width="132" height="57" rx="8"/><text class="num" x="473" y="39">25.99</text>
+    <rect class="mid" x="547" width="132" height="57" rx="8"/><text class="num" x="613" y="39">23.54</text>
+  </g>
+  <g id="weights-12" transform="translate(0 394)">
+    <text class="row" x="72" y="39">12</text>
+    <rect class="mid" x="127" width="132" height="57" rx="8"/><text class="num" x="193" y="39">23.90</text>
+    <rect class="mid" x="267" width="132" height="57" rx="8"/><text class="num" x="333" y="39">26.20</text>
+    <rect class="mid" x="407" width="132" height="57" rx="8"/><text class="num" x="473" y="39">22.73</text>
+    <rect class="mid" x="547" width="132" height="57" rx="8"/><text class="num" x="613" y="39">27.17</text>
+  </g>
+  <path class="rule" d="M36 493H684 M36 821H684"/>
+  <text class="head" x="36" y="550">末轮均衡损失</text>
+  <text class="note" x="680" y="548" text-anchor="end">动态组合计 0.1972064</text>
+  <!-- A full track corresponds to a loss of 0.1. -->
+  <g id="loss-3" transform="translate(0 607)">
+    <text class="row" x="72" y="10">第 3 层</text>
+    <rect class="track" x="145" y="-11" width="360" height="22" rx="3"/><rect class="first" x="145" y="-11" width="337.52664" height="22" rx="3"/>
+    <text class="loss" x="680" y="10">0.0937574</text>
+  </g>
+  <g id="loss-6" transform="translate(0 662)">
+    <text class="row" x="72" y="10">第 6 层</text>
+    <rect class="track" x="145" y="-11" width="360" height="22" rx="3"/><rect class="first" x="145" y="-11" width="337.70484" height="22" rx="3"/>
+    <text class="loss" x="680" y="10">0.0938069</text>
+  </g>
+  <g id="loss-9" transform="translate(0 717)">
+    <text class="row" x="72" y="10">第 9 层</text>
+    <rect class="track" x="145" y="-11" width="360" height="22" rx="3"/><rect class="last" x="145" y="-11" width="27.05256" height="22" rx="3"/>
+    <text class="loss" x="680" y="10">0.0075146</text>
+  </g>
+  <g id="loss-12" transform="translate(0 772)">
+    <text class="row" x="72" y="10">第 12 层</text>
+    <rect class="track" x="145" y="-11" width="360" height="22" rx="3"/><rect class="last" x="145" y="-11" width="7.65864" height="22" rx="3"/>
+    <text class="loss" x="680" y="10">0.0021274</text>
+  </g>
+  <text class="highlight" x="36" y="880">前两层占动态组末轮均衡损失的 95.11%</text>
+  <text class="note" x="36" y="929">此处只计损失值。固定组同期总值为 0.3750497。</text>
+</svg>

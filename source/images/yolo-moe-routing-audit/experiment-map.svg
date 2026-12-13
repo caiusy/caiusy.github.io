@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="564" viewBox="0 0 720 564" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">YOLO-MoE 的三种对照</title>
+  <desc id="desc">普通网络和固定三分支比较整体结构。固定门和逐图动态门都从头学四选二。给同一个模型换上另一张图的门，检验图和路由的对应关系。左侧为示意图。</desc>
+  <style>
+    svg { color-scheme:light dark }
+    text { font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif; fill:#172e3a }
+    .paper { fill:#fafaf6; stroke:#cbd6d3; stroke-width:2 }
+    .rule { fill:none; stroke:#cbd6d3; stroke-width:2 }
+    .wire { fill:none; stroke:#64808a; stroke-width:3.5; stroke-linejoin:round; stroke-linecap:round }
+    .title { font-size:42px; font-weight:700 }
+    .head { font-size:33px; font-weight:650 }
+    .note { font-size:27px; fill:#405966 }
+    .index { font-family:Arial,sans-serif; font-weight:bold; font-size:25px; letter-spacing:1px; fill:#006b61 }
+    .on { fill:#00786b } .off { fill:#d0dcdd } .other { fill:#b4481a }
+    .a { stroke:#00786b } .b { stroke:#b4481a }
+    .letter { font-family:Arial,sans-serif; font-size:23px; font-weight:700; fill:#fff; text-anchor:middle }
+    @media (prefers-color-scheme:dark) {
+      .paper { fill:#13242d; stroke:#3f565e } .rule { stroke:#3f565e }
+      .wire { stroke:#a2bac1 } text { fill:#f3f7f5 } .note { fill:#c3d5d9 }
+      .index,.on { fill:#64e0ca } .other { fill:#ffac7c } .off { fill:#425964 }
+      .a { stroke:#64e0ca } .b { stroke:#ffac7c } .letter { fill:#13242d }
+    }
+  </style>
+  <rect class="paper" x="1" y="1" width="718" height="562" rx="22"/>
+  <text class="title" x="36" y="70">三个问题，三种对照</text>
+  <text class="index" x="682" y="66" text-anchor="end">YOLO-MoE  /  01</text>
+  <path class="rule" d="M36 104H684 M36 252H684 M36 400H684 M206 132V224 M206 280V372 M206 428V520"/>
+  <g aria-hidden="true">
+    <path class="wire" d="M42 149H173 M42 205H173 M66 205Q73 205 76 192T90 179H125Q136 179 139 192T153 205 M66 205Q73 205 76 218T90 231H125Q136 231 139 218T153 205"/>
+    <g fill="#64808a"><circle cx="42" cy="149" r="6"/><circle cx="173" cy="149" r="6"/><circle cx="42" cy="205" r="6"/><circle cx="173" cy="205" r="6"/><rect x="89" y="139" width="37" height="20" rx="5"/></g>
+    <g class="on"><rect x="89" y="170" width="37" height="18" rx="5"/><rect x="89" y="196" width="37" height="18" rx="5"/><rect x="89" y="222" width="37" height="18" rx="5"/></g>
+  </g>
+  <text class="head" x="234" y="166">普通网络与固定三分支</text>
+  <text class="note" x="234" y="211">多加几条分支，检测会更准吗？</text>
+  <g aria-hidden="true">
+    <g class="off">
+      <rect x="36" y="284" width="30" height="35" rx="6"/><rect x="74" y="284" width="30" height="35" rx="6"/><rect x="112" y="284" width="30" height="35" rx="6"/><rect x="150" y="284" width="30" height="35" rx="6"/>
+      <rect x="36" y="333" width="30" height="35" rx="6"/><rect x="74" y="333" width="30" height="35" rx="6"/><rect x="112" y="333" width="30" height="35" rx="6"/><rect x="150" y="333" width="30" height="35" rx="6"/>
+    </g>
+    <g class="on"><rect x="36" y="284" width="30" height="35" rx="6"/><rect x="112" y="284" width="30" height="35" rx="6"/></g>
+    <g class="other"><rect x="74" y="333" width="30" height="35" rx="6"/><rect x="112" y="333" width="30" height="35" rx="6"/></g>
+  </g>
+  <text class="head" x="234" y="314">固定门与逐图动态门</text>
+  <text class="note" x="234" y="359">同样四选二，让门看图有用吗？</text>
+  <g aria-hidden="true">
+    <path class="wire a" d="M62 448H76C99 448 102 502 128 502H148 M139 493L148 502L139 511"/>
+    <path class="wire b" d="M62 502H76C99 502 102 448 128 448H148 M139 439L148 448L139 457"/>
+    <circle class="on" cx="51" cy="448" r="20"/><circle class="other" cx="51" cy="502" r="20"/>
+    <text class="letter" x="51" y="456">A</text><text class="letter" x="51" y="510">B</text>
+    <g class="other"><rect x="157" y="430" width="8" height="36" rx="3"/><rect x="171" y="443" width="8" height="23" rx="3"/></g>
+    <g class="on"><rect x="157" y="497" width="8" height="23" rx="3"/><rect x="171" y="484" width="8" height="36" rx="3"/></g>
+  </g>
+  <text class="head" x="234" y="462">本图的门与另一张图的门</text>
+  <text class="note" x="234" y="507">模型不变，换错门会损失多少？</text>
+</svg>

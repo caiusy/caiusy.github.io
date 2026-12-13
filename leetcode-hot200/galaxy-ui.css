@@ -1,0 +1,144 @@
+/* Orbital atlas | rendered offline, no web fonts or assets. */
+body[data-g-scene="home"]{--navH:64px;--navB:0px;--gSide:clamp(20px,4.2vw,88px);background:#030813;overflow-x:hidden}
+body[data-g-scene="home"] #nav{position:absolute;inset:0 0 auto;z-index:9;background:linear-gradient(#040a15e6,#050b14a8);border-bottom:1px solid #a0cefd20;backdrop-filter:blur(13px)}
+body[data-g-scene="home"] #nav .wrap{width:100%;padding:0 var(--gSide);height:var(--navH)}
+body[data-g-scene="home"] #nav nav button{height:var(--navH)}
+body[data-g-scene="home"] #nav .brand{font-size:18px}
+body[data-g-scene="home"] #nav .brand img{width:31px;height:31px}
+body[data-g-scene="home"] #nav .ic{background:transparent;border-color:#a1cdf724}
+body[data-g-scene="home"] #main{padding:0;margin:0;max-width:none;width:100%}
+body[data-g-scene="home"] #main>.warn{position:fixed;top:var(--navH);z-index:10;background:#3e232b;font-size:12px;padding:4px 16px}
+#galaxy{height:100vh;height:100dvh;min-height:580px;position:relative;overflow:hidden;isolation:isolate;user-select:none;-webkit-user-select:none;color:#f0f8ff;--hudH:105px;--dockH:146px;--glow:#8cffe7;--haze:#97b7ce;background:radial-gradient(ellipse at 50% 52%,#122143,#020711 75%)}
+#galaxy canvas{width:100%;height:100%;display:block;pointer-events:none}
+#gSky,#gSpace,#gTargets,#gMotion{position:absolute;inset:0}
+#gSky,#gSpace{transform-origin:var(--zx,50%) var(--zy,50%);animation:gReveal .51s cubic-bezier(.15,.67,.18,1) both}
+#gSpace{top:calc(var(--navH) + var(--hudH));bottom:calc(var(--navB) + var(--dockH));z-index:2}
+#galaxy.gZoom #gSky,#galaxy.gZoom #gSpace{animation:gPunch .29s ease-in both}
+#galaxy.gPull #gSky,#galaxy.gPull #gSpace{animation:gPull .29s ease-in both}
+#galaxy:before,#galaxy:after{content:"";position:absolute;pointer-events:none;z-index:1;inset:0}
+#galaxy:before{background:radial-gradient(ellipse at center,transparent 48%,#02071359 100%)}
+#galaxy:after{background:linear-gradient(to bottom,#040913d4,transparent 23%,transparent 73%,#030a14fb calc(100% - var(--navB)))}
+#galaxy .gHud,#galaxy .gCockpit,#galaxy .gRail{position:absolute;z-index:3;left:var(--gSide);right:var(--gSide);display:flex;align-items:center;justify-content:space-between;gap:14px}
+.gHud{top:var(--navH);height:var(--hudH)}
+.gPath,.gQuick,.gTitle,.gGo,.gJourney,.gMission{display:flex;align-items:center;gap:14px;min-width:0}
+.gPath>div{min-width:0}.gQuick{gap:8px;flex:none}
+#galaxy button,.gMission button{display:inline-flex;justify-content:center;align-items:center;gap:8px;min-height:40px;padding:7px 12px;background:#0716298c;color:#c3ddf7;border:1px solid #8ebfe43d;border-radius:6px;font-size:14px;font-weight:540;-webkit-tap-highlight-color:transparent}
+#galaxy button svg,.gMission button svg{flex:none}
+#galaxy .gHud button:hover,.gMission button:hover{background:#193448;color:var(--cyan);border-color:var(--cyan)}
+#galaxy .gBread,.gStatus,#gMeter,.gRail,.gKbd b{font:600 11px/1.3 var(--mono);letter-spacing:.14em;color:var(--glow)}
+#galaxy .gBread button{min-height:24px;padding:0;font:inherit;color:#afc5de;letter-spacing:.04em;border:0;background:none}
+#galaxy .gBread i,.gStatus em{color:#63849f;margin-inline:5px}
+#galaxy h1{font-size:clamp(24px,2.2vw,36px);line-height:1.25;letter-spacing:.07em;font-weight:670;margin:5px 0 0;text-shadow:0 1px 16px #000}
+#galaxy h1 small{font-size:13px;letter-spacing:.07em;color:#9ab3d0;margin-left:14px;vertical-align:middle;white-space:nowrap}
+#galaxy .gTarget{position:absolute;display:block;width:var(--hit);height:var(--hit);min-height:0;transform:translate(-50%,-50%);border:0;padding:0;background:none;border-radius:50%;color:#eff6fd;cursor:crosshair;touch-action:manipulation;isolation:isolate}
+#galaxy .gTarget:active{transform:translate(-50%,-50%);background:transparent}
+.gRet,.gName{position:absolute;left:50%;top:50%;pointer-events:none}
+.gRet{width:var(--halo);height:var(--halo);transform:translate(-50%,-50%) scale(.83);border:1px solid #a9deff88;border-radius:50%;opacity:0;transition:opacity .18s,transform .22s}
+.gRet:before,.gRet:after{content:"";position:absolute;inset:-6px;border-radius:inherit;border:2px solid transparent;border-top-color:#8cfff0;border-bottom-color:#8cfff0;transform:rotate(47deg);filter:drop-shadow(0 0 4px #73ffd79c)}
+.gRet:after{inset:-12px;border-width:1px;border-bottom-color:#70edff70;border-top-color:#70edff70;transform:rotate(-38deg)}
+.gTarget[aria-pressed="true"] .gRet,.gTarget:focus-visible .gRet,.gTarget:hover .gRet{opacity:1;transform:translate(-50%,-50%)}
+.gTarget[aria-pressed="true"] .gRet:before{animation:gSpin 18s linear infinite}
+.gTarget[aria-pressed="true"] .gRet:after{animation:gSpin 35s linear infinite reverse}
+.gTarget:not([aria-pressed="true"]) .gRet:before,.gTarget:not([aria-pressed="true"]) .gRet:after{opacity:.4}
+.gName{transform:translate(calc(-50% + var(--dx)),var(--dy));width:var(--lw);font-size:clamp(15px,1.35vw,22px);font-weight:650;letter-spacing:.1em;line-height:1.35;white-space:nowrap;text-align:center;text-shadow:0 1px 3px #000,0 0 8px #020815,0 0 11px #020815;pointer-events:auto}
+.gName.above{transform:translate(calc(-50% + var(--dx)),calc(-100% - var(--dy)))}
+.gName small{display:block;color:#b2c9e3;font-size:12px;letter-spacing:.07em;margin-top:4px;text-shadow:0 1px 4px #000,0 0 8px #000}
+.gName b{font-weight:650}
+.gTarget[aria-pressed="true"] .gName,.gTarget:hover .gName,.gTarget.gDone .gName{color:var(--glow)}
+#galaxy[data-level="1"] .gName{font-size:clamp(14px,1.17vw,20px)}
+#galaxy[data-level="2"] .gName{overflow:hidden;text-overflow:ellipsis;font-size:12px;font-family:var(--mono);letter-spacing:.025em;color:#bed9ee;font-weight:550}
+#galaxy[data-level="2"] .gName b{font:550 13px/1.4 system-ui;letter-spacing:0;color:#e1edf7}
+#galaxy[data-level="2"] .gTarget:is(.gDone,[aria-pressed="true"]) .gName,#galaxy[data-level="2"] .gTarget:is(.gDone,[aria-pressed="true"]) b{color:var(--glow)}
+#gShip{position:absolute;top:0;left:0;width:0;height:0;pointer-events:none;z-index:4;will-change:transform}
+#gShip svg{position:absolute;left:0;top:0;width:clamp(63px,6vw,103px);height:auto;display:block;transform:translate(-50%,-50%);overflow:visible;filter:drop-shadow(0 0 6px #489eff8a) drop-shadow(0 2px 2px #000b)}
+#gShip i{position:absolute;width:11px;height:11px;left:-28px;top:-5px;background:#49edff5c;border-radius:50%;filter:blur(4px)}
+.gExhaust{transform-origin:-22px 0;animation:gJet .23s linear infinite alternate}
+#galaxy:is([data-mode="flying"],[data-mode="manual"]) #gShip svg{filter:drop-shadow(0 0 9px #28bfffba)}
+#galaxy .gCockpit{bottom:calc(var(--navB) + 40px);height:calc(var(--dockH) - 43px);align-items:center}
+#gIntel{min-width:0;max-width:42%;flex:1}
+.gStatus{display:flex;gap:6px;align-items:center;line-height:1.5}
+.gStatus i{display:block;width:6px;height:6px;background:currentColor;border-radius:50%;box-shadow:0 0 9px currentColor}
+#galaxy:is([data-mode="flying"],[data-mode="manual"]) .gStatus{color:#ffd580}
+.gTitle{margin:5px 0 3px;gap:9px}
+.gTitle strong{font-size:clamp(21px,1.85vw,31px);letter-spacing:.04em;font-weight:660;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gDetail,#gHint{font-size:13px;color:#adc2db;letter-spacing:.035em}
+.gDash{min-width:0;position:absolute;left:50%;text-align:center;transform:translateX(-50%);color:#8ba3bd;white-space:nowrap}
+.gKbd{font-size:12px;margin-top:10px}
+.gKbd b{font-size:10px;letter-spacing:0;color:#a8c8e2;padding:3px 5px;border:1px solid #35516e;background:#14283a80;border-radius:4px;margin-left:6px}
+.gGo{flex:none}
+#gMeter{color:#8eacc5;font-size:11px}
+#galaxy #gAction{min-height:54px;min-width:198px;padding:12px 24px;font-size:17px;font-weight:750;letter-spacing:.05em;background:linear-gradient(120deg,#aefff2,#65ecd7 53%,#5cc6ea);border:0;color:#031c2a;clip-path:polygon(8% 0,100% 0,100% 76%,92% 100%,0 100%,0 24%);border-radius:0;box-shadow:inset 0 1px 0 #fff}
+#galaxy #gAction:focus-visible{outline-offset:-6px;outline-color:#004559}
+#galaxy #gAction:hover:not(:disabled){filter:brightness(1.13)}
+#galaxy #gAction:disabled{opacity:.66}
+#galaxy .gRail{bottom:var(--navB);height:40px;justify-content:flex-start;border-top:1px solid #92b6db2c;font-size:11px;letter-spacing:.1em;color:#92acc7;gap:12px}
+.gRail>i{height:4px;width:4px;background:#5b7591;transform:rotate(45deg)}
+.gJourney{margin-left:auto}.gJourney progress{width:clamp(80px,16vw,230px);height:4px}
+.gJourney strong{color:#d7e9fb;letter-spacing:.05em}
+.gMission{margin-bottom:12px;color:#92aac8;font-size:13px}
+.gMission button{flex:none;font-size:13px}
+body:is([data-g-scene="play"],[data-g-scene="finish"]){background:linear-gradient(180deg,#030918bc,#051023ec 55%,#08101f),url(orbit.webp) fixed center/cover}
+body:is([data-g-scene="play"],[data-g-scene="finish"]) .panel{background:#0c182bf0;border-color:#7ba3d340}
+body[data-g-scene="play"] .playhead>[data-act="return"]{display:none}
+body[data-g-scene="play"] .playhead{float:right;margin:-5px 0 5px 8px}
+body[data-g-scene="play"] .steps{clear:both}
+@keyframes gJet{from{transform:scaleX(.7);opacity:.69}to{transform:scaleX(1.17);opacity:1}}
+@keyframes gSpin{to{transform:rotate(407deg)}}
+@keyframes gReveal{from{opacity:.3;transform:scale(.85)}to{opacity:1;transform:scale(1)}}
+@keyframes gPunch{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(2.4)}}
+@keyframes gPull{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(.55)}}
+@media(max-width:1050px){#gMeter{display:none}.gKbd{display:none}.gDash{max-width:28%;white-space:normal}.gTitle strong{font-size:21px}#gIntel{max-width:35%}#galaxy #gAction{min-width:168px;font-size:15px;padding:10px 16px}.gRail,.gStatus{letter-spacing:.07em}}
+@media(max-height:730px){body[data-g-scene="home"]{--navH:54px}#galaxy{--hudH:78px;--dockH:124px}#galaxy h1{font-size:24px;margin-top:1px}.gName small{margin-top:1px}.gTitle strong{font-size:20px}}
+@media(max-width:760px){
+ body[data-g-scene="home"]{--navH:54px;--navB:calc(54px + env(safe-area-inset-bottom));--gSide:16px}
+ body[data-g-scene="home"] #nav{backdrop-filter:none;background:#030b18c9}
+ body[data-g-scene="home"] #nav nav button{height:54px}
+ body[data-g-scene="home"] #nav nav{background:#051020f7}
+ #galaxy{--hudH:87px;--dockH:142px;min-height:616px}
+ #galaxy .gHud{gap:5px}.gPath,.gQuick,.gGo{gap:5px}
+ #galaxy .gQuick button,#galaxy button.gBack{padding:6px;min-width:34px;min-height:36px}
+ #galaxy .gQuick span,#galaxy .gHud h1 small,.gBread span:not(:only-child),.gBread i:last-of-type{display:none}
+ #galaxy h1{font-size:22px;letter-spacing:.03em;margin-top:2px}
+ #galaxy .gBread{font-size:10px;line-height:1.2;letter-spacing:.08em}
+ #galaxy .gBread button{font-size:11px;min-height:20px}
+ #galaxy .gBread i{margin:0}
+ .gName{font-size:15px}.gName small{font-size:11px;margin-top:2px}
+ #galaxy .gCockpit{height:calc(var(--dockH) - 30px);bottom:calc(var(--navB) + 31px);gap:8px;padding-top:20px}
+ #gIntel{max-width:none}.gDetail{font-size:11px;letter-spacing:0}.gStatus{font-size:10px;gap:2px}
+ .gTitle strong{font-size:18px}.gTitle{gap:5px}.gTitle .lvl{font-size:10px;padding:2px 4px}
+ .gDash{top:0;max-width:none;white-space:nowrap}#gHint{font-size:11px}
+ .gJourney{gap:9px}.gJourney progress{width:58px}
+ #galaxy .gRail{height:31px;font-size:10px;gap:8px;letter-spacing:.02em}
+ #galaxy #gAction{font-size:14px;padding:9px 13px;min-height:47px;min-width:128px;letter-spacing:0;gap:4px}
+ #galaxy #gAction svg{width:16px}#gShip svg{width:53px}
+ .gMission{font-size:11px;gap:8px}.gMission button{padding:6px 9px;min-height:34px}
+}
+@media(max-width:440px){
+ body[data-g-scene="home"]{--gSide:13px}
+ #galaxy h1{font-size:19px}.gName{font-size:14px}
+ #galaxy .gQuick button[data-gcmd="screen"]{display:none}
+ #galaxy .gRail>span:nth-child(3),#galaxy .gRail>i{display:none}
+ #galaxy .gTarget .gName small{font-size:10px}
+ #galaxy #gAction{min-width:118px;padding:8px 11px;font-size:13px}
+ #gShip svg{width:45px}
+ #galaxy[data-level="2"] .gName{font-size:11px}
+}
+@media(max-height:665px) and (max-width:760px){
+ #galaxy{min-height:568px;--hudH:69px;--dockH:116px}
+ #galaxy .gCockpit{padding-top:11px}.gTitle{margin:3px 0}.gDetail{font-size:10px}
+ .gDash{top:-8px}.gName small{font-size:10px}
+}
+@media(max-height:570px) and (orientation:landscape){
+ body[data-g-scene="home"]{--navH:43px;--navB:0px}
+ body[data-g-scene="home"] #nav nav{position:static;background:none;gap:14px;border:0;padding:0}
+ body[data-g-scene="home"] #nav nav button{height:42px;font-size:13px}
+ body[data-g-scene="home"] #nav .brand strong,body[data-g-scene="home"] #nav .brand small{display:none}
+ #galaxy{--hudH:51px;--dockH:64px;min-height:360px}
+ #galaxy h1{font-size:18px;margin:0}.gHud .gBread{display:none}
+ #galaxy .gCockpit{bottom:0;height:var(--dockH);padding:0}.gDetail,#galaxy .gRail,.gKbd{display:none}
+ .gTitle strong{font-size:16px}.gStatus{font-size:10px}.gDash{display:none}
+ #galaxy #gAction{min-height:39px}#gShip svg{width:40px}
+ #galaxy .gName{font-size:12px}#galaxy .gName small{display:none}
+}
+@media(prefers-reduced-motion:reduce){#galaxy *,#galaxy *:before,#galaxy *:after{transition:none!important;animation:none!important}}
+

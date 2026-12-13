@@ -1,42 +1,42 @@
 (() => {
-const T=window.THREE,$=id=>document.getElementById(id);
-const host=$('panorama'),img=$('fallback'),status=$('status'),original=$('original'),rotate=$('rotate'),reset=$('reset'),full=$('full'),map=$('roommap');
-const scenes=new Map([{"id":"living","label":"客厅","sub":"客餐厅 · 中央视点","series":"HABITAT / 01 / PUBLIC LIVING","src":"pano/v01-oak-living.jpg","yaw":0,"pitch":0,"fov":72,"type":"概念效果图 · 非施工图","file":"栖居-客厅-360.jpg"},{"id":"dining","label":"餐厅","sub":"向右看餐桌与餐边柜 · 与客厅共用全景","series":"HABITAT / 02 / DINING ANGLE","src":"pano/v01-oak-living.jpg","yaw":2.32,"pitch":-0.08,"fov":61,"type":"概念效果图 · 非施工图","file":"栖居-餐厅-360.jpg"},{"id":"balcony","label":"阳台","sub":"面向阳台的公区取景 · 与客厅共用全景","series":"HABITAT / 03 / BALCONY ANGLE","src":"pano/v01-oak-living.jpg","yaw":-0.11,"pitch":-0.045,"fov":53,"type":"概念效果图 · 非施工图","file":"栖居-阳台-360.jpg"},{"id":"kitchen","label":"厨房","sub":"L 形台面 · 灰色哑光砖","series":"HABITAT / 04 / KITCHEN","src":"pano/v03-kitchen.jpg","yaw":0,"pitch":0,"fov":68,"type":"概念效果图 · 非施工图","file":"栖居-厨房-360.jpg"},{"id":"master","label":"主卧","sub":"原木地板 · 暖灰软包 · 米白床品","series":"HABITAT / 05 / PRIMARY BEDROOM","src":"pano/v03-master.jpg","yaw":0,"pitch":-0.025,"fov":72,"type":"概念效果图 · 非施工图","file":"栖居-主卧-360.jpg"},{"id":"second","label":"次卧","sub":"暖白收纳 · 鼠尾草绿布艺","series":"HABITAT / 06 / SECOND BEDROOM","src":"pano/v03-second.jpg","yaw":0,"pitch":-0.025,"fov":72,"type":"概念效果图 · 非施工图","file":"栖居-次卧-360.jpg"},{"id":"study","label":"多功能房","sub":"窗边书桌 · 可替换沙发床","series":"HABITAT / 07 / STUDY & FLEX","src":"pano/v03-study.jpg","yaw":0,"pitch":-0.025,"fov":72,"type":"概念效果图 · 非施工图","file":"栖居-多功能房-360.jpg"},{"id":"bath1","label":"主卫","sub":"哑光灰砖 · 无框玻璃 · 白橡木浴室柜","series":"HABITAT / 08 / PRIMARY BATH","src":"pano/v03-bath1.jpg","yaw":0,"pitch":-0.045,"fov":67,"type":"概念效果图 · 非施工图","file":"栖居-主卫-360.jpg"},{"id":"bath2","label":"客卫","sub":"米灰防滑砖 · 长虹玻璃 · 圆镜","series":"HABITAT / 09 / GUEST BATH","src":"pano/v03-bath2.jpg","yaw":0,"pitch":-0.045,"fov":67,"type":"概念效果图 · 非施工图","file":"栖居-客卫-360.jpg"}].map(s=>[s.id,s]));
-const reference={src:'reference/look.jpg',label:'原始参考',series:'REFERENCE / ORIGINAL',sub:'原设计公区全景 · 仅供对照',type:'你上传的参考图',yaw:0,pitch:0,fov:72,file:'栖居-原始参考全景.jpg'};
-const plan=[["balcony",64,13,53,12],["master",21,28,33,37],["second",48,33,23,28],["living",79,35,32,31],["bath1",14,59,20,23],["study",36,74,23,24],["bath2",57,73,18,24],["dining",80,63,21,24],["kitchen",73,90,24,10]];
-const common=new Set(['living','dining','balcony']);
+const T=window.THREE,$=id=>document.getElementById(id),host=$('panorama'),img=$('fallback'),status=$('status'),tilt=$('tilt'),reset=$('reset'),full=$('full'),map=$('roommap');
+const scenes=new Map([{"id":"living","label":"客厅","sub":"客餐厅 · 中央视点","series":"HABITAT / 01 / PUBLIC LIVING","src":"pano/v01-oak-living.jpg","yaw":0,"pitch":0,"fov":72,"type":"概念效果图 · 非施工图","file":"栖居-客厅-360.jpg"},{"id":"dining","label":"餐厅","sub":"向右看餐桌与餐边柜 · 与客厅共用全景","series":"HABITAT / 02 / DINING ANGLE","src":"pano/v01-oak-living.jpg","yaw":2.32,"pitch":-0.08,"fov":61,"type":"概念效果图 · 非施工图","file":"栖居-餐厅-360.jpg"},{"id":"balcony","label":"阳台","sub":"面向阳台的公区取景 · 与客厅共用全景","series":"HABITAT / 03 / BALCONY ANGLE","src":"pano/v01-oak-living.jpg","yaw":-0.11,"pitch":-0.045,"fov":53,"type":"概念效果图 · 非施工图","file":"栖居-阳台-360.jpg"},{"id":"kitchen","label":"厨房","sub":"L 形台面 · 灰色哑光砖","series":"HABITAT / 04 / KITCHEN","src":"pano/v03-kitchen.jpg","yaw":0,"pitch":0,"fov":68,"type":"概念效果图 · 非施工图","file":"栖居-厨房-360.jpg"},{"id":"master","label":"主卧","sub":"原木地板 · 暖灰软包 · 米白床品","series":"HABITAT / 05 / PRIMARY BEDROOM","src":"pano/v03-master.jpg","yaw":0,"pitch":-0.025,"fov":72,"type":"概念效果图 · 非施工图","file":"栖居-主卧-360.jpg"},{"id":"second","label":"次卧","sub":"暖白收纳 · 鼠尾草绿布艺","series":"HABITAT / 06 / SECOND BEDROOM","src":"pano/v03-second.jpg","yaw":0,"pitch":-0.025,"fov":72,"type":"概念效果图 · 非施工图","file":"栖居-次卧-360.jpg"},{"id":"study","label":"多功能房","sub":"窗边书桌 · 可替换沙发床","series":"HABITAT / 07 / STUDY & FLEX","src":"pano/v03-study.jpg","yaw":0,"pitch":-0.025,"fov":72,"type":"概念效果图 · 非施工图","file":"栖居-多功能房-360.jpg"},{"id":"bath1","label":"主卫","sub":"哑光灰砖 · 无框玻璃 · 白橡木浴室柜","series":"HABITAT / 08 / PRIMARY BATH","src":"pano/v03-bath1.jpg","yaw":0,"pitch":-0.045,"fov":67,"type":"概念效果图 · 非施工图","file":"栖居-主卫-360.jpg"},{"id":"bath2","label":"客卫","sub":"米灰防滑砖 · 长虹玻璃 · 圆镜","series":"HABITAT / 09 / GUEST BATH","src":"pano/v03-bath2.jpg","yaw":0,"pitch":-0.045,"fov":67,"type":"概念效果图 · 非施工图","file":"栖居-客卫-360.jpg"},{"id":"entry","label":"门厅","sub":"入户门 · 鞋柜 · 客餐厅方向","series":"HABITAT / 10 ENTRY"},{"id":"hall","label":"过道","sub":"卧室、两卫与客餐厅之间的通道","series":"HABITAT / 11 HALL"}].map(s=>[s.id,s])),plan=[["balcony",65.9,10.1],["master",19.8,24],["second",48.5,30],["living",79.1,33],["hall",41,46.7],["bath1",12.2,55.1],["study",31.3,64],["bath2",52,64.3],["dining",79.1,63],["kitchen",68.9,86.1],["entry",88.2,86.6]],common=new Set(['living','dining','balcony']);
 function locationRoom(){const k=new URL(location.href).searchParams.get('room');return scenes.has(k)?k:'living'}
-let room=locationRoom(),compare=false, yaw=0,pitch=0,fov=72,spin=false,seq=0,frame=0,last=0;
+function choices(k){return new Set([...(common.has(k)?['reference']:[]),'layout',...(scenes.get(k).src?['concept']:[])])}
+function desired(k){const s=new URL(location.href).searchParams.get('view');return choices(k).has(s)?s:k==='living'?'reference':'layout'}
+let room=locationRoom(),source=desired(room),yaw=0,pitch=0,fov=58,seq=0,locked=true;
 const clamp=(x,l,h)=>Math.max(l,Math.min(h,x));
-function fallback(message){status.textContent=message;host.classList.remove('ready');}
-$('materials').onclick=()=>$('palette').showModal();
-$('rooms').onclick=()=>map.showModal();
-function btn(id){let b=document.createElement('button');b.textContent=scenes.get(id).label;b.type='button';b.dataset.room=id;b.onclick=()=>{if(map.open)map.close();setRoom(id)};return b;}
+function fallback(message){status.textContent=message;host.classList.remove('ready')}
+function btn(id){const b=document.createElement('button');b.textContent=scenes.get(id).label;b.type='button';b.dataset.room=id;b.onclick=()=>{if(map.open)map.close();setRoom(id)};return b}
+$('materials').onclick=()=>$('palette').showModal();$('rooms').onclick=()=>map.showModal();
 for(const k of scenes.keys()){$('quickrooms').append(btn(k));$('roomlist').append(btn(k))}
-for(const [k,x,y,w,h] of plan){let b=btn(k);Object.assign(b.style,{left:x+'%',top:y+'%',width:w+'%',height:h+'%'});map.querySelector('.schematic').append(b);}
-function setRoom(k,save=true){
- if(!scenes.has(k))return;room=k;compare=false;
- if(save){const url=new URL(location.href);if(k==='living')url.searchParams.delete('room');else url.searchParams.set('room',k);history.replaceState(null,'',url)}
- go();
+for(const [k,x,y] of plan){const b=btn(k);Object.assign(b.style,{left:x+'%',top:y+'%'});map.querySelector('.schematic').append(b)}
+function writeLink(){const url=new URL(location.href);if(room==='living')url.searchParams.delete('room');else url.searchParams.set('room',room);url.searchParams.set('view',source);history.replaceState(null,'',url)}
+function setRoom(k){if(!scenes.has(k))return;room=k;if(source==='reference'&&!common.has(k)||source==='concept'&&!scenes.get(k).src)source='layout';writeLink();go()}
+function current(){
+ const s=scenes.get(room);
+ if(source==='layout')return {...s,src:'pano/layout/'+room+'.jpg',yaw:0,pitch:-.08,fov:58,file:'栖居-户型模型-4K-'+s.label+'.jpg',type:'同一户型模型 · 4K · 尺寸估算',sub:s.sub.split(' · 与客厅共用全景')[0].replace('公区取景','户型视点')};
+ if(source==='reference')return {...s,label:room==='living'?'原始全景':s.label,src:'reference/look.jpg',series:'REFERENCE / ORIGINAL',yaw:s.yaw||0,pitch:-.025,fov:59,type:'原始公区参考全景',sub:'你上传的原始全景 · 非生成图',file:'栖居-原始参考全景.jpg'};
+ return {...s,fov:59,type:'独立材质概念图 · 不校验门窗位置'};
 }
-function current(){return compare?reference:scenes.get(room);}
-window.addEventListener('popstate',()=>setRoom(locationRoom(),false));
-let r;try{if(!T)throw Error();r=new T.WebGLRenderer({antialias:false});}catch(e){fallback('当前浏览器未开启全景渲染，仍可下载图片。');}
-let m,stage,cam,canvas,a=1;const cache=new Map(),pointers=new Map();let pinch=0;
-function draw(){if(!r||!m.uniforms.panorama.value)return;m.uniforms.direction.value.set(yaw,pitch);m.uniforms.scale.value=Math.tan(fov*Math.PI/360);m.uniforms.aspect.value=a;r.render(stage,cam)}
+for(const b of document.querySelectorAll('[data-view]'))b.onclick=()=>{if(choices(room).has(b.dataset.view)){source=b.dataset.view;writeLink();go()}};
+window.addEventListener('popstate',()=>{room=locationRoom();source=desired(room);go()});
+let r,m,stage,cam,canvas,a=1;const cache=new Map(),pointers=new Map();let pinch=0;
+try{if(!T)throw Error();r=new T.WebGLRenderer({antialias:false})}catch{fallback('当前浏览器未开启全景渲染，仍可下载图片。')}
+function draw(){if(!r||!m.uniforms.panorama.value)return;m.uniforms.direction.value.set(yaw,pitch);m.uniforms.scale.value=Math.min(Math.tan(fov*Math.PI/360),Math.tan(87*Math.PI/360)/a);m.uniforms.aspect.value=a;r.render(stage,cam)}
 function go(){
- if(spin)setSpin(false);const s=current();const request=++seq;host.setAttribute('aria-label',s.label+' 360 度全景');
+ const s=current(),request=++seq;host.setAttribute('aria-label',s.label+' 360 度全景');
  for(const b of document.querySelectorAll('[data-room]'))b.setAttribute('aria-current',String(b.dataset.room===room));
- const chips=$('quickrooms'), active=chips.querySelector('[aria-current="true"]');
- if(active){const off=active.offsetLeft+active.offsetWidth/2-chips.clientWidth/2;chips.scrollLeft=Math.max(0,off);}
- original.hidden=!common.has(room);
+ for(const b of document.querySelectorAll('[data-view]')){b.hidden=!choices(room).has(b.dataset.view);b.setAttribute('aria-pressed',String(b.dataset.view===source))}
+ const sc=$('quickrooms'),active=sc.querySelector('[aria-current=true]');if(active)sc.scrollLeft=Math.max(0,active.offsetLeft+active.offsetWidth/2-sc.clientWidth/2);
  yaw=s.yaw;pitch=s.pitch;fov=s.fov;
- $('heading').textContent=compare?s.label:(room==='living'?'原木暖白':s.label);$('series').textContent=s.series;$('sub').textContent=s.sub;$('type').textContent=s.type;$('download').href=s.src;$('download').download=s.file;original.textContent=compare?'回到方案':'对照原图';original.setAttribute('aria-pressed',String(compare));
- img.src=s.src;if(!r)return;status.textContent='正在载入全景…';
- function ready(tex){if(request!==seq)return;tex.colorSpace=T.SRGBColorSpace;tex.wrapS=T.RepeatWrapping;tex.minFilter=T.LinearFilter;tex.generateMipmaps=false;m.uniforms.panorama.value=tex;host.classList.add('ready');status.textContent='';draw()}
- if(cache.has(s.src))ready(cache.get(s.src));else new T.TextureLoader().load(s.src,t=>{cache.set(s.src,t);ready(t)},undefined,()=>{if(request===seq)fallback('全景加载失败 · 刷新重试或下载图片')});
+ $('heading').textContent=room==='living'&&source==='concept'?'原木暖白':s.label;$('series').textContent=s.series;$('sub').textContent=s.sub;$('type').textContent=s.type;
+ $('download').href=s.src;$('download').download=s.file;
+ if(!r) {img.src=s.src;return;}
+ status.textContent='正在载入全景…';
+ const ready=t=>{if(request!==seq)return;t.colorSpace=T.SRGBColorSpace;t.wrapS=T.RepeatWrapping;t.minFilter=T.LinearFilter;t.generateMipmaps=false;m.uniforms.panorama.value=t;host.classList.add('ready');status.textContent='';draw()};
+ if(cache.has(s.src))ready(cache.get(s.src));else new T.TextureLoader().load(s.src,t=>{cache.set(s.src,t);ready(t)},undefined,()=>{if(request===seq){img.src=s.src;fallback('全景加载失败 · 刷新重试或下载图片')}});
 }
-original.onclick=()=>{compare=!compare;go()};
 if(!r){go();return}
 r.setPixelRatio(Math.min(1.7,devicePixelRatio||1));r.outputColorSpace=T.SRGBColorSpace;
 stage=new T.Scene();cam=new T.OrthographicCamera(-1,1,1,-1,0,10);cam.position.z=1;canvas=r.domElement;canvas.tabIndex=0;canvas.setAttribute('aria-label','方向键环视，正负号缩放');host.insertBefore(canvas,host.querySelector('.wash'));
@@ -52,15 +52,15 @@ void main(){
 }`});
 stage.add(new T.Mesh(new T.PlaneGeometry(2,2),m));
 const res=()=>{const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;a=w/h;r.setSize(w,h,false);draw()};new ResizeObserver(res).observe(host);
-function setSpin(on){spin=on;rotate.setAttribute('aria-pressed',String(on));rotate.querySelector('span:last-child').textContent=on?'停止环视':'自动环视';if(!on)cancelAnimationFrame(frame);if(on){last=0;frame=requestAnimationFrame(tick)}}
-function tick(t){if(!spin)return;if(last)yaw+=(t-last)*.000125;last=t;draw();frame=requestAnimationFrame(tick)}
-rotate.onclick=()=>setSpin(!spin);reset.onclick=()=>{setSpin(false);const s=current();yaw=s.yaw;pitch=s.pitch;fov=s.fov;draw()};
-full.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else if(document.documentElement.webkitRequestFullscreen)document.documentElement.webkitRequestFullscreen();else throw Error()}catch{status.textContent='当前浏览器不支持全屏';setTimeout(()=>{if(status.textContent==='当前浏览器不支持全屏')status.textContent=''},2500)}};
+
+tilt.onclick=()=>{locked=!locked;tilt.setAttribute('aria-pressed',String(locked));tilt.querySelector('span:last-child').textContent=locked?'水平锁定':'上下环视';if(locked){pitch=current().pitch;draw()}};
+reset.onclick=()=>{const s=current();yaw=s.yaw;pitch=s.pitch;fov=s.fov;draw()};
+full.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else if(document.documentElement.webkitRequestFullscreen)document.documentElement.webkitRequestFullscreen();else throw Error()}catch{status.textContent='当前浏览器不支持全屏';setTimeout(()=>{if(status.textContent==='当前浏览器不支持全屏')status.textContent=''},1900)}};
 function spacing(){const [a,b]=[...pointers.values()];return a&&b?Math.hypot(a.x-b.x,a.y-b.y):0}
-canvas.addEventListener('pointerdown',e=>{setSpin(false);canvas.setPointerCapture(e.pointerId);pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});pinch=spacing()});
-canvas.addEventListener('pointermove',e=>{if(!pointers.has(e.pointerId))return;const old=pointers.get(e.pointerId);pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pointers.size===1){yaw-=(e.clientX-old.x)*.0045;pitch=clamp(pitch+(e.clientY-old.y)*.0044,-1.53,1.53)}else{const d=spacing();if(pinch>0)fov=clamp(fov*pinch/d,30,103);pinch=d}draw()});
+canvas.addEventListener('pointerdown',e=>{canvas.setPointerCapture(e.pointerId);pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});pinch=spacing()});
+canvas.addEventListener('pointermove',e=>{if(!pointers.has(e.pointerId))return;const old=pointers.get(e.pointerId);pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pointers.size===1){yaw-=(e.clientX-old.x)*.00285;if(!locked)pitch=clamp(pitch+(e.clientY-old.y)*.0025,-.98,.98)}else{const d=spacing();if(pinch>0&&d>0)fov=clamp(fov*pinch/d,42,71);pinch=d}draw()});
 for(const key of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(key,e=>{pointers.delete(e.pointerId);pinch=spacing()});
-canvas.addEventListener('wheel',e=>{e.preventDefault();fov=clamp(fov+e.deltaY*.032,30,103);draw()},{passive:false});
-canvas.addEventListener('keydown',e=>{const k=e.key;if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','+','-','='].includes(k))return;e.preventDefault();setSpin(false);if(k.startsWith('Arrow')){yaw+=(+(k==='ArrowRight')-+(k==='ArrowLeft'))*.14;pitch=clamp(pitch+(+(k==='ArrowUp')-+(k==='ArrowDown'))*.12,-1.53,1.53)}else fov=clamp(fov+(k==='-'?5:-5),30,103);draw()});
+canvas.addEventListener('wheel',e=>{e.preventDefault();fov=clamp(fov+e.deltaY*.024,42,71);draw()},{passive:false});
+canvas.addEventListener('keydown',e=>{const k=e.key;if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','+','-','='].includes(k))return;e.preventDefault();if(k.startsWith('Arrow')){yaw+=(+(k==='ArrowRight')-+(k==='ArrowLeft'))*.09;if(!locked)pitch=clamp(pitch+(+(k==='ArrowUp')-+(k==='ArrowDown'))*.08,-.98,.98)}else fov=clamp(fov+(k==='-'?4:-4),42,71);draw()});
 res();go();
 })();

@@ -1,23 +1,25 @@
 ---
-title: "【雷视融合专题 04】纯视觉 ID 碎片怎么压到 5%：从轨迹拼接调研到几何约束实验"
+title: "【雷视融合专题 04】纯视觉跟踪：如何把多出的 ID 控制在真值 ID 数的 5% 以内"
 date: 2026-10-30 18:00:00
-updated: 2026-10-30 18:00:00
+updated: 2026-12-13
 categories: [雷达相机融合]
 tags: [Radar, Camera, MOT, MTPMB, Tracklet Stitching, IDF1, HOTA]
 type: experiment
 difficulty: advanced
 review_status: published
-description: "调研长期多目标跟踪的轨迹连接方法，并在纯视觉 Vision-TPMB 回放中用几何 tracklet stitching 把多出的 ID 压到 GT 的 4.87%。"
-cover: /images/radar-camera/04/method-survey.svg
+description: "在 4,532 帧回放中，视觉 ID 从 367 个减到 280 个，比真值的 267 个多 4.87%。这个比例反映总量差距，不是轨迹碎片率。"
+cover: /images/radar-camera/04/id-count-vs-continuity.svg
 ---
 
-> **TL;DR**：上一期解决的是“目标短暂消失后找回原 ID”，这一期继续处理更顽固的轨迹碎片：完整 4532 帧中视觉 ID 从 367 个降到 280 个，GT 是 267 个，多出的 ID 从 37.45% 降到 **4.87%**。整个后处理不读取视频像素、HSV、雷达或 GT，只使用 3D 位置、速度、航向、尺寸和类别。
+> **TL;DR**：上一期解决的是“目标短暂消失后找回原 ID”，这一期继续处理更顽固的轨迹碎片：完整 4532 帧中视觉 ID 从 367 个降到 280 个，GT 是 267 个，多出的 ID 从 37.45% 降到 **4.87%**。它衡量的是 ID 总量差距，不是碎片率。拼接只读取 3D 位置、速度、航向、尺寸和类别；GT 仅用于评测，不进拼接。
 
 <!-- more -->
 
 这是[雷视融合专题](/radar-camera-fusion/)的第四篇。前一篇已经把 ES-MEOT 论文的 MTPMB 和本项目 Vision-TPMB 适配区分清楚，并加入了休眠 Bernoulli 池和低分检测恢复。这次面对一个更具体的验收条件：**多出来的纯视觉 ID 不能超过 GT 的 5%**。
 
-![方法调研与结果对比：在线恢复、保守几何拼接和数量约束几何拼接](/images/radar-camera/04/method-survey.svg)
+![两种跟踪结果的 ID 数都等于真值，但交会后可能串 ID](/images/radar-camera/04/id-count-vs-continuity.svg)
+
+*图：两例的 ID 数量都与真值相等，下例却在交会后交换了两车的身份。示意图，不是实验数据。*
 
 ## 1. 先把“ID 多”拆开
 
@@ -79,7 +81,9 @@ HOTA 把检测、关联和定位拆开。当前实验因此同时固定报告 TP
 | 779 帧留出集 GT ID | 60 | 60 | 60 |
 | 留出集相邻 IDSW | 22 | 22 | **12** |
 
-两种配置的 TP/FP/FN 都保持不变，因为它们只重写公共 ID、模板 ID 和轨迹历史。
+![方法调研与结果对比：在线恢复、保守几何拼接和数量约束几何拼接](/images/radar-camera/04/method-survey.svg)
+
+如果只重写 ID，且不改变预测框集合或逐帧匹配规则，TP、FP 和 FN 就不会变。本实验还包含最短轨迹要求，因此要把 ID 数量和检测召回率分开看。
 
 ## 5. 验收结果与风险
 
@@ -116,3 +120,4 @@ PYTHONPATH=src python3 tools/stitch_vision_replay.py \
 - Luiten 等，HOTA: A Higher Order Metric for Evaluating Multi-object Tracking，[DOI](https://doi.org/10.1007/s11263-020-01375-2)。
 
 **上一篇**：[从 ES-MEOT 的 MTPMB 到纯视觉 3D 跟踪：目标丢帧后如何找回原 ID](/2026/10/30/radar-camera-03-pure-vision-recovery/)
+

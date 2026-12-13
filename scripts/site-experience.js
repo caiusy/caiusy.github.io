@@ -23,7 +23,7 @@ hexo.extend.filter.register('after_render:html', function (html) {
       <p class="eyebrow">CAIUS LU / ENGINEERING FIELDNOTES</p>
       <h1>把原理讲透，<br><em>把系统做实。</em></h1>
       <p class="hero-description">从路侧感知到多模态智能，记录计算机视觉、雷视融合与大模型的推导、复现和工程实践。</p>
-      <div class="hero-actions"><a href="/projects/">探索项目 <span aria-hidden="true">↗</span></a><a href="/llm-reading-map/">大模型学习路线 <span aria-hidden="true">→</span></a></div>
+      <div class="hero-actions"><a href="/portfolio/">浏览作品集 <span aria-hidden="true">↗</span></a><a href="/llm-reading-map/">大模型学习路线 <span aria-hidden="true">→</span></a></div>
       <div class="topic-tracks"><a href="/roadside-bev/"><small>01 / PERCEPTION</small><strong>视觉与 BEV</strong><span>相机几何 · 多视角感知</span></a><a href="/radar-camera-fusion/"><small>02 / FUSION</small><strong>雷达 × 相机</strong><span>标定 · 融合 · 工程验证</span></a><a href="/llm-reading-map/"><small>03 / INTELLIGENCE</small><strong>多模态与大模型</strong><span>Attention · 训练 · 交互实验</span></a></div>
       <a class="lab-feature" href="/dsa-lab/"><span class="lab-dot" aria-hidden="true"></span><span><small>交互实验室</small><strong>亲手调整 Gate，看懂 DeepSeek DSA</strong></span><span aria-hidden="true">↗</span></a>
     </section><div class="latest-heading"><h2>最近写下的</h2><a href="/archives/">全部归档 →</a></div>`;
@@ -33,6 +33,7 @@ hexo.extend.filter.register('after_render:html', function (html) {
     const toolbar = `<div class="reader-tools" role="group" aria-label="阅读设置"><span id="reading-estimate">长文阅读</span><div><button type="button" id="reader-size" aria-label="切换正文字号" aria-pressed="false">大字</button><button type="button" id="reader-focus" aria-pressed="false">专注阅读</button><button type="button" id="reader-link">复制链接</button></div></div><div id="reading-progress" role="progressbar" aria-label="阅读进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>`;
     html = html.replace(/(<article class="md-text content[^>]*>)/, toolbar + '$1');
   }
+  html = html.replace('</head>', '<link rel="stylesheet" href="/css/fieldnotes-layout.css?v=20261213a"></head>');
   return html;
 });
 

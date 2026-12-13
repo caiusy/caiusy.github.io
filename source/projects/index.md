@@ -1,17 +1,13 @@
 ---
 title: Projects
 date: 2026-05-16
-updated: 2026-05-16
+updated: 2026-12-13
 type: projects
 layout: page
 description: Caius Lu 的代表项目 — 雷达-相机标定融合可视化系统、路侧 BEV 感知专题、GaussianLSS 复现、多模态大模型学习路线。
 ---
 
-## Projects
-
-代表性工程与研究项目。每个项目都对应一组博客文章和长期更新的笔记。
-
-> 部分链接尚未公开，状态保持为 TODO。
+四个持续迭代的方向：雷视标定工具、路侧 BEV、GaussianLSS 复现和多模态学习地图。已写成文章的内容直接链接，内部工具与未完成实验单独标注。
 
 ---
 
@@ -45,13 +41,8 @@ data loader  →  point matcher  →  homography solver  →  exporter
 
 **当前状态**：内部使用中，工程文章持续更新
 
-**相关文章**
-- TODO: 写《雷达-相机标定的工程化思考》
-- TODO: 写《PyQt 标定工具的状态机设计》
-
 **链接**
-- GitHub：TODO
-- Demo：TODO
+- [雷视融合专题](/radar-camera-fusion/)
 
 ---
 
@@ -82,7 +73,7 @@ data loader  →  point matcher  →  homography solver  →  exporter
 **一句话**：围绕 GaussianLSS 论文的复现、实验、loss 配置、IoU 曲线分析与工程改造。
 
 **论文背景**
-GaussianLSS 在 LSS 框架基础上引入高斯深度分布，使深度预测更稳健。本项目记录复现过程、超参选择、训练曲线与改造方向。
+GaussianLSS 从分桶深度概率估计均值与方差，并用三维高斯将图像特征投影到 BEV。这里是我的复现笔记，不是论文作者的实验记录。
 
 **复现目标**
 - 在标准基准上复现论文报告的 IoU 指标
@@ -96,13 +87,9 @@ GaussianLSS 在 LSS 框架基础上引入高斯深度分布，使深度预测更
 
 **当前进展**：实验记录持续更新，[Experiment Logs](/engineering/)
 
-**相关文章**
-- TODO: 写《GaussianLSS 论文精读》
-- TODO: 写《GaussianLSS 复现踩坑记》
-
 **链接**
-- GitHub：TODO
-- Paper：TODO
+- [原论文](https://arxiv.org/abs/2504.01957)
+- [论文作者的开源实现](https://github.com/HCIS-Lab/GaussianLSS)
 
 ---
 
@@ -126,7 +113,7 @@ GaussianLSS 在 LSS 框架基础上引入高斯深度分布，使深度预测更
 
 | 项目 | 类型 | 状态 | 公开度 |
 |---|---|---|---|
-| Radar-Camera Calibration Tool | 工程 | 内部使用中 | TODO |
+| Radar-Camera Calibration Tool | 工程 | 内部使用中 | 专题文章公开，工具未公开 |
 | Roadside BEV Notes | 知识库 | 持续更新 | 公开 |
-| GaussianLSS Reproduction | 复现 | 实验中 | TODO |
+| GaussianLSS Reproduction | 复现 | 实验中 | 提供原论文与作者代码链接 |
 | Multimodal LLM Reading Map | 学习路线 | 持续更新 | 公开 |

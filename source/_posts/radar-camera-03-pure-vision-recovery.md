@@ -1,13 +1,13 @@
 ---
 title: "【雷视融合专题 03】从 ES-MEOT 的 MTPMB 到纯视觉 3D 跟踪：目标丢帧后如何找回原 ID"
 date: 2026-10-30 10:00:00
-updated: 2026-10-30 10:00:00
+updated: 2026-12-13
 categories: [雷达相机融合]
 tags: [Radar, Camera, MOT, MTPMB, 3D Tracking, ID Recovery]
 type: experiment
 difficulty: advanced
 review_status: published
-description: "把 ES-MEOT 的 MTPMB 多目标跟踪思想落到纯视觉直接 XYZ 检测上：用休眠轨迹池、低分检测二次关联和自适应协方差，减少目标丢失与 ID 切换。"
+description: "在同一段录像的 779 帧留出片段上，加入轨迹休眠和低分检测恢复后，相比 Vision-TPMB K=5，误检减少 103 次，漏检减少 8 次，相邻帧 ID 切换仍为 43 次。"
 cover: /images/radar-camera/03/pure-vision-recovery-flow.svg
 ---
 
@@ -134,7 +134,7 @@ s_miss = min(s_max, 1 + rho * n_miss)
 
 和 Vision-TPMB K=5 基线相比，恢复版本多找回 8 个真目标，少产生 103 个误检，F1 提升 0.508 个百分点。相邻帧 ID 切换没有下降，但也没有增加。表中的 Vision-TPMB 是本文适配实现的名字，不是论文方法 MTPMB 的替代写法。
 
-另外记录了“轨迹间隙”诊断：在 779 帧中检测到 335 次轨迹间隙，其中 61 次恢复到同一个 ID，32 次恢复了不同 ID，242 次没有匹配上，93 次产生了新的匹配片段。这个指标比只看相邻帧切换更接近“丢帧后找回”的问题，但它仍然不是官方 IDF1/HOTA。
+779 帧中共发现 335 次轨迹间隙。间隙后有 93 次重新匹配：61 次沿用原 ID，32 次换了 ID；其余 242 次未匹配。这项诊断关注中断后能否接回原轨迹，不能替代 IDF1 或 HOTA。
 
 ![新版纯视觉跟踪回放：相机、BEV、轨迹和目标 ID 同步显示](/images/radar-camera/03/replay-workbench.jpg)
 
@@ -176,4 +176,4 @@ PYTHONPATH=src python3 tools/infer_direct3d.py \
 
 **上一篇**：[一辆车为什么会有多个雷达点？从点目标跟踪到 EOT](/2026/10/27/radar-camera-02-point-vs-eot/)
 
-**下一篇**：[纯视觉 ID 碎片怎么压到 10%：从轨迹拼接调研到几何约束实验](/2026/10/30/radar-camera-04-tracklet-stitching/)
+**下一篇**：[纯视觉跟踪：如何把多出的 ID 控制在真值 ID 数的 5% 以内](/2026/10/30/radar-camera-04-tracklet-stitching/)

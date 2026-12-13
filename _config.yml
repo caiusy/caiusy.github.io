@@ -27,6 +27,8 @@ category_dir: categories
 code_dir: downloads/code
 i18n_dir: :lang
 skip_render:
+  - portfolio/**
+  - home-studio-3d/**
   - dsa-lab/index.html
   - js/**
   - css/**

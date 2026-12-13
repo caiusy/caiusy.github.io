@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 630" role="img" aria-labelledby="title desc"><title id="title">ID 数量正确，不等于车辆身份正确</title><desc id="desc">两辆车相遇后继续运动。上例每辆车一直用原来的 ID；下例在交会处交换两个 ID。两例输出 ID 数都等于真值，但下例关联错误。</desc>
+<defs><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#355069" stroke-opacity=".27"/></pattern><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#10243a"/><stop offset="1" stop-color="#0d1528"/></linearGradient></defs>
+<rect width="1160" height="630" rx="26" fill="url(#bg)"/><rect width="1160" height="630" rx="26" fill="url(#grid)"/>
+<g font-family="-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif"><text x="49" y="48" fill="#82e8d6" font-size="15" font-weight="700" letter-spacing="3">TRACKLET STITCHING / 关联质量</text><text x="48" y="103" fill="#f3f7ff" font-size="42" font-weight="780">ID 数量正确，不等于车辆身份正确</text>
+<text x="50" y="138" fill="#a4bdd5" font-size="19">两辆车交会。两种输出都有 2 个不同 ID，但连接结果不同。</text>
+<rect x="48" y="174" width="1064" height="178" rx="15" fill="#16283b" stroke="#3e5972"/><rect x="48" y="374" width="1064" height="178" rx="15" fill="#16283b" stroke="#3e5972"/>
+<text x="74" y="209" fill="#abf4e4" font-size="23" font-weight="730">A · 身份保持</text><text x="74" y="409" fill="#ffe0a5" font-size="23" font-weight="730">B · 交会后串 ID</text>
+<text x="919" y="205" fill="#b8cede" font-size="17">预测 2 / 真值 2</text><text x="919" y="405" fill="#b8cede" font-size="17">预测 2 / 真值 2</text>
+<g fill="none" stroke-width="5.5" stroke-linecap="round"><path d="M258 255L580 280L899 312" stroke="#78dec9"/><path d="M258 312L580 280L899 255" stroke="#f6bc75" stroke-dasharray="10 7"/><path d="M258 455L580 480" stroke="#78dec9"/><path d="M258 512L580 480" stroke="#f6bc75" stroke-dasharray="10 7"/><path d="M580 480L899 512" stroke="#f6bc75" stroke-dasharray="10 7"/><path d="M580 480L899 455" stroke="#78dec9"/></g>
+<circle cx="580" cy="280" r="7" fill="#182b41" stroke="#d5e7f5" stroke-width="2"/><circle cx="580" cy="480" r="7" fill="#182b41" stroke="#d5e7f5" stroke-width="2"/>
+<g font-size="17" font-weight="680"><text x="124" y="260" fill="#a6f6e6">车辆甲 · ID 1</text><text x="124" y="318" fill="#ffdaaa">车辆乙 · ID 2</text><text x="918" y="260" fill="#ffdaaa">车辆乙 · ID 2</text><text x="918" y="318" fill="#a6f6e6">车辆甲 · ID 1</text>
+<text x="124" y="460" fill="#a6f6e6">车辆甲 · ID 1</text><text x="124" y="518" fill="#ffdaaa">车辆乙 · ID 2</text><text x="918" y="460" fill="#a6f6e6">车辆乙 · ID 1</text><text x="918" y="518" fill="#ffdaaa">车辆甲 · ID 2</text></g>
+<text x="50" y="597" fill="#a4bdd5" font-size="17">时间从左向右。示意图，不是实验截图；实线表示 ID 1，虚线表示 ID 2。</text></g></svg>

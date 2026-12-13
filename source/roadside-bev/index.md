@@ -1,15 +1,13 @@
 ---
 title: Roadside BEV Perception
 date: 2026-05-16
-updated: 2026-05-16
+updated: 2026-12-13
 type: topic
 layout: page
 description: 路侧 BEV 感知专题 — 相机几何、图像到 BEV、BEV 感知方法、雷视融合、有效检测区域评估、工程系统实践。
 ---
 
-## Roadside BEV Perception
-
-围绕**路侧场景**的 BEV 感知专题。从相机几何基础到工程系统实践，按从下到上的顺序组织。
+从相机怎么把点投到地面讲起，再到 BEV 模型、雷视融合与路侧评测。先弄清坐标和可见范围，再比较模型。
 
 ---
 
@@ -26,15 +24,13 @@ description: 路侧 BEV 感知专题 — 相机几何、图像到 BEV、BEV 感�
 - 单应性矩阵（homography）
 
 **相关文章**
-- [相机几何完整推导](/categories/计算机视觉/) (按现有文章映射)
-- TODO: 单应性矩阵的 8 个自由度
-- TODO: 路侧相机如何选高度和俯仰角
+- [相机几何完整推导](/2026/01/19/camera-geometry-complete-guide/)
 
 ---
 
 ## 2. 图像到 BEV
 
-如何把一张前视图像“拍平”成俯视图。
+如何把一张前视图像映射到俯视平面？先读[从图像到 BEV](/2026/01/19/image-to-bird-eye-view/)，注意地面假设与投影误差的边界。
 
 **核心概念**
 - 地面假设（flat ground assumption）
@@ -43,10 +39,6 @@ description: 路侧 BEV 感知专题 — 相机几何、图像到 BEV、BEV 感�
 - 相机高度、pitch、yaw 对 BEV 的影响
 - 图像点 → 地面点的投影公式
 
-**相关文章**
-- TODO: IPM 的代码实现与误差边界
-- TODO: 路侧相机俯仰角变化对 BEV 的影响
-
 ---
 
 ## 3. BEV 感知方法
@@ -54,17 +46,12 @@ description: 路侧 BEV 感知专题 — 相机几何、图像到 BEV、BEV 感�
 主流方法的脉络。
 
 **核心方法**
-- **LSS** (Lift-Splat-Shoot) — 显式深度预测 + voxel pooling
-- **BEVDet** — LSS 框架下的检测扩展
+- **[LSS](https://arxiv.org/abs/2008.05711)** (Lift-Splat-Shoot) — 显式深度预测 + voxel pooling
+- **[BEVDet](https://arxiv.org/abs/2112.11790)** — LSS 框架下的检测扩展
 - **Fast-BEV** — 加速 BEV 推理
-- **PETR** — query-based BEV
+- **[PETR](https://arxiv.org/abs/2203.05625)** — 把三维位置编码到多视角图像特征，用目标查询做 3D 检测
 - **DETR3D** — 3D query 直投到 2D 图像
-- **GaussianLSS** — 高斯深度分布替代 categorical bin
-
-**相关文章**
-- TODO: LSS 论文精读
-- TODO: BEVDet vs LSS 对比
-- TODO: GaussianLSS 论文精读
+- **[GaussianLSS](https://arxiv.org/abs/2504.01957)** — 从分桶深度概率估计不确定性，用三维高斯向 BEV 投影特征
 
 ---
 
@@ -96,10 +83,6 @@ description: 路侧 BEV 感知专题 — 相机几何、图像到 BEV、BEV 感�
 - 最远检测距离 → 角度 vs 距离的权衡
 - 盲区分析（雷达盲区 / 相机盲区 / 重叠盲区）
 
-**相关文章**
-- TODO: 有效检测区域的多边形生成方法
-- TODO: 雷达点云密度热力图
-
 ---
 
 ## 6. 工程系统实践
@@ -113,11 +96,6 @@ description: 路侧 BEV 感知专题 — 相机几何、图像到 BEV、BEV 感�
 - 同步数据加载（按时间戳对齐）
 - 评测流程（指标定义、回归测试）
 
-**相关文章**
-- TODO: 雷达-相机标定工具的状态机
-- TODO: JSON 格式设计与 schema 演进
-- TODO: 标定回归测试
-
 ---
 
 ## 推荐阅读顺序
@@ -126,7 +104,7 @@ description: 路侧 BEV 感知专题 — 相机几何、图像到 BEV、BEV 感�
 
 1. 第 1 节 → 把相机几何这门“数学语言”打牢
 2. 第 2 节 → 理解图像到 BEV 的最简单情形（IPM）
-3. 第 3 节 → 看主流方法是怎么把 IPM 替换成端到端学习的
+3. 第 3 节 → 比较显式几何和可学习的多视图投影
 4. 第 5 节 → 评测先行，知道怎么衡量好坏再做改进
 5. 第 4 节 → 在已有 BEV 基础上加雷达
 6. 第 6 节 → 工具链上手

@@ -1,7 +1,7 @@
 ---
 title: "从一个 Token 理解 DeepSeek DSA：Lightning Indexer、Top-K 与 MLA 压缩缓存"
 date: 2026-10-23 09:00:00
-updated: 2026-10-24 09:30:00
+updated: 2026-12-13
 categories:
   - AI与大模型
   - 深度学习
@@ -26,7 +26,7 @@ review_status: published
 
 DSA 的关键链路只有两步：**Lightning Indexer 用小 Key 扫描全部历史并选出 Top-K，Sparse MLA 再从压缩缓存中读取这些位置**。这篇文章从 token 9 的一次查询出发，逐个讲清 Query、共享 Key、动态 Gate、两套 Cache 与成本边界。
 
-👉 [打开交互演示：自己调整 Gate、Top-K 与上下文长度](/dsa-lab/)
+👉 [打开交互演示：调节索引头权重和 Top-K，看看漏掉多少注意力](/dsa-lab/)
 
 <!-- more -->
 
@@ -1649,3 +1649,4 @@ q_t / k_t / g_t
 > **最重要的一句话：**
 >
 > Lightning Indexer 使用当前 token 的 `q_t` 与 `g_t`，去评价历史缓存中的 Indexer Key；其中 `g_t` 是一个 **query-conditioned head mixer**。Top-K 只负责给出历史位置，真正的信息读取仍由 MLA 在这些位置的压缩缓存上完成。
+

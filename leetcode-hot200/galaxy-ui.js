@@ -199,9 +199,9 @@ function destination(){
 }
 function astro(type,ident){
  const q=lc(ident);
- if(type===2)return {id:q.id,q,name:q.title,sub:'#'+q.id,color:rocks[(q.i*3+Math.floor(q.i/10))%8][2],n:+done(q),total:1};
+ if(type===2)return {id:q.id,q,due:+!!urgent(q),name:q.title,sub:'#'+q.id,color:rocks[(q.i*3+Math.floor(q.i/10))%8][2],n:+done(q),total:1};
  const count=type===0?50:10,pack=BOOK.slice(ident*count,(ident+1)*count);
- return {id:ident,name:type===0?skyNames[ident]:route[ident],sub:type===0?english[ident]:'SYS '+d2(ident+1),color:type===0?hue[ident]:hue[(ident+gal)%4],n:cleared(pack),total:count}
+ return {id:ident,pack,...orbitStats(pack),name:type===0?skyNames[ident]:route[ident],sub:type===0?english[ident]:'SYS '+d2(ident+1),color:type===0?hue[ident]:hue[(ident+gal)%4],n:cleared(pack),total:count}
 }
 function points(w,h){
  const narrow=w/h<1.06,small=w<620,unit=Math.min(w,h),coords=[];
@@ -228,6 +228,21 @@ function points(w,h){
 function context(el,w,h){
  el.width=Math.max(1,Math.round(w*pixelRatio));el.height=Math.max(1,Math.round(h*pixelRatio));
  const c=el.getContext('2d');c.setTransform(pixelRatio,0,0,pixelRatio,0,0);return c
+}
+function drawLinks(c,w,h){
+ // Follow the two orbital arcs in mission order; never connect across a gap.
+ c.save();c.lineCap='round';c.globalCompositeOperation='lighter';
+ for(let i=1;i<objects.length;i++){
+   const a=objects[i-1],b=objects[i];
+   if(!a.n||!b.n)continue;
+   const mx=(a.x+b.x)/2,my=(a.y+b.y)/2;
+   c.beginPath();c.moveTo(a.x,a.y);
+   c.quadraticCurveTo(mx+.23*(mx-.5*w),my+.23*(my-.465*h),b.x,b.y);
+   for(const [weight,opacity] of [[18,.06],[8,.12],[2,.86]]){
+     c.lineWidth=weight;c.strokeStyle=rgba([65,250,207],opacity);c.stroke()
+   }
+ }
+ c.restore()
 }
 function paintWorld(){
  const {w,h}=size,cx=w*.5,cy=h*.465,sw=map.clientWidth,sh=map.clientHeight,rand=die(40520+level*5+sys);
@@ -265,7 +280,15 @@ function paintWorld(){
    }
    c.restore();
    starfield(c,cx,cy,clamp(probe*.068,13,58),[ [255,185,95], [107,182,255], [255,127,77], [148,231,255] ][sys%4],sys);
-   for(let it of objects)globe(c,it,cx,cy)
+   drawLinks(c,w,h);
+   for(const it of objects){
+     if(it.n)aura(c,it.x,it.y,it.r*2.3,.62,[26,240,193]);
+     globe(c,it,cx,cy);
+     if(it.n){
+       c.beginPath();c.arc(it.x,it.y,it.r+3,0,TAU);
+       c.lineWidth=1.6;c.strokeStyle='#79ffe3';c.stroke()
+     }
+   }
  }
  c.restore();
  const a=context($('#gMotion'),w,h);lightCanvas=a;
@@ -276,11 +299,13 @@ function control(it,i){
  const reach=level===0?it.r*.65:level===1?it.r*1.9:it.r;
  const hit=clamp(reach*1.9,40,Math.min(154,w*.27)),halo=reach*(level===0?1.24:1.25)+6;
  const titleOffset=level===0?it.r*.55+5:level===1?it.r*1.83+6:it.r+9;
- const label=level===2?(it.n?'✓ ':'')+it.sub+(tiny||short?'':` <b>${esc(it.name)}</b>`):`<b>${esc(it.name)}</b><small>${it.n} / ${it.total}${short?'':level===0?' 星球':' 已探索'}</small>`;
- const isTop=it.y+titleOffset+(level===2?22:42)>h+6;
+ const label=level===2?(it.n?'✓ ':'')+it.sub+(tiny||short?'':` <b>${esc(it.name)}</b>`):`<b>${esc(it.name)}</b><small>${it.n} / ${it.total}${short?'':level===0&&it.longest>1?' · '+it.longest+' 连':level===0?' 星球':' 已探索'}</small>`;
+ const mini=level===1&&(it.n||it.due)?orbitStrip(it.pack):'';
+ const brief=it.due?` · ${it.due} 题待复习`:'';
+ const isTop=it.y+titleOffset+(level===2?22:mini?57:42)>h+6;
  const labelWidth=level===2?(tiny||short?62:clamp(w*.16,100,194)):clamp(w*.29,91,180);
  const shift=clamp(it.x,labelWidth/2+3,w-labelWidth/2-3)-it.x;
- return `<button type="button" class="gTarget ${it.n===it.total?'gDone':''}" aria-label="${units()} ${esc(it.name)} · ${it.sub}" title="${esc(it.name)} · ${it.sub}" data-${category}="${it.id}" data-idx="${i}" aria-pressed="false" style="left:${it.x}px;top:${it.y}px;--hit:${hit}px;--halo:${halo*2}px;--tint:${it.color.join(',')};--dy:${titleOffset}px;--dx:${shift}px;--lw:${labelWidth}px"><span class="gRet" aria-hidden="true"></span><span class="gName ${isTop?'above':''}">${label}</span></button>`
+ return `<button type="button" class="gTarget ${it.n===it.total?'gDone':''} ${it.due?'gDue':''}" aria-label="${units()} ${esc(it.name)} · ${it.sub}${brief}" title="${esc(it.name)} · ${it.sub}${brief}" data-${category}="${it.id}" data-idx="${i}" aria-pressed="false" style="left:${it.x}px;top:${it.y}px;--hit:${hit}px;--halo:${halo*2}px;--tint:${it.color.join(',')};--dy:${titleOffset}px;--dx:${shift}px;--lw:${labelWidth}px"><span class="gRet" aria-hidden="true"></span><span class="gName ${isTop?'above':''}">${label}${mini}</span></button>`
 }
 function dock(it){
  const {w,h}=size;
@@ -304,9 +329,9 @@ function dockText(){
  for(const b of pane.querySelectorAll('[data-idx]'))b.setAttribute('aria-pressed',String(+b.dataset.idx===pickIndex));
  const status=occupied?'自动巡航':manual?'手动驾驶':docked?'已抵达':'推荐航向';
  const status2=level===0?'星河':level===1?'星系':obj.sub;
- const detail=level===2?(rec(q).stars?`${rec(q).stars} 星 · 已完成`:(store.active?.id===q.id?'挑战进行中':urgent(q)?'等待复习':'未探索')):`${obj.n} / ${obj.total} 已探索`;
- const action=occupied?'航行中…':!docked?'飞往目标':level===0?'跃迁至星河':level===1?'进入星系':store.active?.id===q.id?'着陆 · 继续挑战':done(q)?'着陆 · 重访任务':'着陆 · 接任务';
- $('#gIntel').innerHTML=`<div class="gStatus"><i></i>${status} <em>/</em> ${status2}</div><div class="gTitle"><strong title="${esc(obj.name)}">${esc(obj.name)}</strong>${q?tag(q):''}</div><div class="gDetail">${!q?(level===0?'5 个星系':'10 颗星球')+'　·　':LABEL[q.key]+'　·　'}${detail}</div>`;
+ const detail=q?(store.active?.id===q.id?'挑战进行中':urgent(q)?(rec(q).retry?'待订正':'复习到期'):rec(q).stars?`${rec(q).stars} 星 · 已完成`:'未探索'):`${obj.n} / ${obj.total} 已探索${obj.due?' · <em class="gold">'+obj.due+' 待复习</em>':''}`;
+ const action=occupied?'航行中…':!docked?'飞往目标':level===0?'跃迁至星河':level===1?'进入星系':store.active?.id===q.id?'着陆 · 继续挑战':urgent(q)?'着陆 · 复习':done(q)?'着陆 · 重访任务':'着陆 · 接任务';
+ $('#gIntel').innerHTML=`<div class="gStatus"><i></i>${status} <em>/</em> ${status2}</div><div class="gTitle"><strong title="${esc(obj.name)}">${esc(obj.name)}</strong>${q?tag(q):''}</div><div class="gDetail">${!q?'':LABEL[q.key]+' · '}${detail}</div>`;
  $('#gAction').disabled=occupied||zooming;
  $('#gAction').innerHTML=pin+`<span>${action}</span>`;
  $('#gAction').setAttribute('aria-label',action);
@@ -446,7 +471,9 @@ function locate(q){
 }
 function jumpControls(){
  const count=cleared(BOOK),here=level===0?'星河全图':level===1?skyNames[gal]:route[sys]+'星系';
- const current=level===0?'全域':level===1?'星河':'星系';
+ const pack=level===0?BOOK:level===1?BOOK.slice(gal*50,gal*50+50):BOOK.slice(sys*10,sys*10+10);
+ const {longest,links}=orbitStats(pack);
+ const chain=longest>=2?`最长连片 ${longest} 颗`:'相邻通关可连线';
  return `<div class="gHud">
  <div class="gPath">
  ${level?gbtn('back',prev,'返回上一级','gBack'):''}
@@ -459,7 +486,7 @@ function jumpControls(){
  <div class="gDash"><span id="gHint"></span><div class="gKbd"><b>W A S D</b> 驾驶 <b>Enter</b> 确认 <b>Esc</b> 返回</div></div>
  <div class="gGo"><span id="gMeter"></span><button id="gAction" type="button" data-gcmd="action"></button></div>
  </div>
- <div class="gRail"><span>领航者 01</span><i></i><span>${current}导航</span><div class="gJourney"><span>全图进度</span><progress max="200" value="${count}" aria-label="全图通关进度"></progress><strong>${count} / 200</strong></div></div>`
+ <div class="gRail"><span class="gChain">${chain}</span><i></i><span><span class="gLinkCount">${links} 条航线 · </span><em class="gold">●</em> 待复习</span><div class="gJourney"><span>全图进度</span><progress max="200" value="${count}" aria-label="全图通关进度"></progress><strong>${count} / 200</strong></div></div>`
 }
 header=function(){
  baseHeader();
@@ -552,6 +579,14 @@ document.addEventListener('pointermove',e=>{
 },{passive:true});
 window.addEventListener('blur',release);
 window.addEventListener('resize',resize);
+document.addEventListener('orbit-due',()=>{
+ if(!map||page!=='home')return;
+ for(const it of objects)it.due=it.q?+!!urgent(it.q):it.pack.filter(urgent).length;
+ const active=document.activeElement?.dataset.idx;
+ $('#gTargets').innerHTML=objects.map(control).join('');
+ if(active!==undefined)pane.querySelector('[data-idx="'+active+'"]')?.focus({preventScroll:true});
+ dockText()
+});
 rm.addEventListener?.('change',()=>{release();animateOnce()});
 render()
 })();

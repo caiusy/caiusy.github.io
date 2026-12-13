@@ -29,7 +29,20 @@ const PostBook = (() => {
     c.last=t; c.seen++; p.last=t;
     if(!d.studied.includes(id))d.studied.push(id);
   }
-  function record(p,id,mode,success,ms,confused=null,t=now()){
+  // Regrading uses the same pre-answer state, never an extra repetition.
+  // Only recall changes: objective accuracy and confusion history stay intact.
+  function rate(attempt,grade){
+    if(!attempt?.choices[grade])return;
+    const {target:s,previous,choices,t}=attempt,card=choices[grade];
+    const delayed=previous.last&&t-previous.last>=20*3600000&&t>=previous.due-3600000;
+    s.fsrs=card;
+    s.due=card.due;
+    s.span=card.due-card.last_review;
+    s.stable=grade===1?Math.max(0,previous.stable-1):previous.stable+(delayed?1:0);
+    s.streak=grade===1?0:previous.streak+1;
+    attempt.grade=grade;
+  }
+  function record(p,id,mode,success,ms,confused=null,t=now(),retry=false){
     const c=p.chars[id]??=char(), d=newDay(p,t);
     const elapsed=Math.round(Math.min(180000,Math.max(0,ms)));
     c.last=t;p.last=t;
@@ -41,26 +54,26 @@ const PostBook = (() => {
       if(mode==="scene")d.words+=+success;else d.beats+=+success;
       return;
     }
-    const s=c[mode];
-    if(success){
-      // Rapid retries count toward accuracy but never multiply the long interval.
-      const delayed=s.last&&t-s.last>=20*3600000&&t>=s.due-3600000;
-      const slow=elapsed>(mode==="write"?30000:9500);
-      if(delayed)s.stable++;
-      s.streak++;
-      if(!s.last||!s.span||s.streak===1)s.span=slow?4*60000:12*60000;
-      else if(s.span<DAY&&s.streak>=2)s.span=DAY;
-      else if(delayed)s.span=Math.min(90*DAY,Math.round(Math.max(DAY,s.span)*(slow?1.45:2.65)));
-      if(delayed||s.span<=DAY||!s.due)s.due=t+s.span;
-      else if(s.due<=t)s.due=t+DAY;
-      s.ok++;
-    }else{
-      s.streak=0;s.stable=Math.max(0,s.stable-1);s.span=2*60000;s.due=t+s.span;
-      if(confused&&confused!==id){
-        const miss=c.mistakes[confused]??={n:0,last:0};miss.n++;miss.last=t;
+    const s=c[mode],previous={...s};
+    // Immediate, app-inserted remediation must not postpone a real due date.
+    const practice=success&&retry&&s.due>t;
+    let attempt=null;
+    if(!practice){
+      // A legacy skill has its own due time but no reliable per-review history.
+      // Start FSRS on the first new answer only, with no synthetic past reviews.
+      const choices={};
+      for(const g of success?[1,2,3,4]:[1]){
+        choices[g]=window.GameFSRS.review(previous.fsrs||null,g,t);
       }
+      attempt={previous,target:s,t,choices};
+      rate(attempt,!success?1:elapsed>(mode==="write"?30000:9500)?2:3);
+    }
+    if(success)s.ok++;
+    else if(confused&&confused!==id){
+      const miss=c.mistakes[confused]??={n:0,last:0};miss.n++;miss.last=t;
     }
     s.last=t;s.n++;s.ms+=elapsed;s.lastMs=elapsed;
+    return attempt;
   }
   function scheduled(p,t=now()){
     return Object.keys(p.chars).filter(id=>Guide.by[id]).map(id=>{
@@ -69,9 +82,27 @@ const PostBook = (() => {
       return {id,due,priority:Math.min(20,(t-due)/DAY)+Math.min(6,misses)+(5-stage(c,t))*.35};
     }).filter(x=>x.due<=t).sort((a,b)=>b.priority-a.priority);
   }
-  function weakest(p,id){
+  function weakest(p,id,t=now()){
     const c=p.chars[id]||char();
+    // An untested skill has due=0; it must never steal an overdue review.
+    const due=skills.filter(k=>c[k].due>0&&c[k].due<=t);
+    if(due.length)return due.sort((a,b)=>c[a].due-c[b].due)[0];
     return [...skills].sort((a,b)=>(c[a].due||0)-(c[b].due||0)||c[a].ok-c[b].ok)[0];
+  }
+  function upcoming(p,t=now()){
+    let first=null;
+    for(const [id,c] of Object.entries(p.chars))for(const k of skills){
+      const due=c[k].due;
+      if(due>t&&(!first||due<first.due))first={id,skill:k,due};
+    }
+    return first;
+  }
+  function journey(p){
+    const done=new Set(p.cleared);
+    const counts=Guide.groups.map(g=>g.stops.filter(s=>done.has(s.n)).length);
+    let run=0,longest=0;
+    for(const n of counts){run=n?run+1:0;longest=Math.max(longest,run)}
+    return {counts,longest,visited:counts.filter(Boolean).length,total:done.size};
   }
   function confusion(p){
     const list=[];
@@ -84,6 +115,7 @@ const PostBook = (() => {
     return list.sort((a,b)=>b.n-a.n||b.last-a.last);
   }
   function validate(v){
+    const cardKeys=Object.keys(window.GameFSRS.empty());
     const fail=()=>{throw new Error("不是可用的寄声岛存档，请检查文件。")};
     const obj=x=>!!x&&typeof x==="object"&&!Array.isArray(x);
     function strict(x,keys){if(!obj(x)||Object.keys(x).some(k=>!keys.includes(k))||keys.some(k=>!(Object.hasOwn(x,k))))fail()}
@@ -103,7 +135,17 @@ const PostBook = (() => {
       charId(id);strict(c,Object.keys(char()));num(c.seen);num(c.last);
       if(!obj(c.mistakes))fail();
       for(const [o,m] of Object.entries(c.mistakes)){charId(o);strict(m,["n","last"]);num(m.n);num(m.last)}
-      for(const k of skills){strict(c[k],Object.keys(skill())); Object.values(c[k]).forEach(x=>num(x));if(c[k].ok>c[k].n)fail()}
+      for(const k of skills){
+        const s=c[k],fields=Object.keys(skill());
+        if(!obj(s))fail();
+        const hasCard=Object.hasOwn(s,"fsrs");
+        strict(s,hasCard?[...fields,"fsrs"]:fields);
+        fields.forEach(key=>num(s[key]));
+        if(s.ok>s.n)fail();
+        if(hasCard)strict(s.fsrs,cardKeys);
+        if(hasCard&&(!window.GameFSRS.isValid(s.fsrs)||!s.fsrs.reps||s.fsrs.due!==s.due||
+          s.fsrs.due-s.fsrs.last_review!==s.span||s.fsrs.reps>s.n))fail();
+      }
     }
     for(const [k,d] of Object.entries(v.days)){
       if(!/^\d{4}-\d{2}-\d{2}$/.test(k))fail();
@@ -140,5 +182,5 @@ const PostBook = (() => {
     }
     return v;
   }
-  return {KEY,DAY,dayKey,skills,blank,skill,char,today,newDay,stats,stage,observe,record,scheduled,weakest,confusion,validate};
+  return {KEY,DAY,dayKey,skills,blank,skill,char,today,newDay,stats,stage,observe,record,rate,scheduled,weakest,upcoming,journey,confusion,validate};
 })();

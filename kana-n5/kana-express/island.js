@@ -9,10 +9,22 @@ const time=ms=>ms<60e3?`${Math.round(ms/1000)} 秒`:`${Math.round(ms/6000)/10} �
 const pct=(a,b)=>b?Math.round(100*a/b)+"%":"—";
 const niceDate=t=>new Date(t).toLocaleDateString("zh-CN",{month:"short",day:"numeric"});
 const dueText=t=>!Number.isFinite(t)||!t?"初次相遇":t<=Date.now()?"现在复习":t-Date.now()<3600000?`约 ${Math.ceil((t-Date.now())/60000)} 分钟后`:t-Date.now()<86400000?`约 ${Math.ceil((t-Date.now())/3600000)} 小时后`:niceDate(t);
+function intervalText(ms){
+  const seconds=Math.max(1,Math.round(ms/1000));
+  if(seconds<60)return seconds+" 秒";
+  if(seconds<3600)return Math.floor(seconds/60)+" 分"+(seconds%60?" "+(seconds%60)+" 秒":"钟");
+  if(ms<P.DAY)return Math.round(seconds/3600)+" 小时";
+  return Math.round(ms/P.DAY)+" 天";
+}
+const grades=["","忘记","困难","正常","轻松"];
 const symbols=["芽","苗","叶","木","花","星"];
 const markLevel=(id)=>{const k=P.stage(p.chars[id]);return `<i class="lv l${k}" title="${G.levels[k]}">${k?symbols[k]:"○"}</i>`};
 let toastTimer=0;
 function toast(s){const el=$("#toast");if(modal.open){const t=modal.querySelector(".modal-toast")||document.createElement("div");t.className="modal-toast";t.textContent=s;modal.append(t);clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.remove(),3200);return}el.textContent=s;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),2900)}
+if(!window.GameFSRS?.review||!P.rate){
+  main.innerHTML='<p class="loading">复习组件还没准备好。请联网刷新一次，原存档不会被覆盖。</p>';
+  throw new Error("The FSRS component is not ready");
+}
 let p=P.blank(),protect=false;
 try{const old=localStorage.getItem(P.KEY);if(old)p=P.validate(JSON.parse(old))}catch{protect=true;toast("未能读取存档，已暂停覆盖。可在设置中导入备份。")}
 function save(){if(protect)return;try{localStorage.setItem(P.KEY,JSON.stringify(p))}catch{toast("浏览器未能保存。请到设置中导出备份。")}}
@@ -45,27 +57,59 @@ function show(name){
   clean();page=name;document.body.dataset.page=name;
   ({home,practice,atlas,daily,play,finish})[name]();
 }
+// A stop is lit by completing one of its letters. Only adjacent lit stops join.
+function routeArt(j){
+  const mobile=[[15,52],[25,20],[61,14],[37,73],[45,38],[71,58],[84,34]];
+  const draw=(coordinates,layout)=>{
+    const path=coordinates.slice(1).map(([x,y],i)=>{
+      const [sx,sy]=coordinates[i],lit=j.counts[i]&&j.counts[i+1];
+      // Bend the mountain-to-harbour path around the workshop, not through its pin.
+      const via=i===2?(layout==="narrow"?"C 29 22 18 46":"C 46 24 18 48"):"L";
+      const segment=`M${sx} ${sy} ${via} ${x} ${y}`;
+      return `<g class="${lit?"connected":"pending"}"><path d="${segment}"/><path d="${segment}"/></g>`;
+    }).join("");
+    return `<svg class="route ${layout}" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${path}</svg>`;
+  };
+  return draw(groups.map(g=>[g.x,g.y]),"wide")+draw(mobile,"narrow");
+}
+function journeyText(j){
+  return j.longest>1?`最长连通 ${j.longest} 站`:j.visited?"等你连上相邻两站":"七站环岛邮路";
+}
+function letters(g){
+  return `<div class="letters" aria-hidden="true">${g.stops.map(s=>`<i class="${p.cleared.includes(s.n)?"mailed":""}"></i>`).join("")}</div>`;
+}
+function postRoute(){
+  const j=P.journey(p);
+  return `<section class="route-notes">
+    <h2>环岛邮路</h2>
+    <p>已寄 ${j.total} / ${stops.length} 封 · 到访 ${j.visited} / 7 站 · ${journeyText(j)}</p>
+    <div class="postmarks">${groups.map((g,i)=>btn("zone",`<i>${jp(g.symbol)}</i><b>${g.title}</b>${letters(g)}<small>${j.counts[i]} / ${g.stops.length} 封</small>`,
+    [j.counts[i]?"lit":"",i>0&&j.counts[i]&&j.counts[i-1]?"joined":""].join(" "),i)).join("")}</div>
+    <p class="hint">每站寄出一封信就会点亮。相邻两站都亮了，邮路便会连起来。点邮戳选下一封。</p>
+  </section>`;
+}
 function home(){
   const session=p.session&&!p.session.done?p.session:null, st=stops[session?.stop??p.cursor],z=groups[st.zone],d=P.scheduled(p);
-  const route=groups.map(g=>`${g.x},${g.y}`).join(" ");
+  const j=P.journey(p),upcoming=P.upcoming(p);
   const cards=groups.map(g=>{
-    const done=g.stops.filter(x=>p.cleared.includes(x.n)).length===g.stops.length;
-    return `<button class="pin z${g.zone} ${st.zone===g.zone?"current":""} ${done?"visited":""}" data-act="zone" data-id="${g.zone}" style="--x:${g.x}%;--y:${g.y}%;--pin:${g.color}" title="${g.title} · ${g.subtitle}"><b>${done?icon("check",20):jp(g.symbol)}</b><span>${g.title}</span></button>`;
+    const n=j.counts[g.zone],done=n===g.stops.length;
+    const text=`${g.title} · ${g.subtitle} · 已寄 ${n} / ${g.stops.length} 封`;
+    return `<button class="pin z${g.zone} ${st.zone===g.zone?"current":""} ${n?"lit":""} ${done?"visited":""}" data-act="zone" data-id="${g.zone}" style="--x:${g.x}%;--y:${g.y}%;--pin:${g.color};--mailed:${100*n/g.stops.length}%" aria-label="${text}" title="${text}"><b>${done?icon("check",20):jp(g.symbol)}</b><span>${g.title}</span></button>`;
   }).join("");
   const action=(act,ico,title,desc)=>btn(act,`<i>${icon(ico,25)}</i><span><b>${title}</b><small>${desc}</small></span>`,"quick");
   wrap(`<section class="map-frame"><div class="map" aria-label="点选岛上的地点进入课程">
-    <svg class="route" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="${route}" fill="none" stroke="#73463297" stroke-width=".8"/><polyline points="${route}" fill="none" stroke="#fff7d2" stroke-width=".42" stroke-linecap="round" stroke-dasharray=".85 1.15"/></svg>
+    ${routeArt(j)}
     ${cards}<div class="seagulls" aria-hidden="true"><svg viewBox="0 0 94 45" fill="none" stroke="ivory" stroke-width="3.3" stroke-linecap="round"><path d="M5 14q15-4 22 7Q34 7 48 8M43 33q9-3 17 4 7-10 15-9M68 6q6-2 11 4 5-6 11-5"/></svg></div>
     <div class="petals">${Array.from({length:8},(_,i)=>`<i style="--i:${i}"></i>`).join("")}</div>
-    <div class="atlas-banner"><span>風の便り</span> · 七站环岛邮路</div>
+    ${btn("nav",`<span>${j.visited} / 7 站</span> ${journeyText(j)} ›`,"atlas-banner","daily")}
   </div><div class="ticket"><div class="ticket-bird">${sprite()}</div><div class="ticket-copy"><small>${session?`未寄出的信 · ${session.index+1} / ${session.steps.length}`:`${z.title} · ${z.subtitle}`}</small><h1>${esc(session?.title||st.title)}</h1><p>${session?session.selected.slice(0,6).map(k=>jp(k)).join(" "):st.ids.slice(0,5).map(k=>jp(k)).join(" ")}</p></div>
     ${btn("continue",icon("mail",23)+(session||p.cleared.length?"继续冒险":"开始冒险"),"primary launch")}</div></section>
-    <section class="quickbar">${action("due","replay","今日复习",d.length?`${d.length} 封回信待收`:"暂无到期 · 可温习")}${action("detectives","glass","易混特训","绳结与笔锋")}${action("listen","ear","听力挑战","捉住声音精灵")}</section>`);
+    <section class="quickbar">${action("due","replay","今日复习",d.length?`${d.length} 封回信待收`:upcoming?dueText(upcoming.due):"暂无到期 · 可温习")}${action("detectives","glass","易混特训","绳结与笔锋")}${action("listen","ear","听力挑战","捉住声音精灵")}</section>`);
 }
 function zone(id){
   zoneId=id;const g=groups[id];
   const buttons=g.stops.map(s=>btn("start",`<span class="num">${p.cleared.includes(s.n)?icon("check",18):`${g.stops.indexOf(s)+1}`}</span><span><b>${s.title}</b><small>${s.kind==="beat"?"听音跟拍":s.kind==="scene"?"读招牌，选商品":s.ids.map(k=>jp(k)).join("　")}</small></span>`,p.cleared.includes(s.n)?"stop cleared":"stop",s.n)).join("");
-  dialog(g.title,`<div class="sliver" style="background-position:${g.x}% ${g.y}%"><span>${g.subtitle} · ${g.stops.length} 封信</span></div><div class="stack">${buttons}</div>`,"zone");
+  dialog(g.title,`<div class="sliver" style="background-position:${g.x}% ${g.y}%"><span>${g.subtitle} · 已寄 ${P.journey(p).counts[g.zone]} / ${g.stops.length} 封</span></div>${letters(g)}<div class="stack">${buttons}</div>`,"zone");
 }
 function practice(){
   const entries=[
@@ -124,12 +168,20 @@ function daily(){
   const day=p.days[P.dayKey(Date.now())]||P.today(),levels=G.levels.map((_,i)=>all.filter(k=>P.stage(p.chars[k])===i).length),due=P.scheduled(p),weak=P.confusion(p).slice(0,4);
   wrap(`<div class="spread journal"><div class="journal-head"><div><small>${niceDate(Date.now())} · 海岛通信</small><h1>今天的旅行手账</h1><p>${day.runs?`寄出 ${day.runs} 封信。休息一下也没关系。`:"每一封信，都带着一个声音。"}</p></div>${sprite(day.runs?"happy":"normal")}</div>
   <div class="numbers">${[[day.studied.length,"接触假名"],[day.n,"完成作答"],[pct(day.ok,day.n),"含书写自评"],[time(day.ms),"作答用时"]].map(([n,l])=>`<span><b>${n}</b><small>${l}</small></span>`).join("")}</div>
+  ${postRoute()}
   <h2>留在记忆里的声音</h2><div class="ruler">${levels.map((n,i)=>n?`<i class="l${i}" style="width:${100*n/all.length}%"></i>`:"").join("")}</div>
   <div class="levelgrid">${levels.map((n,i)=>`<span><i class="lv l${i}">${i?symbols[i]:"○"}</i>${G.levels[i]} <b>${n}</b></span>`).join("")}</div>
   <p class="hint">只有隔天还能读、听、互换和默写，才能开花。多次间隔回忆，复习间距达到两周，才会点亮星星。写字成绩由你自己核对。</p>
-  <div class="row">${btn("due",icon("replay")+`复习 ${due.length} 个到期假名`,"primary")}</div>
+  <h2>回信日程</h2>
+  <p class="hint">FSRS-6 按读音、听辨、平片互换和书写分别安排复习。目标记忆率为 90%。错题记为「忘记」，答对后可按回忆难度调整；猜对也可以点「忘记」，不改变答题记录。</p>
+  ${scheduleNote()}
+  <div class="row">${btn("due",icon("replay")+(due.length?`复习 ${due.length} 个到期假名`:Object.keys(p.chars).length?"轻松温习":"寄出第一封信"),"primary")}</div>
   ${weak.length?`<h2>容易混淆的字</h2>${weak.map(x=>btn("special",`${jp(x.id+" / "+x.other)}<small>混淆 ${x.n} 次</small>`,"choice-item",x.id+"|"+x.other)).join("")}`:""}
   ${day.studied.length?`<h2>今天遇见</h2><div class="chips">${day.studied.map(id=>btn("detail",jp(id),"",id)).join("")}</div>`:""}</div>`);
+}
+function scheduleNote(){
+  const u=P.upcoming(p);
+  return u?`<p class="next-post">${icon("mail",19)} 下次来信 · ${jp(u.id)} ${G.skills[u.skill]} · ${dueText(u.due)}</p>`:"";
 }
 function prefs(){
   const toggle=(key,label)=>`<label class="switch">${label}<input type="checkbox" data-pref="${key}"${p.prefs[key]?" checked":""}></label>`;
@@ -139,7 +191,7 @@ function prefs(){
     <div class="row">${btn("export",icon("save")+"导出","pale")}${btn("import",icon("restore")+"导入","pale")}</div>
     <h3>离线旅途</h3><p class="hint" id="offline-note">安装在本机的网页直接使用本地音频。离线缓存需要 localhost 或 HTTPS；部分例词会调用本机日语语音。</p>
     ${btn("cache","缓存课程与发音","pale","")}
-    <p class="hint"><a href="../index.html">返回原版假名小邮局</a> · <a href="../audio-credits.html">音频来源与许可</a></p>`,"prefs");
+    <p class="hint"><a href="../index.html">返回原版假名小邮局</a> · <a href="../audio-credits.html">音频来源与许可</a> · <a href="./fsrs-license.txt">FSRS 许可</a></p>`,"prefs");
 }
 function download(){
   const url=URL.createObjectURL(new Blob([JSON.stringify(p,null,2)],{type:"application/json"}));
@@ -448,9 +500,11 @@ function finish(){
   main.innerHTML=`<div class="play-shell"><div class="postcard celebrate">${sprite("happy")}<div class="burst">${Array.from({length:14},(_,i)=>`<i style="--i:${i}"></i>`).join("")}</div>
     <small>寄声岛邮局 · ${niceDate(Date.now())}</small><h1>这一封，寄到了！</h1><p>${esc(r.title)}</p>
     <div class="numbers"><span><b>${ok} / ${n}</b><small>正确 · 含自评</small></span><span><b>${time(r.elapsed)}</b><small>作答用时</small></span></div>
+    ${r.stop!==null?`<p class="finish-route">${groups[stops[r.stop].zone].title} · 已寄 ${P.journey(p).counts[stops[r.stop].zone]} / ${groups[stops[r.stop].zone].stops.length} 封 · ${journeyText(P.journey(p))}</p>${letters(groups[stops[r.stop].zone])}`:""}
     <h3>${miss.length?"下次来信再相遇":"这次收集到的声音"}</h3>
     <div class="chips centered">${(miss.length?miss:r.selected).map(id=>btn("detail",jp(id),"",id)).join("")}</div>
-    <p class="hint">${miss.length?"已调整复习间隔。刚才答错的字会先回来。":"隔天再认出来，才会开出新的记忆之花。"}</p>
+    <p class="hint">${miss.length?"可以先练错题，巩固刚才容易混淆的地方。":"隔天再认出来，才会开出新的记忆之花。"}</p>
+    ${scheduleNote()}
     <div class="row centered">${btn("nav","回到地图","pale","home")}${miss.length?btn("errors",icon("replay")+"再练错题","primary"):r.stop!==null?btn("start",icon("mail")+"下一站","primary",p.cursor):btn("again",icon("replay")+"再来一轮","primary")}</div></div></div>`;
   window.scrollTo(0,0);
 }
@@ -458,12 +512,32 @@ function alternate(id){
   const c=by[id];
   return c.small?[c.base,bigSmall[c.small],id]:c.mark==="゜"?[c.base,(c.base+"\u3099").normalize("NFC"),id]:[c.base,id];
 }
+function recallView(attempt,skill){
+  if(!P.skills.includes(skill))return "";
+  if(!attempt)return '<p class="hint">回寄练习 · 下次复习时间不变</p>';
+  const {grade,choices,t}=attempt,card=choices[grade];
+  const label=`FSRS · ${G.skills[skill]}`;
+  if(!choices[2])return `<p class="next-post">${label} · 忘记 · ${intervalText(card.due-t)}后复习</p>`;
+  return `<section class="recall" aria-label="调整复习间隔">
+    <p>${label}<small>按回忆难度调整</small></p>
+    <div class="grade-strip">${[1,2,3,4].map(g=>`<button data-act="rate" data-id="${g}" aria-pressed="${grade===g}">
+      ${grades[g]}<small>${intervalText(choices[g].due-t)}</small></button>`).join("")}</div>
+    <small aria-live="polite" id="recall-note">${grade===1?"按忘记安排，答题记录不变。":`已按「${grades[grade]}」安排。猜对了？选「忘记」。`}</small>
+  </section>`;
+}
+function rateAnswer(id){
+  const {attempt}=transient,grade=Number(id);
+  if(!transient.scored||!attempt?.choices[grade])return;
+  P.rate(attempt,grade);save();
+  for(const b of $$(".grade-strip button"))b.setAttribute("aria-pressed",String(+b.dataset.id===grade));
+  $("#recall-note").textContent=`已按「${grades[grade]}」安排，${intervalText(attempt.target.due-attempt.t)}后复习。`+(grade===1?"答题记录不变。":"");
+}
 function score(ok,other=null,detail=""){
   if(!active||transient.scored)return;
   transient.scored=true;
   const r=p.session,s=active,c=by[s.id],age=Math.min(180000,Math.max(0,Date.now()-transient.started));
   const skill=({mark:"read",fuse:"read",spot:"read"})[s.kind]||s.kind;
-  P.record(p,s.id,skill,ok,age,other);
+  transient.attempt=P.record(p,s.id,skill,ok,age,other,Date.now(),s.retry);
   r.elapsed+=Math.max(0,age);r.result.n++;
   if(ok)r.result.ok++;else{r.result.errors.push(s.id);repeatWrong(r,s,other)}
   advance();
@@ -493,6 +567,7 @@ function score(ok,other=null,detail=""){
   }
   $("#scene").innerHTML=`<div class="feedback ${ok?"right":"wrong"}"><div class="result-header">${sprite(ok?"happy":"oops")}<h1>${title}</h1></div>
     ${detail?`<p class="hint">${esc(detail)}</p>`:""}${body}
+    ${recallView(transient.attempt,skill)}
     ${btn("next",r.done?"打开收件箱":"下一步","primary full")}</div>`;
   window.scrollTo(0,0);
 }
@@ -556,7 +631,7 @@ const actions={
   atlasTab:id=>{atlasState.tab=+id;atlasState.query="";atlas()},
   say:id=>A.play(id),word:id=>A.play(id,true),
   export:download,import:()=>$("#restore").click(),cache:cacheAll,
-  next,reveal,reverse,answer,
+  next,reveal,reverse,answer,rate:rateAnswer,
   learn:()=>{P.observe(p,active.id);advance();next()},
   investigated:()=>{active.options.forEach(id=>P.observe(p,id));advance();next()},
   inspect:id=>{
@@ -623,6 +698,9 @@ document.addEventListener("keydown",e=>{
   if(e.key===" "&&active.kind==="beat"&&!transient.scored){e.preventDefault();tap();return}
   if((e.key===" "||e.key==="Enter")&&e.target.matches("button"))return;
   const n=+e.key;
+  if(n>=1&&n<=4&&transient.scored&&$(".grade-strip")){
+    e.preventDefault();rateAnswer(n);return;
+  }
   if(n>=1&&n<=4&&!transient.scored){
     const buttons=$$('[data-act="answer"],.product,.part');
     if(buttons[n-1]?.offsetWidth){e.preventDefault();buttons[n-1].click()}
@@ -638,6 +716,7 @@ document.addEventListener("visibilitychange",()=>{
   if(document.hidden){A.stop();if(transient.started)transient.pause=Date.now()}
   else if(transient.pause){transient.started+=Date.now()-transient.pause;transient.pause=0}
 });
+// Keep the original audio cache independent of versioned app-shell updates.
 const SW_NAME="kana-express-r1";
 let cached=false;
 async function cacheAll(){
@@ -662,4 +741,18 @@ async function cacheAll(){
   finally{cached=false}
 }
 if("serviceWorker"in navigator&&window.isSecureContext&&/^https?:/.test(location.protocol))navigator.serviceWorker.register("./sw.js",{scope:"./"}).catch(()=>{});
+function refreshSchedule(){
+  if(!modal.open&&(page==="home"||page==="daily")){
+    const due=P.scheduled(p),u=P.upcoming(p),subtitle=$('.quick[data-act="due"] small');
+    if(subtitle)subtitle.textContent=due.length?`${due.length} 封回信待收`:u?dueText(u.due):"暂无到期 · 可温习";
+    if(page==="daily"){
+      const b=$('.journal [data-act="due"]');
+      if(b)b.innerHTML=icon("replay")+(due.length?`复习 ${due.length} 个到期假名`:Object.keys(p.chars).length?"轻松温习":"寄出第一封信");
+      const panel=$(".journal .next-post");
+      if(panel)panel.outerHTML=scheduleNote();
+    }
+  }
+}
+setInterval(refreshSchedule,15000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshSchedule()});
 show("home");

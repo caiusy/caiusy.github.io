@@ -1,6 +1,11 @@
 "use strict";
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[<>&"']/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[c])),pad=(n,w=2)=>String(n).padStart(w,'0');
-const KEY='orbit200.save.v1',DAY=86400000;
+const KEY='orbit200.save.v1';
+const SRS=window.GameFSRS;
+if(!SRS){
+  document.querySelector('#main').textContent='复习模块未能加载。你的旧存档未被修改，请刷新页面再试。';
+  throw new Error('FSRS module not loaded');
+}
 const fresh=()=>({version:1,sound:false,lang:'cpp',records:{},last:1,active:null});
 const valid=n=>Number.isInteger(n)&&n>=0&&n<1e14;
 function checked(src){
@@ -17,6 +22,11 @@ function checked(src){
       const val=r[prop]??'';if(typeof val!=='string'||val.length>30000)throw Error();t[prop]=val
     }
     t.fav=r.fav===true;t.retry=r.retry===true;
+    // Older v1 saves have only a deadline. Keep it; never invent past reviews.
+    if(r.fsrs!=null){
+      if(!SRS.isValid(r.fsrs))throw Error();
+      t.fsrs=r.fsrs;t.due=r.fsrs.due
+    }
     result.records[k]=t
   }
   let a=s.active;
@@ -24,13 +34,13 @@ function checked(src){
     if(!byId.has(a.id)||![0,1,2].includes(a.step)||!valid(a.seed)||!valid(a.faults)||a.faults>7||!Array.isArray(a.sel)||a.sel.length>24)throw Error();
     const t=task(byId.get(a.id),a.step,a.seed);
     if(a.sel.some(i=>!valid(i)||i>=t.cells.length)||(t.mode!=='num'&&a.sel.length>t.chosen.length))throw Error();
-    result.active={id:a.id,step:a.step,seed:a.seed,faults:a.faults,sel:a.sel,status:['bad','good'].includes(a.status)&&((a.status==='good')===correct(t,a.sel))?a.status:''}
+    result.active={...(a.review===true?{review:true}:{}),id:a.id,step:a.step,seed:a.seed,faults:a.faults,sel:a.sel,status:['bad','good'].includes(a.status)&&((a.status==='good')===correct(t,a.sel))?a.status:''}
   }
   return result
 }
 let store=fresh(),volatile=false,toastTimer,ctx;
 try{const s=localStorage.getItem(KEY);if(s)store=checked(s)}catch{volatile=true}
-let page=store.active?'play':'home',sector=Math.floor(byId.get(store.last).i/10),from='home',result=null,query='',filter='',topic='',level='',focus='',lastTap=0;
+let page=store.active?'play':'home',sector=Math.floor(byId.get(store.last).i/10),from=store.active?.review?'review':'home',result=null,query='',filter='',topic='',level='',focus='',lastTap=0;
 function toast(t){let n=$('#notice');n.textContent=t;n.className='show';clearTimeout(toastTimer);toastTimer=setTimeout(()=>n.className='',3000)}
 function save(){
   if(volatile)return;
@@ -47,6 +57,49 @@ function rec(q){return store.records[q.id]||{}}
 function touch(q){return store.records[q.id]??={}}
 const done=q=>!!rec(q).done,urgent=q=>rec(q).retry||rec(q).due&&rec(q).due<=Date.now();
 const sum=(xs,f)=>xs.reduce((a,q)=>a+(+f(q)||0),0),cleared=xs=>sum(xs,done),xp=(q,s=rec(q).stars||0)=>s?20*q.difficulty+s*10:0;
+const grades=['','忘记','困难','正常','轻松'];
+const reviewQueue=()=>BOOK.filter(urgent).sort((a,b)=>Number(!!rec(b).retry)-Number(!!rec(a).retry)||(rec(a).due||0)-(rec(b).due||0));
+function dueLabel(ms){
+ const seconds=Math.round(ms/1000);
+ if(seconds<3600&&seconds%60)return Math.floor(seconds/60)+'分'+seconds%60+'秒';
+ const minutes=Math.max(1,Math.round(ms/60000));
+ if(minutes<60)return minutes+' 分钟';
+ if(minutes<1440)return Math.round(minutes/60)+' 小时';
+ return Math.round(minutes/1440)+' 天'
+}
+function settlement(q,a,now=Date.now()){
+ const r=rec(q);
+ if(a.faults||r.retry)return 'again';
+ return r.due&&r.due>now?'practice':'grade'
+}
+function gradePanel(q,a){
+ const now=Date.now(),mode=settlement(q,a,now),card=rec(q).fsrs;
+ const wait=g=>dueLabel(SRS.review(card||null,g,now).due-now);
+ if(mode!=='grade')return `<div class="srsSingle"><small>${mode==='again'?'本题有过失误，按「忘记」安排，约 '+wait(1)+'后再测。':'提前练习，原复习时间不变。'}</small>${btn('advance','领取星星','primary')}</div>`;
+ return `<div class="srsPanel"><b>刚才回想解法有多难？</b><small>靠猜或看提示选「忘记」，自己想对但费力选「困难」。下方是复习间隔，评分不影响星星。</small>
+ <div class="srsGrades">${grades.slice(1).map((label,i)=>btn('advance:'+(i+1),label+'<small>'+wait(i+1)+'</small>','srsG'+(i+1))).join('')}</div></div>`
+}
+// Routes only connect consecutive planets in the same system. A due review
+// lights a beacon, never revokes the player's stars or breaks the route.
+function orbitStats(pack){
+ let run=0,longest=0,links=0;
+ for(const q of pack){
+   if(q.i%10===0||!done(q))run=0;
+   if(done(q)){if(run)links++;longest=Math.max(longest,++run)}
+ }
+ return {longest,links,due:pack.filter(urgent).length}
+}
+function orbitStrip(pack){
+ return `<span class="orbitStrip" aria-hidden="true">${pack.map((q,i)=>`<i class="${done(q)?'lit':''} ${urgent(q)?'beacon':''} ${i&&q.i%10&&done(pack[i-1])&&done(q)?'link':''}"></i>`).join('')}</span>`
+}
+function finishRoute(q){
+ const pack=BOOK.slice(q.i-q.i%10,q.i-q.i%10+10);
+ let begin=q.i%10,end=begin;
+ while(begin&&done(pack[begin-1]))begin--;
+ while(end<9&&done(pack[end+1]))end++;
+ const text=end-begin===9?'全星系已贯通':end===begin?'再点亮一颗相邻星球即可连线':`${pad(begin+1)}–${pad(end+1)} 号已连成一片 · ${end-begin+1} 颗`;
+ return `<div class="srsRoute">${orbitStrip(pack)}<span>${route[Math.floor(q.i/10)]} · ${text}</span></div>`
+}
 const logo='<img src="icon.svg" width="36" height="36" alt="">';
 const btn=(act,text,cls='',extra='')=>`<button type="button" data-act="${act}" class="${cls}" ${extra}>${text}</button>`;
 const icon=(act,text,title,cls='')=>btn(act,text,`ic ${cls}`,`title="${title}" aria-label="${title}"`);
@@ -87,9 +140,9 @@ function filtered(){
 function book(){return `<div class="intro"><small>MISSION INDEX</small><h1>题库导航</h1><p>选一道题独立挑战，或按技能集中训练。</p></div><section class="panel">
   <div class="filters"><input id="search" type="search" aria-label="搜索题目" placeholder="题号、题名或英文关键词" value="${esc(query)}">${dropdown('topic',topic,[['','全部技能'],...Object.entries(LABEL)],'技能')}${dropdown('diff',level,[['','全部难度'],...diff.slice(1).map((d,i)=>[i+1,d])],'难度')}${dropdown('filter',filter,[['','全部题目'],['hot','热题 100'],['blank','未通关'],['done','已通关'],['fav','已收藏'],['wrong','错过的题'],['due','待复习'],['note','有草稿']],'状态')}</div><div id="hits">${filtered()}</div></section>`}
 function review(){
- const xs=BOOK.filter(urgent).sort((a,b)=>Number(!!rec(b).retry)-Number(!!rec(a).retry)||rec(a).due-rec(b).due);
+ const xs=reviewQueue();
  const soon=BOOK.filter(q=>!urgent(q)&&rec(q).due).sort((a,b)=>rec(a).due-rec(b).due);
- return `<div class="intro"><small>RECALL</small><h1>复习舱 <em>${xs.length}</em></h1><p>答错后立刻加入。订正通关 10 分钟后再测，全对才延长到 1、3、7、14、30 天。提前重玩不延长间隔。</p>${xs.length?btn('start:'+xs[0].id,'开始复习','primary'):btn('book','去题库挑战','primary')}</div><section class="panel"><h2>当前任务</h2>${xs.map(listItem).join('')||'<p>现在没有到期或待订正的任务。</p>'}</section>${soon.length?`<section class="panel"><h2>接下来</h2>${soon.slice(0,12).map(q=>`<small>${new Date(rec(q).due).toLocaleString('zh-CN')}</small>${listItem(q)}`).join('')}</section>`:''}`
+ return `<div class="intro"><small>FSRS · RECALL</small><h1>复习舱 <em>${xs.length}</em></h1><p>每题独立安排复习。失误先订正，通关按「忘记」安排；全对后按回忆难度自评。提前重玩全对不改日期。<br>旧存档保留原到期时间，下次到期复习后转入 FSRS。</p>${xs.length?btn('start:'+xs[0].id,'开始复习','primary'):btn('book','去题库挑战','primary')}</div><section class="panel"><h2>当前任务</h2>${xs.map(listItem).join('')||'<p>现在没有到期或待订正的任务。</p>'}</section>${soon.length?`<section class="panel"><h2>接下来</h2>${soon.slice(0,12).map(q=>`<small>${new Date(rec(q).due).toLocaleString('zh-CN')}</small>${listItem(q)}`).join('')}</section>`:''}`
 }
 function log(){
  const n=cleared(BOOK),notes=BOOK.filter(q=>rec(q).note||rec(q).cpp||rec(q).py);
@@ -133,26 +186,42 @@ function live(){
  <h2>${esc(t.title)}</h2><p class="ask">${esc(t.ask)}</p>
  ${display}<div class="board ${one?'one':''} ${num?'num':''} ${t.tree?'tree':''} n${cols}" style="--cols:${cols}">${field}</div>
  ${!one&&!display?`<div class="trace">${t.set?`已选 ${s.length} 格`:answerLine(t,s)}</div>`:''}
- ${finished?`<div class="feedback ${isBad?'error':''}" role="status"><b>${isBad?'偏离航线，修正后再试':a.step===2?'方案校验通过':'校验通过'}</b>
- ${!one&&a.step===1?`<div>${t.set?'应选':'正确顺序'}：${t.chosen.map(i=>esc(t.cells[i])).join(t.set?'、':' → ')}</div>`:''}<div>${esc(t.note)}</div></div>`:''}
- <div class="actions">${finished?btn('advance',isBad?'重新挑战本阶段':a.step<2?'下一阶段':'领取星星','primary'):(!one?btn('undo','撤回','',''+(s.length?'':'disabled'))+btn('clear','清空','',''+(s.length?'':'disabled')):'')+btn('submit','确认答案','primary',enough?'':'disabled')}</div>
+ ${finished?`<div class="feedback ${isBad?'error':''}" role="status"><b>${isBad?'偏离航线，修正后再试':a.step===2?'方案校验通过':'校验通过'}</b>${!one&&a.step===1?`<div>${t.set?'应选':'正确顺序'}：${t.chosen.map(i=>esc(t.cells[i])).join(t.set?'、':' → ')}</div>`:''}<div>${esc(t.note)}</div></div>`:''}
+ <div class="actions">${finished?(isBad||a.step<2?btn('advance',isBad?'重新挑战本阶段':'下一阶段','primary'):gradePanel(q,a)):(!one?btn('undo','撤回','',''+(s.length?'':'disabled'))+btn('clear','清空','',''+(s.length?'':'disabled')):'')+btn('submit','确认答案','primary',enough?'':'disabled')}</div>
  </div>${draft(q)}</div>`
 }
 function finish(){
  const {q,earned,best,delta,loss}=result,next=upcoming(q);
  return `<div class="stage"><div class="panel result"><small>MISSION COMPLETE</small><h1>航点点亮</h1>${star(earned)}<h2>#${q.id} ${esc(q.title)}</h2>
  <p>本次 +${delta} XP · 最佳 ${best} 星 · ${cleared(BOOK)} / 200</p>
+ ${finishRoute(q)}
+ <p class="srsNext">${result.grade?'FSRS · '+grades[result.grade]:'提前练习 · 间隔不变'}　下次复习 ${new Date(rec(q).due).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})}</p>
  <div class="row">${btn('start:'+next.id,from==='review'&&urgent(next)?'继续复习':'下一关','primary')}${btn('start:'+q.id,'再来一次')}${btn('return','返回')}</div></div>
  <section class="panel"><div class="split"><h2>本关复盘</h2>${favorite(q)}</div>
  <small>${LABEL[q.key]} · ${q.source}</small><p>${esc(q.desc)}</p><pre class="input">${esc(q.input)}\n输出：${esc(q.out)}</pre>
- <p><b>思路</b>　${esc(q.good)}</p><p><b class="warn">误区</b>　${esc(q.bad)}</p><p>${loss?'需巩固：'+dim.filter((v,i)=>loss&(1<<i)).join('、'):'三个阶段均一次通过'}。下次复习：${new Date(rec(q).due).toLocaleString('zh-CN')}。</p>
+ <p><b>思路</b>　${esc(q.good)}</p><p><b class="warn">误区</b>　${esc(q.bad)}</p><p>${loss?'需巩固：'+dim.filter((v,i)=>loss&(1<<i)).join('、'):'三个阶段均一次通过'}。</p>
  ${link(q)}</section>${draft(q)}</div>`
 }
 function upcoming(q){
  const list=BOOK.slice(q.i+1).concat(BOOK.slice(0,q.i+1));
- return (from==='review'&&list.find(urgent))||list.find(x=>!done(x))||list[0]
+ return (from==='review'&&reviewQueue()[0])||list.find(x=>!done(x))||list[0]
+}
+// Refresh passive views at the next deadline, not during a challenge.
+let dueTimer;
+function armReviewClock(){
+ clearTimeout(dueTimer);
+ const now=Date.now(),next=Math.min(...BOOK.map(q=>rec(q).due).filter(t=>t>now));
+ if(!Number.isFinite(next))return;
+ dueTimer=setTimeout(()=>{
+   if(page==='review')render();
+   else{
+     header();if(page==='home')document.dispatchEvent(new Event('orbit-due'));
+     armReviewClock()
+   }
+ },Math.min(2147483000,next-now+50))
 }
 function render(top=false){
+ armReviewClock();
  const open=$('#pad')?.open,old=page;
  header();
  $('#main').innerHTML=(volatile?'<p class="warn">存档保护中，进度暂存于内存。请导出备份。</p>':'')+({home,book,review,log,gear,play:live,finish}[page]());
@@ -164,17 +233,24 @@ function begin(q){
  if(store.active&&store.active.id!==q.id&&!confirm('当前有一关还没结束。切换题目会放弃这次未完成的挑战，保留草稿和错题。继续吗？'))return;
  if(!store.active||store.active.id!==q.id)store.active={id:q.id,step:0,seed:Math.floor(Math.random()*4294967296),sel:[],faults:0,status:''};
  if(!['play','finish'].includes(page))from=page;
+ store.active.review=from==='review';
  store.last=q.id;sector=Math.floor(q.i/10);page='play';save();render(true)
 }
-function conclude(){
+function conclude(grade){
  const a=store.active,q=byId.get(a.id),r=touch(q),now=Date.now();
  const loss=a.faults,earned=Math.max(1,3-dim.filter((_,i)=>loss&(1<<i)).length),best=Math.max(earned,r.stars||0);
- result={q,earned,best,loss,delta:xp(q,best)-xp(q)};
- if(loss){r.streak=0;r.due=now+600000}
- else if(!r.due||now>=r.due||r.retry){
-   if(r.due&&now>=r.due&&!r.retry)r.streak=Math.min((r.streak||0)+1,5);
-   else r.streak=0;
-   r.due=now+DAY*[1,3,7,14,30,30][r.streak]
+ const mode=settlement(q,a,now);
+ if(mode==='grade'&&![1,2,3,4].includes(grade)){
+   if(!$('.srsGrades'))render();
+   $('.srsGrades button')?.focus();return
+ }
+ grade=mode==='again'?1:mode==='practice'?0:grade;
+ result={q,earned,best,loss,delta:xp(q,best)-xp(q),grade};
+ if(grade){
+   const due=r.due&&now>=r.due&&!r.retry;
+   r.fsrs=SRS.review(r.fsrs||null,grade,now);
+   r.due=r.fsrs.due;
+   r.streak=grade>1&&due?(r.streak||0)+1:0
  }
  r.retry=false;r.stars=best;r.done=now;
  store.active=null;page='finish';save();tone();render(true)
@@ -200,7 +276,7 @@ function command(act){
  if(a.status&&key!=='advance')return;
  if(key==='advance'){
     if(!a.status)return;
-    if(a.status==='good'){if(a.step===2)return conclude();a.step++}
+    if(a.status==='good'){if(a.step===2)return conclude(i);a.step++}
     else if(t.mode==='one'||t.mode==='slots'){
       const old=t.chosen[0];
       for(let j=0;j<12;j++){a.seed=(Math.imul(1664525,a.seed)+1013904223)>>>0;if(task(q,a.step,a.seed).chosen[0]!==old)break}
@@ -218,7 +294,7 @@ function command(act){
  else if(key==='submit'){
    if(!s.length||!t.set&&t.mode!=='num'&&s.length!==t.chosen.length)return;
    const ok=correct(t,s);a.status=ok?'good':'bad';r.seen=Date.now();r.tries=(r.tries||0)+1;
-   if(!ok){a.faults|=1<<a.step;r.retry=true;r.miss=(r.miss||0)+1;r.due=Date.now();r.streak=0}
+   if(!ok){a.faults|=1<<a.step;r.retry=true;r.miss=(r.miss||0)+1;r.streak=0}
    tone(ok)
  }else return;
  save();render();
@@ -239,7 +315,7 @@ document.addEventListener('change',async e=>{
      if(file.size>20000000)throw Error();
      const data=checked(await file.text());
      if(!confirm(`存档有 ${Object.values(data.records).filter(r=>r.done).length} 关已通关。要替换当前存档吗？请确认已备份。`))return;
-     store=data;volatile=false;sector=Math.floor(byId.get(store.last).i/10);page=store.active?'play':'home';from='home';save();toast('已载入存档')
+     store=data;volatile=false;sector=Math.floor(byId.get(store.last).i/10);page=store.active?'play':'home';from=store.active?.review?'review':'home';save();toast('已载入存档')
    }catch{toast('无法读取此存档，原进度未改变。')}break
  }
  default:return

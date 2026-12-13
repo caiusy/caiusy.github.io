@@ -117,7 +117,7 @@ body[data-g-scene="play"] .steps{clear:both}
  body[data-g-scene="home"]{--gSide:13px}
  #galaxy h1{font-size:19px}.gName{font-size:14px}
  #galaxy .gQuick button[data-gcmd="screen"]{display:none}
- #galaxy .gRail>span:nth-child(3),#galaxy .gRail>i{display:none}
+ #galaxy .gRail .gLinkCount,#galaxy .gRail>i{display:none}
  #galaxy .gTarget .gName small{font-size:10px}
  #galaxy #gAction{min-width:118px;padding:8px 11px;font-size:13px}
  #gShip svg{width:45px}
@@ -142,3 +142,32 @@ body[data-g-scene="play"] .steps{clear:both}
 }
 @media(prefers-reduced-motion:reduce){#galaxy *,#galaxy *:before,#galaxy *:after{transition:none!important;animation:none!important}}
 
+
+/* Recall telemetry: each dash is a planet; amber is due, not lost. */
+.orbitStrip{display:flex;align-items:center;margin:7px auto;max-width:104px;height:4px}
+.orbitStrip i{background:#37526b;flex:1;height:100%;border-radius:3px;position:relative}
+.orbitStrip i+i{margin-left:3px}
+.orbitStrip .lit,.orbitStrip .link:before{background:#6bfae2;box-shadow:0 0 7px #1be7c877}
+.orbitStrip .link:before{content:"";position:absolute;right:100%;width:5px;top:0;height:100%}
+.orbitStrip .beacon:after{content:"";background:var(--gold);border-radius:50%;position:absolute;width:6px;height:6px;top:50%;left:50%;transform:translate(-50%,-50%);box-shadow:0 0 6px #ff8c2488}
+#galaxy .gDue:after{content:"";position:absolute;top:8%;right:7%;width:9px;height:9px;background:#ffd485;box-shadow:0 0 0 3px #362618,0 0 12px 3px #ff9d41;border-radius:50%}
+#galaxy .gChain,.srsRoute span{color:var(--cyan)}
+.srsRoute{margin:18px auto 5px;font-size:14px}
+.srsRoute .orbitStrip{max-width:250px;height:6px;margin:12px auto}
+.srsNext{font-size:14px;margin:5px 0 20px}
+.srsPanel{width:100%;text-align:left}
+.srsPanel>small{display:block;margin:3px 0 10px}
+.srsGrades{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.srsGrades button{font-size:16px;padding:10px 4px;line-height:1.6;background:#112339;color:var(--grade);border-color:color-mix(in srgb,var(--grade) 40%,#102339)}
+.srsGrades button small{display:block;font:500 13px/1.5 system-ui;color:#c1d3e7}
+.srsG1{--grade:var(--red)}.srsG2{--grade:var(--gold)}.srsG3{--grade:var(--cyan)}.srsG4{--grade:#8fbfff}
+.srsSingle{display:flex;align-items:center;gap:12px}.srsSingle button{flex:none}
+@media(max-width:580px){
+ .srsGrades{gap:5px}
+ .actions .srsGrades button{padding:8px 1px;font-size:14px}
+ .srsGrades button small{font-size:11px}
+ .srsSingle{flex-wrap:wrap;justify-content:flex-end}
+ #galaxy .gJourney span{display:none}
+ #galaxy .gDue:after{width:6px;height:6px;box-shadow:0 0 0 2px #362618,0 0 7px 2px #ff9d41}
+}
+@media(max-height:570px) and (orientation:landscape){#galaxy .gName .orbitStrip{display:none}}

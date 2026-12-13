@@ -1,6 +1,8 @@
 "use strict";
-const CACHE="kana-express-r1";
-const shell=["./","./index.html","./island.css","./island.js","./art.js","./guide.js","./progress.js","./sound.js","./island.webp","./manifest.webmanifest","./stamp-192.png","./stamp-512.png","../words.js","../course.js","../pictures.js","../memory.js","../word-audio-map.js","../synth-map.js","../audio-map.js"];
+// r1 already contains downloaded audio. Reuse those entries unchanged; replace
+// only the shell so this upgrade does not download or erase any sound packs.
+const CACHE="kana-express-r2",MEDIA_CACHE="kana-express-r1";
+const shell=["./","./index.html","./island.css","./island.js","./art.js","./guide.js","./fsrs-core.js","./fsrs-license.txt","./progress.js","./sound.js","./island.webp","./manifest.webmanifest","./stamp-192.png","./stamp-512.png","../words.js","../course.js","../pictures.js","../memory.js","../word-audio-map.js","../synth-map.js","../audio-map.js"];
 const files=shell.map(f=>new URL(f,self.location.href).href);
 const mediaRoot=new URL("../audio/",self.location.href).href;
 self.addEventListener("install",e=>e.waitUntil((async()=>{
@@ -9,9 +11,9 @@ self.addEventListener("install",e=>e.waitUntil((async()=>{
   await self.skipWaiting();
 })()));
 self.addEventListener("activate",e=>e.waitUntil((async()=>{
-  // Never touch caches belonging to the original application.
-  const keys=await caches.keys();
-  await Promise.all(keys.filter(k=>/^kana-express-r\d+$/.test(k)&&k!==CACHE).map(k=>caches.delete(k)));
+  // Keep legacy audio; remove just the obsolete shell after the new one is complete.
+  const old=await caches.open(MEDIA_CACHE);
+  await Promise.all(files.map(url=>old.delete(url)));
   await self.clients.claim();
 })()));
 async function slice(r,range){
@@ -30,7 +32,7 @@ self.addEventListener("fetch",e=>{
   const media=url.href.startsWith(mediaRoot);
   if(!media&&!files.includes(url.href))return;
   e.respondWith((async()=>{
-    const c=await caches.open(CACHE);
+    const c=await caches.open(media?MEDIA_CACHE:CACHE);
     const cached=await c.match(url.href);
     if(media&&cached)return slice(cached,req.headers.get("Range"));
     try{

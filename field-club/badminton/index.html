@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>羽线 · 天台赛</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<meta name="theme-color" content="#16233d">
+<script src="arena.js" defer></script>
+</head>
+<body>
+<main id="game">
+<canvas id="court" aria-label="羽毛球场：点击左右方向瞄准并挥拍；方向键瞄准，空格挥拍。" tabindex="0"></canvas>
+<header>
+ <a class="glass icon" aria-label="返回大厅" href="../"><svg viewBox="0 0 24 24"><path d="M20 12H4m8-8-8 8 8 8"/></svg></a>
+ <div class="brand"><svg viewBox="0 0 40 44"><path d="M15 26 7 4l9 2 4-5 5 5 8-2-8 22zM14 29h12v4a6 6 0 0 1-12 0z" fill="currentColor" stroke="none"/><path d="M16 6l3 20m6-20-4 20M10 14h20" stroke="#212544"/></svg>羽线<span>天台赛</span></div>
+ <button id="select" class="glass"><span id="name"></span><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+ <div class="flex"></div>
+ <button class="glass icon" id="audio" aria-label="音效"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z"/><path id="wav" d="m16 9 5 6m0-6-5 6"/></svg></button>
+ <button class="glass icon" id="settings" aria-label="暂停和设置"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></svg></button>
+</header>
+<section id="hud">
+ <div id="stats"><div class="tag" id="tag"></div><div id="score"></div></div>
+ <div id="combo"><div class="tag">连续回击</div><b id="count">00</b></div>
+</section>
+<div id="hint" role="status"><div id="mission"></div><strong id="call"></strong><small id="tip"></small></div>
+<div id="dock">
+ <div id="ballbar" role="group" aria-label="选择回球方式">
+  <button data-shot="0" aria-pressed="true"><svg viewBox="0 0 42 24"><path d="M3 20Q19-16 39 15"/><circle r="2" cx="39" cy="15"/></svg>高远 <kbd>1</kbd></button>
+  <button data-shot="1"><svg viewBox="0 0 42 24"><path d="M3 12Q23 5 39 14"/><circle r="2" cx="39" cy="14"/></svg>平抽 <kbd>2</kbd></button>
+  <button data-shot="2"><svg viewBox="0 0 42 24"><path d="M3 7Q23 2 29 20"/><circle r="2" cx="29" cy="20"/></svg>轻吊 <kbd>3</kbd></button>
+ </div>
+ <div id="hitArea"><div id="timing"><span></span><i id="tick"></i></div>
+ <button id="hit"><span id="action">开始接球</span><kbd>空格</kbd></button></div>
+</div>
+<aside id="guide"></aside>
+<button id="assist" class="glass"></button>
+<dialog aria-labelledby="modalTitle"><div class="top"><h2 id="modalTitle"></h2><button id="close" aria-label="关闭">×</button></div><div id="content"></div></dialog>
+</main>
+</body>
+</html>

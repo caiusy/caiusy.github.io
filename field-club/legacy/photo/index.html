@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111413">
+<title>取景手记 · 摄影闯关</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="bar">
+<a class="back" href="../" aria-label="回到兴趣首页" title="回到兴趣首页"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></a>
+<div class="logo"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="14"/><path d="m9 4 9 7 M2 15l11-4 M8 27l3-11m12 12-9-7m16-4-11 4M24 5l-3 11 M13 11h6l3 5-3 5h-6l-3-5z"/></svg>取景手记</div>
+<span class="series">CAIUS &nbsp; / &nbsp; PHOTO LAB</span>
+<div class="actions"><button id="help">玩法</button><button id="journal"><span>实拍手记</span> <b id="fieldCount">0</b></button></div>
+</div></header>
+<main>
+<div class="brief">
+<div><div class="eyebrow" id="sceneTag"></div><h1 id="title"></h1></div>
+<p id="story"></p>
+</div>
+<div class="work">
+<div class="camera">
+<div id="view">
+<canvas id="plate" width="1200" height="800" role="img" aria-label="模拟取景"></canvas>
+<div class="grid" hidden></div>
+<div class="heads"><span><em>M</em> &nbsp; <span id="place"></span></span><button id="grids" aria-pressed="false" title="三分网格 G" aria-label="三分网格"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="2"/><path d="M9 3v18m6-18v18M2 9h20M2 15h20"/></svg></button></div>
+<div class="target" aria-hidden="true"></div>
+<div class="readings"><span id="size"></span><span class="meter"><i></i></span><span id="ev"></span></div>
+</div>
+<div class="equipment"><span>SONY <strong>α7C II</strong> &nbsp; / &nbsp; <span id="lensName"></span></span><span id="maxA"></span></div>
+</div>
+<section class="deck">
+<div class="deckTitle"><h2>调校相机</h2><button id="reset">↺ &nbsp;还原</button></div>
+<div class="lenses" role="group" aria-label="更换镜头"><button id="wide" aria-pressed="false">16–25 mm</button><button id="zoom" aria-pressed="true">28–200 mm</button></div><div id="settings"></div>
+<button id="trick" hidden></button>
+<div class="checks" id="checks"></div>
+<div id="hint" role="status" aria-live="polite"></div>
+<div class="shotBar"><button id="shoot"><i></i>按下快门 <kbd>空格</kbd></button><button id="coach" aria-label="查看提示" title="查看提示">提示</button></div>
+</section>
+</div>
+<div class="rollHeader"><h2>我的胶卷</h2><span id="progress"></span><span id="storage"></span></div>
+<div class="roll" id="roll" aria-label="选择已解锁关卡"></div>
+</main>
+<dialog id="popup"><div class="paper"><button id="close" aria-label="关闭">×</button><div id="content"></div></div></dialog>
+<script src="lessons.js"></script><script src="art.js"></script><script src="app.js"></script>
+</body></html>

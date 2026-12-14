@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#08121c">
+
+<title>湖光 · 决定性瞬间</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style.css">
+<script defer src="./land.js"></script><script defer src="./game.js?rev=studio"></script>
+</head><body>
+<main id="field">
+ <section id="stage" aria-label="西湖模拟取景器">
+ <canvas id="world" aria-label="直接点画中的船或白鹭对焦，也可以按 F 键。" tabindex="0"></canvas>
+ <div class="fog"></div>
+ <div class="chrome">
+ <header>
+   <a class="round" href="../#lake" aria-label="返回摄影选关" title="返回摄影选关"><svg viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></svg></a>
+   <div class="logo"><span>湖光</span><i>WEST LAKE</i></div>
+   <div class="space"></div>
+   <button id="roll" class="round" aria-label="战绩与实拍任务" title="战绩与实拍任务"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m4 15 5-5 6 6 2-2 3 3"/><circle cx="16" cy="8" r="1.6"/></svg></button>
+   <button id="help" class="round" aria-label="练习说明" title="练习说明"><svg viewBox="0 0 24 24"><path d="M8 8a4 4 0 1 1 6.3 3.3c-1 .7-2.3 1-2.3 3M12 18v.2"/></svg></button>
+   <button id="sound" class="round" aria-label="音效" title="音效"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path id="wave" d="m17 10 4 4m0-4-4 4"/></svg></button>
+ </header>
+ <div class="mission">
+   <button id="route" aria-label="切换拍摄任务"><span id="num"></span><span id="phase"></span> <svg viewBox="0 0 20 20"><path d="m5 8 5 5 5-5"/></svg></button>
+   <h1 id="objective"></h1><p id="directive" aria-live="polite"></p>
+ </div>
+ <div id="routeDots"></div>
+ <div class="lensmarks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+ <div id="reticle" aria-hidden="true"><div></div><small id="aflabel">点我对焦</small></div>
+ <div id="hit" aria-hidden="true"></div>
+ <span class="condition" id="condition"></span>
+ <button id="nudge"><svg viewBox="0 0 24 24"><path d="M9 18c0-4-4-4-4-9a7 7 0 1 1 14 0c0 5-4 5-4 9zM10 21h4"/></svg><span>看提示</span></button>
+ <div id="note" role="status"></div>
+ </div></section>
+ <section class="deck" aria-label="相机操控">
+ <div class="topline"><span id="body">α7C II</span><span id="lensname">16–25 mm</span><span class="space"></span><span id="focus">AF-C</span><span id="light" title="模拟亮度偏差"></span></div>
+ <div class="bank">
+ <div class="tools">
+   <div class="ctrl" data-for="lens"><button data-key="lens" class="knob"><small>焦段 <kbd>1</kbd></small><b id="lensv"></b></button><div class="ticks"></div></div>
+   <div class="ctrl" data-for="time"><button data-key="time" class="knob"><small>快门 <kbd>2</kbd></small><b id="timev"></b></button><div class="ticks"></div></div>
+   <div class="ctrl" data-for="ev"><button data-key="ev" class="knob"><small>明暗 <kbd>3</kbd></small><b id="evv"></b></button><div class="ticks"></div></div>
+ </div>
+ <button id="snap" aria-label="按下快门" title="按下快门（空格）"><span></span><strong>拍摄</strong></button>
+ </div>
+ <div id="choices" hidden></div>
+ <div id="keys">点主体对焦 <b>·</b> 按 1 / 2 / 3 切档 <b>·</b> 空格拍摄</div>
+ </section>
+ <div id="flash"></div>
+</main>
+<dialog id="panel" aria-labelledby="title">
+<div class="dialoghead"><span class="tag" id="tag"></span><button class="round" id="close" aria-label="关闭">×</button></div>
+<h2 id="title"></h2>
+<div id="inside"></div>
+</dialog>
+</body></html>

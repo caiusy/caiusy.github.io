@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101411">
+
+<link rel="icon" href="data:,">
+<title>造光工坊 · 静物实拍训练</title>
+<link href="./style.css" rel="stylesheet">
+<script defer src="./render.js"></script>
+<script defer src="./content.js"></script>
+<script defer src="./game.js"></script>
+</head>
+<body>
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+ <symbol id="i-back" viewBox="0 0 24 24"><path d="m10 5-7 7 7 7m-7-7h18"/></symbol>
+ <symbol id="i-sound" viewBox="0 0 24 24"><path d="m3 9 4 0 6-5v16l-6-5H3zM16 8q4 4 0 8m3-11q6 7 0 14"/></symbol>
+ <symbol id="i-mute" viewBox="0 0 24 24"><path d="m3 9 4 0 6-5v16l-6-5H3zM17 10l5 5m-5 0 5-5"/></symbol>
+ <symbol id="i-book" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 3v18M16 3v18M8 12h8M4 8h3m-3 8h3m10-8h3m-3 8h3"/></symbol>
+ <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 2.8q-1 .6-1 2M12 17h.01"/></symbol>
+ <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+ <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+ <symbol id="i-light" viewBox="0 0 24 24"><circle cx="7" cy="7" r="3.5"/><path d="m10 10 10 10m-5-10 6 6m-11-1 6 6"/></symbol>
+ <symbol id="i-soft" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18z" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="9"/><path d="M15 4v16m3-14v12"/></symbol>
+ <symbol id="i-clean" viewBox="0 0 24 24"><path d="M3 8V4h5m8 0h5v4M3 16v4h5m8 0h5v-4"/><rect x="8" y="8" width="8" height="8" rx="2"/></symbol>
+ <symbol id="i-angle" viewBox="0 0 24 24"><path d="M2 14q10 8 20 0M2 14l5-1m-5 1 2 5m18-5-5-1m5 1-2 5"/><circle cx="12" cy="8" r="4"/></symbol>
+ <symbol id="i-ev" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="4"/><path d="M4 20 20 4M6 8h4M8 6v4m6 6h4"/></symbol>
+ <symbol id="i-steady" viewBox="0 0 24 24"><path d="M12 9v12M5 21l6-12h2l6 12M5 9h14M9 9V4h6v5"/></symbol>
+ <symbol id="i-slow" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l5 3"/></symbol>
+ <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12q10-14 20 0-10 14-20 0"/><circle cx="12" cy="12" r="3"/></symbol>
+ <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 17c0-4-4-4-4-9a7 7 0 1 1 14 0c0 5-4 5-4 9zM10 21h4"/></symbol>
+</defs>
+</svg>
+<main id="workspace">
+ <section id="stage" aria-label="静物取景器">
+  <canvas id="world" tabindex="0" aria-label="点主体对焦，有机位拨轮时可以左右滑动。键盘按 F 对焦。"></canvas>
+  <div class="veil"></div>
+  <header>
+   <a class="round" href="../#still" aria-label="返回摄影大厅" title="返回摄影大厅"><svg><use href="#i-back"/></svg></a>
+   <div class="brand">造光工坊 <small>STILL LIFE</small></div>
+   <button id="roll" class="round" aria-label="选场与实拍任务" title="选场与实拍任务"><svg><use href="#i-book"/></svg></button>
+   <button id="help" class="round" aria-label="操作说明" title="操作说明"><svg><use href="#i-help"/></svg></button>
+   <button id="sound" class="round" aria-label="音效" title="音效" aria-pressed="false"><svg><use href="#i-mute"/></svg></button>
+  </header>
+  <div class="brief">
+   <button id="route" aria-label="切换场景"><span id="num"></span><span id="phase"></span><svg><use href="#i-down"/></svg></button>
+   <h1 id="objective"></h1>
+   <p id="goal"></p>
+  </div>
+  <div class="track" id="track" aria-hidden="true"></div>
+  <div id="locator" aria-hidden="true"><span id="locText"></span></div>
+  <div id="glance" aria-hidden="true"></div>
+  <div id="flash"></div>
+  <div id="viewstrip">
+   <div class="camera"><span class="rec"></span><b id="focus">AF-S</b><span id="lens"></span><span id="readout"></span></div>
+   <button id="compare" aria-label="按住对比初始布景"><svg><use href="#i-eye"/></svg><span>按住看原景</span></button>
+  </div>
+ </section>
+ <section id="deck" aria-label="调光及拍摄">
+  <div id="shoot">
+   <div id="tipline">
+    <div id="tip" role="status"></div>
+    <button id="hint"><svg><use href="#i-bulb"/></svg><span>提示</span></button>
+   </div>
+   <div id="bank">
+    <div id="tools"></div>
+    <button id="snap" aria-label="拍摄" title="拍摄（空格）"><span>拍摄</span></button>
+   </div>
+   <div class="shortcut">轻点拨轮切换　·　点主体对焦 <kbd>F</kbd>　·　空格拍摄</div>
+  </div>
+  <div id="review" hidden>
+   <div class="result" role="status"><small id="resultBadge"></small><h2 id="resultTitle"></h2><p id="advice"></p></div>
+   <div class="actions"><button id="field" class="secondary">真机练习</button><button id="again" class="secondary">重拍</button><button id="next" class="primary">下一景</button></div>
+  </div>
+ </section>
+</main>
+<dialog id="panel" aria-labelledby="modalTitle">
+ <div class="cap"><small id="modalTag"></small><button class="round" id="close" aria-label="关闭"><svg><use href="#i-close"/></svg></button></div>
+ <h2 id="modalTitle"></h2><div id="inside"></div>
+</dialog>
+<noscript>请开启 JavaScript 以运行离线取景模拟。</noscript>
+</body>
+</html>

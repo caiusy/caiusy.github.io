@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>羽线俱乐部 · RALLY CLUB</title>
+<meta name="theme-color" content="#0d1224">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="court.css">
+<script src="game.js" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="shuttle" viewBox="0 0 44 44">
+<path d="M15 26 9 4l8 2 5-4 5 4 8-2-6 22zM15 28h14v3a7 7 0 0 1-14 0z" fill="currentColor"/>
+<path d="m17 7 3.5 19M27 7l-3.5 19M12 14h20" fill="none" stroke="#131d33" stroke-width="1.7"/>
+</symbol>
+<symbol id="map" viewBox="0 0 24 24"><path d="m2 5 7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17m6-14v17"/></symbol>
+<symbol id="volume" viewBox="0 0 24 24"><path d="M3 8h4l6-5v18l-6-5H3zM16 8q4 4 0 8m2.5-11q7 7 0 14"/></symbol>
+<symbol id="mute" viewBox="0 0 24 24"><path d="M3 8h4l6-5v18l-6-5H3zM16 9l6 6m-6 0 6-6"/></symbol>
+<symbol id="player" viewBox="-55 -53 110 106">
+<ellipse cx="0" cy="15" rx="26" ry="15" fill="#03071c" opacity=".44"/>
+<g stroke="#111b35" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+<path d="m-8 8-12 8-5-4m33-4 11 8 5-4" stroke-width="9" fill="none"/>
+<path d="M-24 10q7 4 5 10l-7 1-6-10zm48 0q-7 4-5 10l7 1 6-10z" fill="#f5fdff"/>
+<path d="m21-8 13-14" stroke="#edffff" stroke-width="3"/>
+<g transform="translate(39 -30) rotate(35)">
+<ellipse rx="8" ry="12" fill="#557493" stroke="#e6fbff" stroke-width="2"/>
+<path d="M-6 0H6M-6-5H6M-6 5H6M-3-10V10M3-10V10" stroke="#d1effb" stroke-width=".85"/></g>
+<path d="m-14-1-11-8-4-9M14-2l6-6" fill="none" stroke="#f3b981" stroke-width="7"/>
+<path d="M-12 10q12 6 24 0l3-8 7-3-4-12q-18-7-36 0l-4 12 7 3z" fill="currentColor"/>
+<path d="M-10 9h20l-3 6H-7" fill="#101c37" stroke="none"/>
+<path d="M-20-9h6M20-9h-6" stroke="#fff" opacity=".9" stroke-width="2.5"/>
+<circle cy="-7" r="12" fill="#f6b684"/>
+<path d="M-11-9q-1-12 11-12t11 13q-4-3-6-5l2 4q-7-3-11-6l3 5-5-2-4 5z" fill="#151a34"/>
+<path d="M-12-10q12-5 24 0" stroke="white" fill="none" stroke-width="3.5"/>
+<path d="M-4-6v1m8-1v1" stroke-width="2.5"/>
+</g></symbol>
+</defs></svg>
+<header>
+ <a class="back" href="../index.html" aria-label="回到兴趣大厅">‹ <span>大厅</span></a>
+ <div class="brand"><svg class="logo" width="38" height="38"><use href="#shuttle"/></svg><b>羽线俱乐部</b><i>RALLY CLUB</i></div>
+ <div class="spacer"></div>
+ <button id="routeBtn"><svg class="icon"><use href="#map"/></svg>选关</button>
+ <button id="questBtn">上场任务</button>
+ <button id="sound" class="round" aria-label="打开音效"><svg class="icon"><use href="#mute"/></svg></button>
+ <button id="help" class="round" aria-label="玩法和快捷键">?</button>
+</header>
+<main>
+<section class="stage" aria-label="模拟单打球场">
+ <div class="board">
+  <div class="tag"><span class="live"></span> 单打 <span>/</span> <em id="round">第 1 回合</em></div>
+  <div id="mode" role="group" aria-label="来球提示长度"><button data-mode="0">引导</button><button data-mode="1">挑战</button></div>
+ </div>
+ <div class="court">
+ <svg id="arena" viewBox="0 0 520 600" aria-hidden="true">
+  <defs>
+   <linearGradient id="floor" x2="0.95" y2="0.5"><stop stop-color="#173361"/><stop offset=".52" stop-color="#294483"/><stop offset="1" stop-color="#122a57"/></linearGradient>
+   <linearGradient id="green" x2=".5" y2="1"><stop stop-color="#116d7a"/><stop offset=".6" stop-color="#087f83"/><stop offset="1" stop-color="#046274"/></linearGradient>
+   <linearGradient id="net" x2="0" y2="1"><stop stop-color="#8fffea"/><stop offset=".18" stop-color="#0a293d"/><stop offset="1" stop-color="#182543"/></linearGradient>
+   <pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M0 0h10v10" fill="none" stroke="#befff9" stroke-width=".6"/></pattern>
+   <pattern id="tick" width="12" height="26" patternUnits="userSpaceOnUse"><rect width="11" height="20" y="2" rx="3" fill="#74a4ff" opacity=".25"/><path d="M2 5h6" stroke="#bde7ff" stroke-width="1.5" opacity=".6"/></pattern>
+   <pattern id="weave" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><rect width="1" height="5" fill="#86fff7" opacity=".052"/></pattern>
+   <filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="5"/></filter>
+   <path id="railline" d="M0 0v99m0 302v99"/>
+   <g id="stands"><rect width="24" height="528" x="0" y="36" fill="url(#tick)"/><rect x="33" y="36" width="5" height="528" rx="2.5" fill="#040d24"/><g stroke="#90e6ff" stroke-width="3"><use href="#railline" x="35" y="50" filter="url(#glow)" stroke-width="10"/><use href="#railline" x="35" y="50"/></g></g>
+  </defs>
+  <use href="#stands"/><use href="#stands" transform="translate(520 0) scale(-1 1)"/>
+  <rect x="45" y="8" width="430" height="584" rx="8" fill="#040a21" opacity=".5"/>
+  <rect x="45" y="4" width="430" height="584" rx="8" fill="url(#floor)" stroke="#4363a0"/>
+  <path d="M45 56 110 4h86L45 131zM475 550l-50 38H290l185-152z" fill="#8593ff" opacity=".1"/>
+  <path d="M70 36h380v528H70z" fill="url(#green)"/>
+  <path d="M70 36h380v528H70z" fill="url(#weave)"/>
+  <path d="M70 36h380v528H70zM95 36v528M425 36v528M70 68h380M70 532h380M70 220h380M70 380h380M260 36v184M260 380v184" stroke="#d7fff2" stroke-width="2.7" opacity=".86" fill="none"/>
+  <g fill="#e4ffff" font-family="Arial,sans-serif" font-weight="900" text-anchor="middle" font-size="12" letter-spacing="3" opacity=".82"><text x="260" y="24">R A L L Y   /   C L U B</text><text x="260" y="582">C O U R T   /   0 1</text></g>
+  <g fill="#d4ebff" font-family="sans-serif" font-size="16" font-weight="700" text-anchor="middle"><text x="57" y="160">对<tspan x="57" dy="20">手</tspan></text><text x="57" y="423">我<tspan x="57" dy="20">方</tspan></text></g>
+  <path id="shade" d="M70 36h380v264H70z" fill="#03182c" opacity=".30"/>
+  <path d="M66 300h388" stroke="#062c37" stroke-width="19" opacity=".45" transform="translate(0 5)"/>
+  <rect x="63" y="291" width="394" height="15" fill="url(#net)"/><rect x="63" y="291" width="394" height="15" fill="url(#grid)" opacity=".7"/>
+  <path d="M61 291h398" stroke="#e0ffff" stroke-width="4"/>
+  <path d="M62 290v17m396 0v-17" stroke="#b0eeff" stroke-width="9" stroke-linecap="round"/>
+  <g id="paths"></g>
+  <g id="players"></g>
+  <g id="bird"></g>
+ </svg>
+ <div id="cells" role="group" aria-label="点击球场选择"></div>
+ </div>
+ <div class="legend"><span>对手</span><span>你</span><span>球路</span><span id="where"></span></div>
+</section>
+<section class="console">
+ <div class="levelgroup"><div><div class="mono" id="chapter"></div><h1 id="title"></h1></div><span id="stars"></span></div>
+ <div class="phases" id="phases"></div>
+ <div id="instruction" aria-live="polite" aria-atomic="true">
+  <small id="shot"></small>
+  <h2 id="ask"></h2>
+  <p id="clue"></p>
+ </div>
+ <div class="notes" role="status" id="reply"></div>
+ <div class="actions" id="actions"></div>
+ <div class="tiny" id="keyboard">数字键选择区域 · H 提示 · R 重看球路</div>
+</section>
+</main>
+<footer><div class="totals" id="totals"></div><nav id="rail" aria-label="切换关卡"></nav><button id="review">复盘</button></footer>
+<div id="saveError" hidden>浏览器未允许本地保存，本次仅在当前页面记录。</div>
+<dialog aria-labelledby="modalTitle"><div class="modalTop"><h2 id="modalTitle"></h2><button id="close" class="round" aria-label="关闭">×</button></div><div id="modalBody"></div></dialog>
+</body>
+</html>
